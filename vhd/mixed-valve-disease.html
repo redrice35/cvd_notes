@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed valve disease</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#575c67,#a7acb6);--line:light-dark(#e4e1db,#2b2f36);--panel:light-dark(#f5f3ef,#181b20);--red:light-dark(#c8102e,#ff5a6c);--redf:light-dark(#fbe1e5,#3b1820);--red2:light-dark(#f3b3bd,#6a2431);--blue:light-dark(#1f4fd1,#86a2ff);--bluef:light-dark(#e2e8fb,#19223c);--on:light-dark(#ffffff,#16181d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Source Sans 3",system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--redf)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{font-size:19px}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{text-decoration:none;font-weight:600}
+.tool{background:var(--bg);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#c8102e18,#00000060)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:14px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 18px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--blue);outline-offset:-3px}
+.grid{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:stretch}
+.grid .h{font-size:14px;color:var(--mute);font-weight:600;display:flex;align-items:end;justify-content:center;text-align:center;padding:2px}
+.grid .rh{justify-content:flex-end;align-items:center;text-align:right;padding-right:6px}
+.cell{border:0;border-radius:10px;min-height:64px;font:600 15px/1.2 "Source Sans 3",sans-serif;cursor:pointer;color:var(--ink);padding:8px;overflow-wrap:anywhere}
+.cell[data-g="mild"]{background:var(--panel)}
+.cell[data-g="mild/moderate"]{background:var(--bluef)}
+.cell[data-g="possibly severe"]{background:var(--red2)}
+.cell[data-g="severe"]{background:var(--red);color:var(--on)}
+.cell[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.cell:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.axis{font-size:13px;color:var(--mute);margin:6px 0 0}
+.checks{display:grid;gap:4px;margin:16px 0 10px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.checks b{display:block;font-weight:600}
+.checks span span{font-size:14px;color:var(--mute)}
+.out{border-left:4px solid var(--red);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out .g{font:800 26px/1.1 Archivo,sans-serif;margin-bottom:4px}
+.out .v{font:700 19px/1.2 Archivo,sans-serif;color:var(--red);margin-bottom:6px}
+.out p{margin:0 0 .4em;font-size:16px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:10px}
+.fig b{display:block;font:800 40px/1 Archivo,sans-serif;color:var(--red);margin-bottom:6px}
+.fig{border-top:2px solid var(--ink);padding-top:10px;font-size:15px}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--red);border-radius:4px}
+.bar i.b{background:var(--blue)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:12px 0}
+form.calc label{display:grid;gap:4px;font-weight:600;font-size:15px}
+input[type=number],select{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+ol.pit{padding-left:1.3em;margin:0}
+ol.pit li{margin-bottom:.55em}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tabs input{position:absolute;opacity:0;pointer-events:none}
+.tabs label{border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.tabs input:checked+label{background:var(--blue);border-color:var(--blue);color:var(--on)}
+.tabs input:focus-visible+label{outline:3px solid var(--ink);outline-offset:2px}
+.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:8px 16px;border-top:1px solid var(--line);padding-top:10px}
+.kv dt{font-weight:700}.kv dd{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.scroll{overflow-x:auto}
+.rec{display:inline-block;font-weight:700;color:var(--red);white-space:nowrap}
+.warn{background:var(--bluef);border-radius:10px;padding:14px 16px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.cell{min-height:56px;font-size:14px}.bar{grid-template-columns:6em minmax(0,1fr) 3em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px;font-weight:400}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;font-weight:400;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
+    <a href="index.html">개요</a>
+    <a href="aortic-stenosis.html">AS</a>
+    <a href="mitral-regurgitation.html">MR</a>
+    <a href="mixed-valve-disease.html" aria-current="page">복합 판막</a>
+    <a href="multiple-valve-disease.html">다판막</a>
+    <a href="guidelines.html">최신 가이드라인</a>
+    <a href="guideline-history.html">가이드라인 변천</a>
+    <a href="korea-reimbursement.html">한국 급여</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<section class="band hero">
+<div class="wrap">
+<div>
+<h1>Mixed valve disease</h1>
+<p class="lead"><b>Stenosis and regurgitation on the same valve.</b> Regurgitant volume crosses the stenotic orifice twice, so <b>the gradient carries both lesions</b> and predicts outcome better than the valve area or the regurgitant grade.</p>
+<p><b>Grade the valve as a whole.</b> Any severe component makes it severe. Moderate + moderate is <b>possibly severe</b>: it becomes severe when the combined gradient or the heart's response says so.</p>
+<p class="small">Use the grid: pick a cell, tick what applies, read the next step. Built from Unger, Galloo &amp; Pibarot (Eur Heart J 2025), the 2025 ESC/EACTS and 2020 ACC/AHA guidelines, and Unger et al. (Circ Cardiovasc Imaging 2018).</p>
+</div>
+
+<div class="tool" aria-label="Whole-valve grading tool">
+<div class="seg" role="radiogroup" aria-label="Valve">
+<input type="radio" name="valve" id="v-ao" value="aortic" checked><label for="v-ao">Aortic</label>
+<input type="radio" name="valve" id="v-mi" value="mitral"><label for="v-mi">Mitral</label>
+</div>
+<div class="grid" id="grid"></div>
+<p class="axis" id="axis">Rows: aortic stenosis grade. Columns: aortic regurgitation grade.</p>
+<div hidden>
+<input type="radio" name="sten" id="s0" value="0"><input type="radio" name="sten" id="s1" value="1" checked><input type="radio" name="sten" id="s2" value="2">
+<input type="radio" name="reg" id="r0" value="0"><input type="radio" name="reg" id="r1" value="1" checked><input type="radio" name="reg" id="r2" value="2">
+</div>
+<div class="checks">
+<label><input type="checkbox" id="hg" checked><span><b>High combined gradient</b><span id="hgL"></span></span></label>
+<label><input type="checkbox" id="sy" checked><span><b>Symptoms</b><span>attributable to the valve</span></span></label>
+<label><input type="checkbox" id="lv"><span><b>LV dysfunction or dilatation</b><span id="lvL"></span></span></label>
+<label id="exRow"><input type="checkbox" id="ex"><span><b>Left atrial or pulmonary repercussion</b><span>AF, SPAP &gt;50 mmHg, or LAVI ≥60 mL/m²</span></span></label>
+</div>
+<div class="out" id="out" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#discordance">Discordance check</a><a href="#evidence">Why the gradient</a><a href="#pitfalls">Pitfalls</a><a href="#guidelines">Guidelines</a><a href="#causes">Causes</a><a href="#terms">Terminology</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="discordance">
+<div class="wrap cols">
+<div>
+<h2>A gradient higher than the area predicts is the clue</h2>
+<p>When regurgitation adds flow across a stenotic valve, the gradient rises out of proportion to the area. That is <b>discordant high-gradient stenosis</b>, and it carries the prognosis of concordant severe stenosis.</p>
+<p><b>Two checks before calling it mixed disease.</b> Rule out reversible high flow (anaemia, hyperthyroidism, AV fistula). And remember the gradient falls when the ventricle fails: <b>LVEF ≤50% with Vmax ≤2.8 m/s marks high risk</b> in moderate aortic mixed disease (Patel, Heart 2024).</p>
+</div>
+<div class="tool">
+<form class="calc" id="dc" onsubmit="return false">
+<label for="dv">Valve<select id="dv"><option value="aortic">Aortic</option><option value="mitral">Mitral</option></select></label>
+<label for="da">Valve area (cm²)<input type="number" id="da" step="0.05" min="0.2" max="5" value="1.3" inputmode="decimal"></label>
+<label for="dg">Mean gradient (mmHg)<input type="number" id="dg" step="1" min="0" max="150" value="44" inputmode="decimal"></label>
+</form>
+<div class="out" id="dout" aria-live="polite"></div>
+<p class="small">Example values shown: moderate AS + moderate AR, the Circ CVI 2018 Figure 3 case (EOA 1.34 cm², mean gradient 44 mmHg, referred for AVR).</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="evidence" style="background:var(--panel)">
+<div class="wrap">
+<h2>The gradient, not the area, predicts what happens</h2>
+<p>Concordant observational data, aortic and mitral. No randomized trial exists.</p>
+<div class="figs" id="figs"></div>
+<h3 style="margin-top:26px">Moderate AS + moderate AR behaves like severe AS</h3>
+<div class="bars" id="egbe"></div>
+<p class="small">Adverse events at 5 years, Egbe et al., J Am Coll Cardiol 2016 (251 patients with moderate AS + moderate AR).</p>
+</div>
+</section>
+
+<section class="band" id="pitfalls">
+<div class="wrap cols">
+<div>
+<h2>Six measurements that mislead</h2>
+<ol class="pit">
+<li><b>The discordant pattern itself.</b> A high gradient with a "moderate" area.</li>
+<li><b>Gorlin formula.</b> It assumes the same stroke volume crosses the valve; regurgitation breaks that. It underestimates MVA, and in mixed aortic or mitral disease it should not be used.</li>
+<li><b>Continuity equation for MVA with significant MR.</b> Unequal flows underestimate the area. DVI (mitral/LVOT VTI) rises with both lesions; <b>DVI &gt;2.5 is a prosthesis threshold, extrapolated</b> to native valves.</li>
+<li><b>Pressure half-time</b>, for AR severity or for mitral valve area, is unreliable with LV hypertrophy or dysfunction.</li>
+<li><b>Simplified Bernoulli</b> overestimates when LVOT velocity is &gt;1.2 m/s. Use ΔP = 4(V₂² − V₁²).</li>
+<li><b>LV size cannot grade AR</b> in mixed aortic disease: the stiff LV barely dilates. Regurgitant volume can read moderate while regurgitant fraction reads severe. <b>Use RF.</b></li>
+</ol>
+</div>
+<div>
+<h2>What to use instead</h2>
+<div class="tabs" role="radiogroup" aria-label="Valve">
+<input type="radio" name="tv" id="t-ao" value="ao" checked><label for="t-ao">Aortic</label>
+<input type="radio" name="tv" id="t-mi" value="mi"><label for="t-mi">Mitral</label>
+<input type="radio" name="tv" id="t-pu" value="pu"><label for="t-pu">Pulmonic</label>
+<input type="radio" name="tv" id="t-tr" value="tr"><label for="t-tr">Tricuspid</label>
+</div>
+<dl class="kv" id="use"></dl>
+<p class="small">Unger 2025, Table 4.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="guidelines" style="background:var(--bluef)">
+<div class="wrap">
+<h2>Only mixed aortic disease has Class I intervention rows, and both guidelines agree</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Scenario</th><th>2025 ESC</th><th>2020 ACC/AHA</th></tr></thead>
+<tbody>
+<tr><td><b>Symptomatic</b>, mean gradient ≥40 mmHg or Vmax ≥4.0 m/s</td><td>Moderate AS (AVA &gt;1 cm²) + moderate AR: <span class="rec">intervention · I B</span></td><td>Combined AS + AR (grades not specified): <span class="rec">AVR · 1 (B-NR)</span></td></tr>
+<tr><td><b>Asymptomatic</b>, Vmax ≥4.0 m/s and LVEF &lt;50% not due to other cardiac disease</td><td>Moderate AS + moderate AR: <span class="rec">intervention · I C</span></td><td>Combined AS + AR: <span class="rec">SAVR · 1 (C-EO)</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="small" style="margin-top:8px">ACC/AHA 2020 also has a Class 1 (C-EO) row for every mixed valve: TTE to assess aetiology, severity and haemodynamic impact.</p>
+<p style="margin-top:14px">The ESC called these new in 2025. ACC/AHA had them in 2020, and the ESC Council review of 2018 already wrote that a symptomatic patient with moderate AS + moderate AR, Vmax ≥4 m/s and mean gradient ≥40 mmHg <b>"should be referred to intervention."</b></p>
+<div class="cols" style="margin-top:20px">
+<div>
+<h3>Mitral: a rule in the text, not a recommendation</h3>
+<p><b>2025 ESC:</b> if <b>MVA ≤1.5 cm²</b>, apply the isolated-MS recommendations. If <b>MVA &gt;1.5 cm² with moderate MR</b>, the patient "may be evaluated" for replacement on symptoms, anatomy, transmitral gradient and cardiac damage (LA dilatation, AF, PH). When one lesion clearly predominates, follow that lesion's recommendations (Unger 2025).</p>
+<p><b>2020 ACC/AHA:</b> ambiguous symptoms → assess filling pressure by biomarkers or invasive haemodynamics, rest or exercise, <span class="rec">2a (C-EO)</span>.</p>
+<p><b>Rheumatic:</b> balloon commissurotomy is contraindicated with more than mild MR.</p>
+</div>
+<div>
+<h3>Follow-up</h3>
+<div class="bars" id="fu"></div>
+<p class="small">Unger 2025. Moderate AS + moderate AR has high event rates and warrants more frequent review (Circ CVI 2018).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="causes">
+<div class="wrap cols">
+<div>
+<h2>Four in five cases are aortic</h2>
+<div class="bars" id="prev"></div>
+<p class="small">Share of mixed disease by valve among 66,073 patients with VHD in Swedish national registers (4.6% had mixed disease).</p>
+</div>
+<div>
+<h3>Main causes</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Valve</th><th>Causes</th></tr></thead>
+<tbody>
+<tr><td><b>Aortic</b></td><td>Degenerative (53% of AVRs for mixed disease); congenital, mainly bicuspid (37–49%); rheumatic (9–13%); endocarditis (~1%); prosthesis incl. PVL; radiation</td></tr>
+<tr><td><b>Mitral</b></td><td>Rheumatic; MAC (31% of patients operated for severe MAC had mixed disease); failed repair or TEER; radiation</td></tr>
+<tr><td><b>Tricuspid</b></td><td>Rheumatic (99% with mitral disease); carcinoid; leads; SLE/APS</td></tr>
+<tr><td><b>Pulmonic</b></td><td>Operated tetralogy of Fallot; carcinoid; congenital</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="terms" style="background:var(--panel)">
+<div class="wrap">
+<h2>"Mixed" does not mean the same thing everywhere</h2>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Source</th><th>"Mixed"</th><th>"Multiple"</th><th>Abbreviation</th></tr></thead>
+<tbody>
+<tr><td><b>2025 ESC</b></td><td>same valve</td><td>≥2 valves</td><td>MVHD = multiple</td></tr>
+<tr><td><b>Unger 2025 (EHJ)</b></td><td>same valve</td><td>—</td><td>MVD = mixed</td></tr>
+<tr><td><b>Unger 2016 (Nat Rev)</b></td><td>excluded</td><td>≥2 valves</td><td>MVD = multivalvular</td></tr>
+<tr><td><b>2020 ACC/AHA</b></td><td>both: AS + AR, and AS + MR, MS + AR, MS + AS</td><td>no separate term</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:12px"><b>Here, mixed means the same valve.</b> For lesions on two or more valves, see the companion page on <a href="multiple-valve-disease.html">multiple valve disease</a>.</p>
+</div>
+</section>
+
+<footer class="band" id="sources">
+<div class="wrap">
+<h3>Sources</h3>
+<p class="small">Unger P, Galloo X, Pibarot P. Mixed valvular heart disease: diagnosis and management. Eur Heart J 2025;46:2261–74, <a href="https://doi.org/10.1093/eurheartj/ehaf116">doi:10.1093/eurheartj/ehaf116</a> (its recommendation classes are from the 2021 ESC). 2025 ESC/EACTS Guidelines for valvular heart disease, Section 13. 2020 ACC/AHA Guideline for valvular heart disease, "Mixed valve disease". Unger P et al. Multiple and mixed valvular heart diseases. Circ Cardiovasc Imaging 2018;11:e007862, <a href="https://doi.org/10.1161/CIRCIMAGING.118.007862">doi:10.1161/CIRCIMAGING.118.007862</a>.</p>
+<p class="small">The grid logic follows the Unger 2025 graphical abstract and Figure 6, with three departures: possibly severe disease with symptoms or repercussions but no high gradient goes to "confirm the burden" rather than straight to "consider intervention", because the text asks for confounders to be excluded; moderate MS + moderate MR counts as severe only with a high gradient (the text's mean gradient &gt;5 mmHg), where Figure 6B calls it severe outright; and mild + moderate cells with a high gradient, symptoms or chamber change prompt re-grading rather than routine follow-up. The mitral LV thresholds are Figure 6B's MR criteria in the guideline's wording (≤60%, ≥40 mm). The CT calcium route for moderate + moderate aortic disease and DVI &gt;2.5 for native mitral valves are the authors' proposals, not guideline thresholds. A study aid compiled 2026-12-28; check classes against the guideline text before clinical use.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const G=[["mild","mild/moderate","severe"],["mild/moderate","possibly severe","severe"],["severe","severe","severe"]];
+const L=["Mild","Moderate","Severe"];
+const T={
+ aortic:{s:"AS",r:"AR",n:"aortic",sub:["","",""],hg:"Vmax ≥4.0 m/s or mean gradient ≥40 mmHg",lv:"LVEF <50% or LVESD >50 mm (>25 mm/m²)"},
+ mitral:{s:"MS",r:"MR",n:"mitral",sub:["MVA >2.0","MVA >1.5–2.0","MVA ≤1.5"],hg:"Mean gradient >5 mmHg, or DVI >2.5 (borrowed from prostheses)",lv:"LVEF ≤60% or LVESD ≥40 mm. These are MR thresholds: they count only with ≥moderate MR"}
+};
+const val=n=>+document.querySelector(`[name=${n}]:checked`).value;
+const fire=e=>e.dispatchEvent(new Event('input',{bubbles:true}));
+
+function drawGrid(){
+ const v=$('#v-mi').checked?'mitral':'aortic',t=T[v],s=val('sten'),r=val('reg');
+ let h=`<div class="h"></div>`+L.map(x=>`<div class="h">${x} ${t.r}</div>`).join('');
+ G.forEach((row,i)=>{h+=`<div class="h rh">${L[i]} ${t.s}${t.sub[i]?`<br>${t.sub[i]}`:''}</div>`+row.map((g,j)=>`<button type="button" class="cell" data-s="${i}" data-r="${j}" data-g="${g}" aria-pressed="${i===s&&j===r}" aria-label="${L[i]} ${t.s}, ${L[j]} ${t.r}: ${g}">${g.replace('/','/<wbr>')}</button>`).join('')});
+ $('#grid').innerHTML=h;
+ $('#axis').textContent=v==='aortic'?'Rows: aortic stenosis grade. Columns: aortic regurgitation grade.':'Rows: mitral stenosis grade, MVA in cm² (Unger 2025 Figure 6B; the 2025 ESC calls MVA ≤1.5 cm² severe). Columns: mitral regurgitation grade.';
+ $('#hgL').textContent=t.hg;$('#lvL').textContent=t.lv;
+ $('#exRow').hidden=v!=='mitral';
+}
+
+function decide(){
+ const v=$('#v-mi').checked?'mitral':'aortic',s=val('sten'),r=val('reg');
+ const hg=$('#hg').checked,sy=$('#sy').checked,lvBox=$('#lv').checked,ex=v==='mitral'&&$('#ex').checked;
+ const lv=v==='aortic'?lvBox:lvBox&&r>=1;
+ let g=G[s][r],note=[],verdict,detail=[];
+ if(v==='mitral'&&lvBox&&r===0&&G[s][r]==='severe')note.push('The LV box is not counted: its thresholds are for MR, and the MR here is mild. Isolated MS has no LV trigger.');
+ if(g==='possibly severe'&&hg){g='severe';note.push('Moderate + moderate with a high combined gradient counts as severe, provided confounders are ruled out: high-flow states (anaemia, hyperthyroidism, AV fistula) and lesions on other valves.')}
+ if(g==='mild'||g==='mild/moderate'){
+  if(hg){verdict='Re-check the grading';
+   detail.push(`A gradient in this range does not fit ${g==='mild'?'mild + mild':'mild + moderate'} disease. ${v==='aortic'?'Vmax ≥4.0 m/s or mean gradient ≥40 mmHg makes the AS severe by itself':'The stenosis or the regurgitation is probably worse than graded'}: re-grade both lesions, rule out high flow, and use the discordance check below.`);
+  }else if(sy||lvBox||ex){verdict='Look for another cause';
+   detail.push(`${g==='mild'?'Mild + mild':'Mild + moderate'} disease is not expected to cause symptoms or chamber change. Look for another cause, and re-check both grades (exercise echo can show whether the gradient rises).`);
+  }else{verdict='Follow up yearly';detail.push('Clinical review and echo every year.'+(v==='aortic'?' There is no evidence that mild + moderate or mild + mild aortic disease harms outcome.':''))}
+ }else if(g==='possibly severe'){
+  if(sy||lv||ex){verdict='Confirm the burden before deciding';
+   detail.push('Symptoms or repercussions, but the gradient is below the combined threshold. Exclude confounders (another valve lesion, a failing ventricle lowering the gradient).');
+   detail.push(v==='aortic'?'Then: CT calcium score (>1200 AU women, >2000 AU men, an authors\' proposal for this setting), CMR regurgitant fraction, GLS and NT-proBNP.':'Then: 3D planimetry, exercise haemodynamics, and filling pressure by biomarkers or catheter (ACC/AHA 2a).');
+   detail.push('If the valve proves severe overall, consider intervention. (Unger 2025\'s abstract goes straight to "consider intervention" here; its text asks for confounders to be excluded first.)');
+  }else{verdict='Follow up every 6 months';detail.push('Possibly severe without repercussions. Re-check the gradient and the chambers at each visit.')}
+ }else{
+  if(sy||lv){verdict='Consider intervention';
+   if(v==='aortic'){
+    if(s===1&&r===1){
+     if(sy)detail.push('Symptomatic moderate AS (AVA >1 cm²) + moderate AR with mean gradient ≥40 mmHg or Vmax ≥4.0 m/s: intervention, ESC 2025 I B · AVR, ACC/AHA 2020 1 (B-NR).');
+     else detail.push('Asymptomatic: intervention if Vmax ≥4.0 m/s and LVEF <50% not due to other cardiac disease, ESC 2025 I C · SAVR, ACC/AHA 2020 1 (C-EO). A mean gradient ≥40 mmHg without Vmax ≥4.0 m/s, or LV dilatation with LVEF ≥50%, does not meet this row.');
+    }else detail.push(s===2&&r===2?'Severe AS and severe AR: treat by both lesions\' own recommendations.':`A severe ${s===2?'AS':'AR'} component: treat by that lesion's own recommendations.`);
+    detail.push(s===0?'Options: SAVR or aortic valve repair. TAVI for AR only in symptomatic patients ineligible for surgery (2025 ESC IIb B).':'Options: SAVR, Ross procedure, TAVI. In AS-predominant mixed disease, TAVI results are at least as good as in pure AS.');
+   }else{
+    if(s===2)detail.push('MVA ≤1.5 cm²: apply the isolated mitral stenosis recommendations (2025 ESC).'+(lv&&!sy?' LV dilatation or dysfunction here reflects the MR component.':''));
+    else if(r===2)detail.push('MR predominates: follow the MR recommendations, with repair where feasible (Unger 2025: manage by the predominant lesion). The 2025 ESC replacement sentence covers moderate MR only.');
+    else detail.push('MVA >1.5 cm² with moderate MR: may be evaluated for valve replacement on symptoms, anatomy, transmitral gradient and cardiac damage (2025 ESC).');
+    detail.push('Rheumatic valves: balloon commissurotomy is contraindicated with more than mild MR. Options: repair, replacement, TEER, TMVR.');
+   }
+  }else if(ex){verdict='Consider intervention';detail.push('Asymptomatic, with AF, SPAP >50 mmHg or LAVI ≥60 mL/m²: IIa in Unger 2025\'s framing, taken from the 2021 ESC. The 2025 ESC regrouped these markers for primary MR.')}
+  else{verdict='Close follow-up every 6 months';detail.push('Asymptomatic severe disease without repercussions. Exercise testing can unmask symptoms.');
+   if(v==='aortic')detail.push(s===2?'Severe AS keeps its own asymptomatic triggers in the 2025 ESC: intervention should be considered (IIa) with LVEF <55%, or with LVEF ≥50% if procedural risk is low.':'Severe AR keeps its own asymptomatic triggers: the LV size and function thresholds of the AR recommendations.');
+  }
+ }
+ $('#out').innerHTML=`<div class="g">Whole valve: ${g}</div><div class="v">${verdict}</div>${note.map(n=>`<p>${n}</p>`).join('')}${detail.map(d=>`<p>${d}</p>`).join('')}`;
+}
+function all(){drawGrid();decide()}
+
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('.cell');if(!b)return;const s=$('#s'+b.dataset.s),r=$('#r'+b.dataset.r);s.checked=true;r.checked=true;fire(s);fire(r);all();$(`.cell[data-s="${b.dataset.s}"][data-r="${b.dataset.r}"]`)?.focus()});
+document.querySelectorAll('#v-ao,#v-mi,#hg,#sy,#lv,#ex,[name=sten],[name=reg]').forEach(e=>e.addEventListener('change',all));
+
+function disc(){
+ const v=$('#dv').value,a=parseFloat($('#da').value),g=parseFloat($('#dg').value);
+ if(!(a>0)||!(g>=0)){$('#dout').innerHTML='<p>Enter an area and a mean gradient.</p>';return}
+ let h,p;
+ if(v==='aortic'){
+  if(a<=1&&g>=40){h='Concordant severe AS';p='Area and gradient agree. Look at AR anyway: it adds to the burden.'}
+  else if(a>1&&g>=40){h='Discordant high-gradient AS';p='The gradient is higher than the area predicts. Look for AR (58% had ≥2+ AR in the cohort that defined this pattern) and rule out high-flow states. Prognosis matches concordant severe AS.'}
+  else if(a<=1){h='Small area, low gradient';p='Think low flow: check SVi and LVEF, and other valves (MR, MS or TR can each cause it). DSE or CT calcium score. In advanced mixed disease a failing ventricle also lowers the gradient (LVEF ≤50% with Vmax ≤2.8 m/s marked high risk).'}
+  else{h='Not in the severe range by area or gradient';p='If moderate AR coexists, moderate + moderate is possibly severe: use the grid above.'}
+ }else{
+  if(a<=1.5&&g>5){h='Concordant severe MS';p='Area and gradient agree. If MR is ≥moderate, the gradient carries both lesions.'}
+  else if(a>1.5&&g>10){h='Discordant high-gradient MS';p='Look for MR (mixed mitral disease), high flow and a fast heart rate. The gradient, not the area, predicted outcome in MAC and in rheumatic MS with MR.'}
+  else if(a<=1.5){h='Small area, low gradient';p='Low flow or a slow heart rate? AS or TR on another valve can lower the mitral gradient. Confirm the area by planimetry or 3D.'}
+  else if(g>5){h='Gradient above what the area predicts';p='With ≥moderate MR, moderate MS + moderate MR is generally severe when the mean gradient is >5 mmHg (Unger 2025).'}
+  else{h='Not in the severe range by area or gradient';p='Re-grade if MR or heart rate changes.'}
+ }
+ $('#dout').innerHTML=`<div class="v">${h}</div><p>${p}</p>`;
+}
+['#dv','#da','#dg'].forEach(s=>{$(s).addEventListener('input',disc);$(s).addEventListener('change',disc)});
+
+const figs=[["≥4 m/s","Peak aortic velocity predicted the need for AVR better than AS or AR grade alone (Zilberszac 2013)"],["81%","of 213 patients with ≥moderate AS + ≥moderate AR developed severe symptoms within 2.9 years (Egbe, Eur Heart J 2016), a pace like that of severe isolated AS"],["45 mmHg","mortality risk rises steeply up to this peak gradient; AVR helped regardless of AVA (Isaza 2020)"],["≥6 mmHg","transmitral gradient was the only independent echo predictor in rheumatic MS + MR (Cho 2020)"]];
+$('#figs').innerHTML=figs.map(([b,t])=>`<div class="fig"><b>${b}</b>${t}</div>`).join('');
+const bar=(l,v,max,c='',u='%')=>`<div class="bar"><span>${l}</span><i class="${c}" style="width:${v/max*100}%"></i><em>${v}${u}</em></div>`;
+$('#egbe').innerHTML=bar('Moderate AS + AR',71,100)+bar('Severe AS alone',68,100,'b');
+$('#prev').innerHTML=[["Aortic",81.6],["Mitral",11.3],["Pulmonic",5.9],["Tricuspid",1.2]].map(([l,v],i)=>bar(l,v,100,i?'b':'')).join('');
+$('#fu').innerHTML=[["Mild, mild/mod",12],["Possibly severe",6],["Severe, no repercussions",6]].map(([l,v],i)=>bar(l,v,12,i?'':'b',' mo')).join('');
+
+const U={
+ ao:[["Stenosis","DVI · modified Bernoulli · continuity · CT calcium score"],["Regurgitation","Vena contracta, PISA · regurgitant fraction · phase-contrast CMR"],["Global burden","Gradient and peak velocity · relative wall thickness · advanced diastolic dysfunction · CMR volumes and LGE · NT-proBNP"]],
+ mi:[["Stenosis","Transmitral gradient"],["Regurgitation","PISA · integrative"],["Global burden","Gradient and peak velocity · LA volume · PA pressure"]],
+ pu:[["Stenosis","Modified Bernoulli if proximal velocity is raised (about 1 m/s) · RVSP from TR velocity"],["Regurgitation","—"],["Global burden","Gradient and peak velocity"]],
+ tr:[["Stenosis","Mean gradient >5 mmHg · TVA ≤1.0 cm²"],["Regurgitation","Vena contracta, PISA · integrative"],["Global burden","Gradient. No validated marker for balanced right-sided disease"]]
+};
+function use(){const k=document.querySelector('[name=tv]:checked').value;$('#use').innerHTML=U[k].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}
+document.querySelectorAll('[name=tv]').forEach(e=>e.addEventListener('change',use));
+
+addEventListener('DOMContentLoaded',()=>{all();disc();use()});
+setTimeout(()=>{all();disc();use()},400);
+all();disc();use();
+}
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiple valve disease</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#575c67,#a7acb6);--line:light-dark(#e4e1db,#2b2f36);--panel:light-dark(#f5f3ef,#181b20);--red:light-dark(#c8102e,#ff5a6c);--redf:light-dark(#fbe1e5,#3b1820);--blue:light-dark(#1f4fd1,#86a2ff);--bluef:light-dark(#e2e8fb,#19223c);--blue2:light-dark(#b9c8f5,#2c3c6e);--on:light-dark(#ffffff,#16181d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Source Sans 3",system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--bluef)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{text-decoration:none;font-weight:600}
+.tool{background:var(--bg);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#1f4fd118,#00000060)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips button,.seg button{font:600 15px "Source Sans 3",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mx{display:grid;grid-template-columns:5.2em repeat(4,minmax(0,1fr));gap:5px}
+.mx .h{font-size:14px;color:var(--mute);font-weight:700;display:flex;align-items:end;justify-content:center;text-align:center}
+.mx .rh{justify-content:flex-end;align-items:center;text-align:right;padding-right:4px}
+.mx .ax{grid-column:span 4;color:var(--ink);font-size:13px;border-bottom:2px solid var(--ink);padding-bottom:3px}
+.mx .corner{justify-content:flex-end;text-align:right;color:var(--ink);font-size:12px;line-height:1.15;padding-right:4px}
+.mx .sep{grid-column:1/-1;justify-content:flex-start;text-align:left;color:var(--ink);font-size:13px;border-top:2px solid var(--ink);padding-top:6px;margin-top:4px}
+.axis{font-size:13px;color:var(--mute);margin:8px 0 0}
+.mx .sh,.mxnote{display:none}
+.mx .k{font:600 13px/1.25 "Source Sans 3",sans-serif;border:0;border-radius:8px;min-height:58px;padding:6px;cursor:pointer;background:var(--bluef);color:var(--ink);text-align:left;overflow:hidden;hyphens:auto;overflow-wrap:anywhere}
+.mx .k.d{background:var(--panel);color:var(--mute);cursor:default}
+.mx .k.e{background:transparent;color:var(--mute);border:1px dashed var(--line);cursor:default}
+.mx .k.hl{background:var(--blue);color:var(--on)}
+.mx .k[aria-pressed=true]{outline:3px solid var(--red);outline-offset:2px}
+.mx .k.rob{background:var(--redf);cursor:default}
+.mx .k.alt{background:var(--panel);cursor:default}
+.det{margin-top:14px;border-left:4px solid var(--blue);background:var(--panel);border-radius:0 10px 10px 0;padding:12px 16px}
+.det h3{margin-bottom:6px}
+.det .now{font-size:18px;font-weight:600;margin-bottom:8px}
+.det .why{color:var(--mute);font-size:15px;margin-bottom:8px}
+.ver{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:4px 12px;font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.ver b{color:var(--mute)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px)}
+.steps{display:grid;gap:8px;margin:12px 0}
+.step{display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:12px;align-items:start;padding:10px 12px;border-radius:10px;background:var(--panel)}
+.step i{font:800 22px/1 Archivo,sans-serif;font-style:normal;color:var(--blue)}
+.step b{display:block}
+.step span{font-size:15px;color:var(--mute)}
+.final{background:var(--red);color:var(--on);border-radius:10px;padding:14px 16px}
+.final b{font:800 20px/1.15 Archivo,sans-serif;display:block;margin-bottom:4px}
+.hist{display:grid;grid-template-columns:12em repeat(5,minmax(5.2em,1fr));gap:5px;min-width:640px;font-size:14px}
+.hist .h{font-weight:700;color:var(--mute);font-size:13px;align-self:end}
+.hist .n{font-weight:700;align-self:center}
+.c{border-radius:6px;padding:6px 7px;text-align:center;font-weight:700;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.c1{background:var(--red);color:var(--on)}.c2a{background:var(--blue);color:var(--on)}.c2b{background:var(--blue2)}.c0{background:var(--panel);color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:7px;margin:10px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:15px}
+.bar .t{position:relative;height:22px;background:var(--panel);border-radius:4px}
+.bar .t i{position:absolute;top:0;bottom:0;background:var(--blue);border-radius:4px}
+.bar .t i.r{background:var(--red)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+form.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:10px 0}
+form.f label{display:grid;gap:4px;font-weight:600;font-size:15px}
+select{font:16px "Source Sans 3",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px 12px;margin:8px 0}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--blue);flex:none}
+.out{border-left:4px solid var(--red);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out .v{font:800 22px/1.15 Archivo,sans-serif;color:var(--red);margin-bottom:6px}
+.out p{margin:0 0 .4em;font-size:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.flow span{background:var(--blue);color:var(--on);font:700 17px Archivo,sans-serif;padding:10px 16px;border-radius:8px}
+.flow em{font-style:normal;color:var(--mute);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.mx .lg{display:none}.mx .sh{display:inline}.mxnote{display:block}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}.mx{grid-template-columns:3.4em repeat(4,minmax(0,1fr))}.mx .k{font-size:12px;min-height:50px;padding:4px}.bar{grid-template-columns:6em minmax(0,1fr) 3.4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px;font-weight:400}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;font-weight:400;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
+    <a href="index.html">개요</a>
+    <a href="aortic-stenosis.html">AS</a>
+    <a href="mitral-regurgitation.html">MR</a>
+    <a href="mixed-valve-disease.html">복합 판막</a>
+    <a href="multiple-valve-disease.html" aria-current="page">다판막</a>
+    <a href="guidelines.html">최신 가이드라인</a>
+    <a href="guideline-history.html">가이드라인 변천</a>
+    <a href="korea-reimbursement.html">한국 급여</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<section class="band hero">
+<div class="wrap">
+<div>
+<h1>Multiple valve disease</h1>
+<p class="lead"><b>Lesions on two or more valves.</b> (Stenosis and regurgitation on the same valve: <a href="mixed-valve-disease.html">mixed valve disease</a>.) One valve's lesion changes the flow, preload or compliance that another valve's measurement depends on, so <b>single-lesion methods go wrong in predictable ways.</b></p>
+<p>The matrix is the 2025 ESC Table 9. <b>Pick the lesion you are grading (column), then the other lesion present (row).</b> The chips light up the five patterns that run through it.</p>
+<p class="small">Each cell also shows its 2016 (Nat Rev Cardiol) and 2018 (Circ Cardiovasc Imaging) ancestors, so you can see what was added or dropped.</p>
+</div>
+<div class="tool" aria-label="Echo pitfall matrix">
+<div class="chips" id="pats" role="group" aria-label="Highlight a pattern"></div>
+<div class="mx" id="mx" aria-describedby="mxaxis"></div>
+<p class="axis" id="mxaxis">Columns (x): the lesion being graded. Rows (y): the other lesion present, which distorts that grading; grey diagonal cells are the same lesion. The two bottom rows are Table 9's summary: the measures that stay robust for each graded lesion, and the other imaging to use if echo is unclear.</p>
+<p class="axis mxnote">Short labels on small screens; tap a cell for the full text. LFLG = low-flow, low-gradient · RVol = regurgitant volume · ΔP = gradient · VC = vena contracta · SMR = secondary MR · PHT = pressure half-time.</p>
+<div class="det" id="det" aria-live="polite"></div>
+</div>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#scenarios">Scenarios</a><a href="#surgery">Concomitant surgery</a><a href="#asmr">AS + MR</a><a href="#cost">Surgical risk</a><a href="#order">Sequencing</a><a href="#beyond">Beyond echo</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="scenarios">
+<div class="wrap cols">
+<div>
+<h2>Three scenarios, four steps</h2>
+<p>Neither guideline has a multiple-VHD algorithm. This one, first proposed in 2016 and drawn in 2018 by the ESC Council on VHD, is the working framework.</p>
+<div class="chips" id="scn" role="radiogroup" aria-label="Scenario"></div>
+<div class="steps" id="steps"></div>
+</div>
+<div>
+<div class="final" id="fin" aria-live="polite"></div>
+<h3 style="margin-top:22px">What tips the non-severe lesion</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Treat it now</th><th>Leave it</th></tr></thead>
+<tbody>
+<tr><td>Fast expected progression (heavily calcified AS, rising Vmax)</td><td>Asymptomatic: wait for a Class I trigger</td></tr>
+<tr><td>High redo risk later (redo surgery for secondary TR: 10–25% mortality)</td><td>Very elderly: a single-valve operation can be right even if incomplete</td></tr>
+<tr><td>Dilated tricuspid annulus (≥40 mm or &gt;21 mm/m²), weighed against pacemaker risk (mild TR: IIb in 2025 ESC)</td><td>Secondary MR likely to regress after AVR</td></tr>
+<tr><td>Long life expectancy</td><td>A transcatheter option later (TAVI after CABG)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="small">Severe MS with moderate aortic disease: balloon commissurotomy can postpone surgery on both valves; few later need AVR.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="surgery" style="background:var(--panel)">
+<div class="wrap">
+<h2>Concomitant surgery: ACC/AHA pared it back, the ESC kept and widened it</h2>
+<p>Class for treating a second lesion during cardiac surgery for another indication (another valve, CABG or the aorta), by guideline edition. <b>ACC/AHA 2020</b> removed the moderate-MR and severe primary MR rows and downgraded moderate AS to 2b. <b>The 2025 ESC</b> downgraded mild TR with a dilated annulus to IIb, extended moderate TR to primary or secondary TR, added moderate secondary MR at CABG (IIb B) and a Class I row for severe MR at surgery on another valve. Severe secondary MR at CABG has been Class I in every ESC edition.</p>
+<div class="scroll"><div class="hist" id="hist"></div></div>
+<p class="small">Checked cell by cell against the original guideline documents. "—" or "removed" means no row. ESC 2012 and 2017 rows for severe secondary MR at CABG require LVEF &gt;30%. The moderate TR rows carry conditions in older editions (annulus ≥40 mm in ESC 2012/2017; annular dilatation or prior right heart failure in AHA/ACC 2014 and ACC/AHA 2020) that the 2025 ESC dropped. The 2017 AHA/ACC focused update changed moderate secondary MR at CABG to IIb B-R. Unger 2016 and 2018 give the AHA/ACC 2014 secondary-MR row as "at AVR" (the original says "CABG or AVR") and the ESC 2012 MR rows as "no clear position" (the original has the at-CABG rows shown).</p>
+</div>
+</section>
+
+<section class="band" id="asmr">
+<div class="wrap">
+<h2>Severe AS with MR: will the MR fall after the aortic valve is fixed?</h2>
+<p>The commonest left-sided pair: ≥moderate MR in about 27–40% of patients having AS intervention. <b>MR regresses in 50–70% after SAVR and in about half after TAVR (estimates 30–60%)</b>, but ≥moderate MR persists in 30–50% after TAVR, with 4-year mortality around 44% against 32–35% when MR improved or was mild.</p>
+<div class="cols">
+<div class="tool">
+<h3>Patient</h3>
+<form class="f" onsubmit="return false">
+<label for="mrs">MR severity<select id="mrs"><option value="mild">Mild</option><option value="moderate" selected>Moderate</option><option value="severe">Severe</option></select></label>
+<label for="mre">MR aetiology<select id="mre"><option value="secondary" selected>Secondary</option><option value="primary">Primary</option></select></label>
+<label for="rsk">Surgical risk<select id="rsk"><option value="low" selected>Low / intermediate</option><option value="high">High</option><option value="pro">Prohibitive</option></select></label>
+</form>
+<p style="margin:10px 0 2px"><b>Signs that MR will persist</b></p>
+<div class="checks">
+<label><input type="checkbox" id="af"> Atrial fibrillation</label>
+<label><input type="checkbox" id="la"> Dilated left atrium</label>
+<label><input type="checkbox" id="ph"> Pulmonary hypertension</label>
+<label><input type="checkbox" id="mac"> Heavy annular calcification</label>
+<label><input type="checkbox" id="lg"> Low transaortic gradient</label>
+<label><input type="checkbox" id="se"> Self-expanding TAVI valve planned</label>
+</div>
+</div>
+<div>
+<div class="out" id="mrout" aria-live="polite"></div>
+<p class="small" style="margin-top:10px">The headline follows Unger et al. 2016 Figure 5, an expert algorithm adapted from Nombela-Franco 2014 that its authors say "requires validation". The figure uses the likelihood of improvement (no AF, LA dilatation or PH) only to branch moderate secondary MR. The other three signs come from Unger 2016 and the 2025 Heart Valve Collaboratory paper and are shown as modifiers, not scored. ACC/AHA 2020 Table 21 covers only severe AS with severe MR, merges high and prohibitive risk, and branches on repairability; where it applies, its choice is shown under the result. Neither ACC/AHA 2020 nor the 2025 ESC has a recommendation for moderate MR at AVR or TAVI.</p>
+</div>
+</div>
+<h3 style="margin-top:24px">How often the MR improves</h3>
+<div class="bars" id="mrbars"></div>
+<p class="small">Ranges as reported in Zaid et al., J Am Coll Cardiol 2025, from the cited studies.</p>
+</div>
+</section>
+
+<section class="band" id="cost" style="background:var(--redf)">
+<div class="wrap cols">
+<div>
+<h2>Multivalve surgery carries more operative risk</h2>
+<div class="bars" id="sts"></div>
+<p class="small">Unadjusted operative mortality, STS database 1993–2007 (623,039 valve operations; 10.9% multiple). Mortality fell over the period despite worse risk profiles. Isolated tricuspid surgery (10.0%) is already high-risk; adding mitral surgery (9.7%) did not raise it.</p>
+</div>
+<div>
+<h3>And what the untreated lesion will do</h3>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Lesion left alone</th><th>Natural history</th></tr></thead>
+<tbody>
+<tr><td><b>Mild–moderate AS</b></td><td>Vmax +0.3 m/s, mean gradient +7 mmHg, AVA −0.1 cm² per year; faster if calcified</td></tr>
+<tr><td><b>Moderate AR</b></td><td>1.9% per year progress to severe</td></tr>
+<tr><td><b>Rheumatic MS</b></td><td>MVA −0.09 cm² per year</td></tr>
+<tr><td><b>Moderate–severe AS at CABG</b></td><td>More than twice the long-term mortality</td></tr>
+<tr><td><b>Secondary TR at left-sided surgery</b></td><td>Lower survival; redo surgery 10–25% mortality</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin-top:12px"><b>Technique:</b> repair the mitral valve rather than replace it when the aortic valve is replaced (STS: 39% lower operative mortality risk), use the same prosthesis type in both positions, and annuloplasty for TR.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="order">
+<div class="wrap cols">
+<div>
+<h2>Transcatheter: go downstream first</h2>
+<div class="flow"><span>Aortic</span><em>→</em><span>Mitral</span><em>→</em><span>Tricuspid</span></div>
+<p>Treating the downstream valve first avoids haemodynamic deterioration and lets secondary MR and TR shrink. <b>Re-grade the upstream valves under the new loading, usually at about 3 months</b> (2025 ESC).</p>
+<p>Concomitant TAVR + TEER in one session: about 85–95% technical success and 4–7% 30-day mortality in small, selected series. No randomized data.</p>
+</div>
+<div>
+<h3>Both atrioventricular valves leaking</h3>
+<p>Usually one of two origins: <b>HFrEF</b> (ventricular secondary MR + TR) or <b>atrial dilatation</b> (atrial MR + TR, often TR &gt; MR). <b>TR lowers LV preload and can make secondary MR look smaller</b> (Table 9). In a staged transcatheter approach, re-assess the upstream valve under the new loading after the downstream one is treated (2025 ESC): here, re-grade the TR after the MR is treated.</p>
+<h3>Follow-up</h3>
+<p>One lesion clearly predominant: that lesion's schedule. <b>Severities balanced: shorter intervals than any single lesion</b>, in a heart valve clinic.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="beyond" style="background:var(--panel)">
+<div class="wrap">
+<h2>Beyond echo, the same trap in other forms</h2>
+<div class="cols">
+<p><b>Thermodilution with severe TR</b> reads cardiac output falsely low, so the Gorlin AVA comes out too small and AS looks worse than it is.</p>
+<p><b>Dobutamine may not raise forward flow when MR steals it.</b> Use the CT calcium score to separate true from pseudo-severe AS (&gt;2000 AU men, &gt;1200 AU women).</p>
+<p><b>CMR regurgitant volume from ventricular volumes assumes one leaking valve.</b> With two, measure each by phase-contrast.</p>
+</div>
+</div>
+</section>
+
+<footer class="band" id="sources">
+<div class="wrap">
+<h3>Sources</h3>
+<p class="small">2025 ESC/EACTS Guidelines for valvular heart disease, Section 13 and Table 9 (transcribed from the PDF). 2020 ACC/AHA Guideline for valvular heart disease. Unger P, Clavel M-A, Lindman BR, Mathieu P, Pibarot P. Pathophysiology and management of multivalvular disease. Nat Rev Cardiol 2016;13:429–40, free author manuscript at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5129845/">PMC5129845</a>. Unger P, Pibarot P, Tribouilloy C, et al. Multiple and mixed valvular heart diseases. Circ Cardiovasc Imaging 2018;11:e007862, <a href="https://doi.org/10.1161/CIRCIMAGING.118.007862">doi:10.1161/CIRCIMAGING.118.007862</a>. Zaid S, Ng V, Hahn RT, Ailawadi G, Tang GHL. Aortic stenosis and mitral regurgitation. J Am Coll Cardiol 2025;86:271–9, <a href="https://doi.org/10.1016/j.jacc.2025.05.053">doi:10.1016/j.jacc.2025.05.053</a>.</p>
+<p class="small">Source quirks: the 2018 table's footnote has its axes reversed (the cells follow rows = other lesion, columns = graded lesion); the 2016 review cites some of its guideline references off by one. A study aid compiled 2026-12-28; check classes against the guideline text before clinical use.</p>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const C=["AS","AR","MS","MR"],R=["AS","AR","MS","MR","TR"];
+const X={
+"AS>AR":{n:"PHT unreliable · LV volume increase less pronounced",w:"Hypertrophy and disproportionate diastolic pressure overload",a:"PHT unreliable",b:"AR PHT unreliable. Solution: peak velocity and mean gradient reflect both AR and AS",p:["pht"]},
+"AS>MS":{n:"PHT unreliable · low gradient from low flow possible",w:"LV compliance falls",a:"PHT unreliable; low-flow, low-gradient MS can occur",b:"Same, with a solution: 3D echo for the anatomic mitral area",p:["pht","under"]},
+"AS>MR":{n:"Regurgitant volume ↑ · colour jet area ↑",w:"Afterload and the transmitral systolic gradient rise. Grade by EROA and vena contracta",a:"High MR volume; jet area ↑; EROA less affected",b:"Same, with a solution: CMR for MR volume and fraction",p:["over"]},
+"AR>AS":{n:"Simplified Bernoulli overestimates the gradient if LVOT velocity is high",w:"Mixed aortic disease: Vmax and mean gradient carry both lesions",a:"Bernoulli may not apply; Gorlin with thermodilution invalid; continuity applicable; Vmax reflects both",b:"Same, plus: most echo parameters reflect only one component",p:[]},
+"AR>MS":{n:"PHT unreliable · MVA by continuity (aortic forward flow) unreliable",w:"Gradient falls and LV compliance changes",a:"AR jet can be mistaken for the MS jet; continuity unreliable",b:"Plus PHT unreliable. Solutions: 3D area, or use pulmonic flow as the continuity reference",p:["pht","borrow"]},
+"AR>MR":{n:"Volumetric method (net aortic forward flow) invalid · mitral-to-aortic VTI ratio unreliable",w:"Transaortic flow rises",a:"Doppler volumetric method invalid",b:"Plus VTI ratio unreliable. Solution: PISA remains accurate",p:["borrow"]},
+"MS>AS":{n:"Low-flow, low-gradient AS possible",w:"Reduced LV filling lowers forward flow",a:"Low-flow, low-gradient AS common",b:"Same, with a solution: DSE or CT calcium score",p:["under"]},
+"MS>AR":{n:"LV volume increase less pronounced",w:"Reduced preload. Wide pulse pressure may be absent",a:"MS can blunt the increase in pulse pressure",b:"Blunts pulse pressure and LV dilation",p:[]},
+"MS>MR":{n:"Mitral-to-aortic VTI ratio unreliable · calcification may shadow the jet",w:"Mitral VTI rises from the stenosis",a:"Not affected",b:"VTI ratio unreliable. Solution: mitral gradient reflects MS + MR",p:["borrow"]},
+"MR>AS":{n:"Low-flow, low-gradient AS · AS confused with the MR jet",w:"MR steals forward flow",a:"Low-flow, low-gradient AS common; MR jet not to be mistaken for the AS jet",b:"Same, with a solution: DSE or CT calcium score",p:["under"]},
+"MR>AR":{n:"PHT unreliable · volumetric method (net mitral forward flow) invalid",w:"LV compliance altered",a:"Doppler volumetric method inapplicable; PHT can be unreliable",b:"Same, with a solution: CMR for AR and MR volumes",p:["pht","borrow"]},
+"MR>MS":{n:"PHT unreliable · continuity equation unreliable",w:"LA and LV compliance altered; transmitral flow rises. Mixed mitral disease: mean gradient carries both",a:"Continuity unreliable; PHT unreliable; Gorlin with thermodilution invalid",b:"Same, with a solution: mitral gradient reflects MS + MR",p:["pht","borrow"]},
+"TR>AS":{n:"Low-flow, low-gradient AS possible",w:"TR lowers forward flow",a:"",b:"",p:["under","tr"]},
+"TR>MS":{n:"Low gradient possible · PHT may be less reliable",w:"Impaired LV filling and ventricular interdependence",a:"",b:"",p:["under","pht","tr"]},
+"TR>MR":{n:"Regurgitant volume ↓ in secondary MR possible",w:"Decreased preload can make MR look smaller",a:"",b:"",p:["tr"]}
+};
+const ROB={AS:"AVA (continuity), DVI",AR:"EROA (PISA), vena contracta",MS:"Planimetry, 3D MVA (TOE)",MR:"EROA (PISA), vena contracta"};
+const ALT={AS:"CT calcium score",AR:"CMR RVol, RF",MS:"—",MR:"CMR RVol, RF"};
+const SH={"AS>AR":"PHT unreliable","AS>MS":"PHT unreliable","AS>MR":"RVol ↑","AR>AS":"ΔP over-read","AR>MS":"PHT unreliable","AR>MR":"Vol. method invalid","MS>AS":"LFLG AS","MS>AR":"LV dilation blunted","MS>MR":"VTI ratio unreliable","MR>AS":"LFLG AS","MR>AR":"PHT unreliable","MR>MS":"PHT unreliable","TR>AS":"LFLG AS","TR>MS":"Low gradient","TR>MR":"SMR RVol ↓"};
+const ROBS={AS:"AVA, DVI",AR:"EROA, VC",MS:"Planim. / 3D MVA",MR:"EROA, VC"};
+const MIX={AS:["AR","In mixed AR + AS, Vmax and mean gradient reflect the combined burden"],MS:["MR","In mixed MR + MS, the mean gradient reflects the combined burden"]};
+const P=[["all","All cells"],["under","Stenosis under-called"],["over","MR over-called beside AS"],["pht","Pressure half-time fails"],["borrow","Borrowed flow breaks"],["tr","TR reaches left"]];
+const PT={under:"Low flow from a neighbour lowers the gradient, so a severe stenosis can look moderate. Area and planimetry are the guard.",over:"AS raises the systolic driving pressure, so MR volume and jet area rise. Grade by EROA and vena contracta.",pht:"Flagged in six cells, all in the AR and MS columns: both are graded by a diastolic decay that depends on compliance.",borrow:"If the reference flow crosses a diseased valve, the calculation inherits that valve's error.",tr:"TR lowers LV preload: AS turns low-flow, the MS gradient falls, secondary MR looks smaller.",all:""};
+let sel="AS>MR",pat="all";
+
+function draw(){
+ let h=`<div class="h"></div><div class="h ax">Lesion being graded →</div><div class="h corner">Other lesion present ↓</div>`+C.map(c=>`<div class="h">${c}</div>`).join('');
+ R.forEach(r=>{h+=`<div class="h rh">+ ${r}</div>`;C.forEach(c=>{const k=r+'>'+c,x=X[k];
+  if(r===c)h+=`<div class="k d" aria-hidden="true"></div>`;
+  else if(!x)h+=`<div class="k e">no entry</div>`;
+  else h+=`<button type="button" class="k${pat!=='all'&&x.p.includes(pat)?' hl':''}" data-k="${k}" aria-pressed="${k===sel}" aria-label="Grading ${c} with ${r}"><span class="lg">${x.n.split(' · ')[0]}</span><span class="sh">${SH[k]}</span></button>`})});
+ h+=`<div class="h sep">Table 9 summary rows: what to rely on for each graded lesion</div>`;
+ h+=`<div class="h rh">Robust</div>`+C.map(c=>`<div class="k rob"><span class="lg">${ROB[c]}${MIX[c]?`<br><i>Mixed ${MIX[c][0]} + ${c}: gradient</i>`:''}</span><span class="sh">${ROBS[c]}${MIX[c]?'<br><i>mixed: ΔP</i>':''}</span></div>`).join('');
+ h+=`<div class="h rh">Other imaging</div>`+C.map(c=>`<div class="k alt">${ALT[c]}</div>`).join('');
+ $('#mx').innerHTML=h;
+ $('#pats').innerHTML=P.map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${k===pat}">${l}</button>`).join('');
+ const x=X[sel],[r,c]=sel.split('>');
+ $('#det').innerHTML=`<h3>Grading ${c} when ${r} is also present</h3><div class="now">${x.n}</div><div class="why">${x.w}. Use instead: ${ROB[c]}${ALT[c]!=='—'?'; if unclear, '+ALT[c]:''}.${MIX[c]&&MIX[c][0]===r?' '+MIX[c][1]+' (Table 9).':''}</div>${pat!=='all'?`<p><b>${P.find(p=>p[0]===pat)[1]}:</b> ${PT[pat]}</p>`:''}<div class="ver"><b>2025</b><span>${x.n}</span><b>2018</b><span>${x.b||'no TR row'}</span><b>2016</b><span>${x.a||'no TR row'}</span></div>`;
+}
+$('#mx').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;sel=b.dataset.k;save();draw();$(`button[data-k="${sel}"]`)?.focus()});
+$('#pats').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;pat=b.dataset.p;if(pat!=='all'&&!X[sel].p.includes(pat))sel=Object.keys(X).find(k=>X[k].p.includes(pat));save();draw()});
+
+const S={
+ sev:{l:"≥2 severe lesions",o:"Double (or triple) valve surgery usually considered",d:"2025 ESC: treating all severe lesions together is recommended (Class I). ACC/AHA 2020: Class 1 for severe AS, AR and TR at other cardiac surgery, but severe secondary MR at CABG is 2a and severe MR at AVR has no class (Table 21 offers surgical or transcatheter options). At high or extreme surgical risk: transcatheter, combined or staged."},
+ one:{l:"1 severe + ≥1 non-severe",o:"Correct the predominant lesion by its own guideline, AND decide the non-severe one case by case",d:"Concomitant correction, staged correction, or conservative. Every existing row for a non-severe second lesion is Class IIa or IIb."},
+ non:{l:"≥2 non-severe lesions",o:"Case by case, by the global consequences of all lesions",d:"Not covered by guidelines. Measure the combined burden: peak VO₂, LV GLS, TAPSE or RV strain, natriuretic peptides, PA pressure at rest and on exercise."}
+};
+const ST=[["Number, type and severity of each lesion","Doppler echo; then DSE, catheterization, CMR, CT"],["Symptoms, and are the valves the cause?","Exercise test, ECG; exercise echo, BNP"],["Repercussions: LV or RV dysfunction, PH, AF","Doppler echo; exercise or dobutamine echo, CMR, catheterization"],["Indication, type and timing","Heart Team: risk scores, frailty, reintervention risk, natural history of the unoperated valve"]];
+let scn="one";
+function drawS(){
+ $('#scn').innerHTML=Object.entries(S).map(([k,v])=>`<button type="button" role="radio" data-s="${k}" aria-checked="${k===scn}" aria-pressed="${k===scn}">${v.l}</button>`).join('');
+ $('#steps').innerHTML=ST.map(([a,b],i)=>`<div class="step"><i>${i+1}</i><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+ $('#fin').innerHTML=`<b>${S[scn].o}</b>${S[scn].d}`;
+}
+$('#scn').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;scn=b.dataset.s;save();drawS()});
+
+const E=["ESC 2012","AHA/ACC 2014","ESC 2017","ACC/AHA 2020","ESC 2025"];
+const H=[
+ ["Severe AS",["I C","I B","I C","1 B-NR","I C"]],
+ ["Moderate AS",["IIa C","IIa C","IIa C","2b C-EO","IIa C"]],
+ ["Severe AR",["I C","I C","I C","1 C-EO","I C"]],
+ ["Moderate AR",["—","IIa C","—","2a C-EO","—"]],
+ ["Severe primary MR",["—","I B","—","removed","I C"]],
+ ["Severe secondary MR",["I C (CABG)","IIa C (CABG or AVR)","I C (CABG)","2a B-NR (CABG)","I B (CABG) · I C (valve surgery)"]],
+ ["Moderate primary MR",["—","IIa C","—","removed","—"]],
+ ["Moderate secondary MR",["IIa C (CABG)","IIb C","—","removed","IIb B (CABG)"]],
+ ["Severe TR",["I C","I C","I C","1 B-NR","I B"]],
+ ["Moderate TR",["IIa C","IIa B","IIa C","2a B-NR","IIa B"]],
+ ["Mild TR + dilated annulus",["IIa C","IIa B","IIa C","2a B-NR","IIb B"]]
+];
+const cls=v=>/^(I |1 )/.test(v)?'c1':/^(IIa|2a)/.test(v)?'c2a':/^(IIb|2b)/.test(v)?'c2b':'c0';
+$('#hist').innerHTML=`<div class="h">Second valve</div>`+E.map(e=>`<div class="h">${e}</div>`).join('')+H.map(([n,v])=>`<div class="n">${n}</div>`+v.map(x=>`<div class="c ${cls(x)}">${x}</div>`).join('')).join('');
+
+function mr(){
+ const s=$('#mrs').value,e=$('#mre').value,k=$('#rsk').value;
+ const af=$('#af').checked,la=$('#la').checked,ph=$('#ph').checked,mac=$('#mac').checked,lg=$('#lg').checked,se=$('#se').checked;
+ const high=!af&&!la&&!ph;
+ let path,o,star=false,why=[],acc='';
+ if(s==='mild'||(s==='moderate'&&e==='secondary'&&high)){path=s==='mild'?'Mild MR':'Moderate secondary MR, likely to improve';o={low:"SAVR alone",high:"SAVR vs TAVI",pro:"TAVI"}[k]}
+ else{
+  path=s==='moderate'?(e==='secondary'?'Moderate secondary MR, unlikely to improve':'Moderate primary MR'):`Severe ${e} MR`;
+  o={low:"Double valve surgery",high:e==='secondary'?"TAVI":"Double valve surgery vs TAVI",pro:s==='moderate'?"TAVI vs medical therapy":"Medical therapy vs TAVI"}[k];
+  star=k!=='low';
+ }
+ if(s==='moderate'&&e==='secondary')why.push(high?'Secondary MR without AF, LA dilatation or PH: highly likely to improve after AVR.':'AF, LA dilatation or PH present: improvement after AVR is less likely.');
+ if(e==='primary'&&s!=='mild')why.push('Primary MR is more likely to persist after AVR than secondary MR (ACC/AHA 2020).');
+ if(star)why.push('If TAVI is chosen: TEER afterwards if symptomatic MR persists (Figure 5 footnote).');
+ if(k==='low'&&o.startsWith('Double'))why.push(e==='primary'?'Repair the mitral valve if it is repairable.':'MV repair or replacement; in ischaemic MR, replacement recurs less.');
+ const mods=[mac&&'heavy annular calcification',lg&&'a low transaortic gradient',se&&'a self-expanding valve'].filter(Boolean);
+ if(mods.length)why.push('Also against regression: '+mods.join(', ')+'.');
+ if(s==='severe')acc=e==='secondary'?(k==='low'?'SAVR + surgical MV repair or replacement, or TAVI + TEER.':'TAVI + TEER.'):(k==='low'?'SAVR + MV repair if repairable; SAVR + MV replacement if not.':'If the mitral valve is repairable: TAVI + TEER. No row for a non-repairable valve.');
+ const accP=s==='severe'?`<p><b>ACC/AHA 2020 Table 21:</b> ${acc} TEER as a later, staged step if symptoms and severe MR persist after the AS is treated.</p>`:`<p class="small" style="margin:0">ACC/AHA 2020 and the 2025 ESC have no recommendation for ${s} MR at AVR or TAVI: this is the 2016 expert algorithm.</p>`;
+ $('#mrout').innerHTML=`<p class="small" style="margin:0 0 4px">${path} · ${{low:'low/intermediate',high:'high',pro:'prohibitive'}[k]} surgical risk · Unger 2016 Figure 5</p><div class="v">${o}${star?'*':''}</div>${why.map(w=>`<p>${w}</p>`).join('')}${accP}`;
+}
+const F=['mrs','mre','rsk','af','la','ph','mac','lg','se'];
+const fv=()=>Object.fromEntries(F.map(i=>{const e=$('#'+i);return[i,e.type==='checkbox'?e.checked:e.value]}));
+F.forEach(i=>$('#'+i).addEventListener('change',()=>{save();mr()}));
+
+const rb=(l,a,b,t,c='')=>`<div class="bar"><span>${l}</span><div class="t"><i class="${c}" style="left:${a}%;width:${Math.max(b-a,1)}%"></i></div><em>${t}</em></div>`;
+$('#mrbars').innerHTML=rb('Regress after SAVR',50,70,'50–70%')+rb('Regress after TAVR',30,60,'30–60%')+rb('≥1 grade at 30 d',58,69,'58–69%')+rb('Persist after TAVR',30,50,'30–50%','r');
+const sb=(l,v,c='')=>`<div class="bar"><span>${l}</span><div class="t"><i class="${c}" style="left:0;width:${v/15*100}%"></i></div><em>${v}%</em></div>`;
+$('#sts').innerHTML=[["Aortic alone",4.9],["Mitral alone",6.9],["Tricuspid alone",10],["Mitral + tricuspid",9.7],["Aortic + mitral",10.7],["Aortic + tricuspid",13.2],["Triple",14]].map(([l,v],i)=>sb(l,v,i>2?'r':'')).join('');
+
+const hot=window.claude?.hot;
+function save(){hot?.snapshot(()=>({sel,pat,scn,f:fv()}))}
+function start(d){d=d||{};if(X[d.sel])sel=d.sel;if(P.some(p=>p[0]===d.pat))pat=d.pat;if(S[d.scn])scn=d.scn;
+ if(d.f)F.forEach(i=>{const e=$('#'+i);if(!(i in d.f))return;if(e.type==='checkbox')e.checked=!!d.f[i];else if([...e.options].some(o=>o.value===d.f[i]))e.value=d.f[i]});
+ draw();drawS();mr()}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>
