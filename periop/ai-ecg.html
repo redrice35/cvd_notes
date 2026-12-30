@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 심전도와 수술 전 위험평가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
+ --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
+ --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
+ --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
+ --kse:light-dark(#0b6b61,#4cc4b3);--ksef:light-dark(#d5ece8,#14312d);
+ --red:light-dark(#b3192f,#ff6b7d);--redf:light-dark(#fbe0e4,#3d1820);
+ --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+h4{font-size:16px;font-weight:700}
+p,li{word-break:keep-all}
+p{margin:0 0 .8em}
+a{color:var(--esc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero)}
+.kicker{font:700 14px/1.2 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--acc);letter-spacing:.02em;margin-bottom:8px}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px;margin-top:20px}
+.fig{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.fig b{display:block;font:800 36px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:6px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;position:sticky;top:var(--sbh,0px);z-index:15;background:var(--bg)}
+nav.scroll::-webkit-scrollbar{display:none}
+@media(max-width:700px){header.sitebar{position:static}}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:2px 0;border-bottom:2px solid transparent}
+nav.scroll a[aria-current]{color:var(--acc);border-bottom-color:var(--acc)}
+nav.scroll a:hover{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,44px)}
+.tool{background:var(--card);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#0b6b6114,#00000060)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;width:max-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--esc);outline-offset:-3px}
+.q{font-weight:700;margin:14px 0 6px}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
+form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.checks{display:grid;gap:2px;margin:0 0 12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
+.tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* readouts */
+.out{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out.hi{border-color:var(--red);background:var(--redf)}
+.out.ok{border-color:var(--ok);background:var(--okf)}
+.out .g{font:800 22px/1.2 Archivo,"Noto Sans KR",sans-serif;margin-bottom:6px}
+.out ul{margin:0;padding-left:1.2em;font-size:16px}
+.out li{margin-bottom:.35em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pair>div{border-radius:12px;padding:12px 14px;border-top:4px solid}
+.pair .esc{border-color:var(--esc);background:var(--escf)}
+.pair .aha{border-color:var(--aha);background:var(--ahaf)}
+.pair .kse{border-color:var(--kse);background:var(--ksef)}
+.pair h4{margin-bottom:6px}
+/* chips */
+.chip{display:inline-block;font:700 12.5px/1.25 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.chip.esc{background:var(--escf);color:var(--esc)}
+.chip.aha{background:var(--ahaf);color:var(--aha)}
+.chip.kse{background:var(--ksef);color:var(--kse)}
+.chip.harm{background:var(--redf);color:var(--red)}
+.lg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-right:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);word-break:keep-all}
+thead th{font-size:14px;color:var(--mute);font-weight:700;vertical-align:bottom}
+th.esc{color:var(--esc)}th.aha{color:var(--aha)}th.kse{color:var(--kse)}
+.scrollx{overflow-x:auto}
+/* simple bars */
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bar i.esc{background:var(--esc)}.bar i.aha{background:var(--aha)}.bar i.mute{background:var(--mute)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+/* notes */
+.warn{background:var(--escf);border-radius:10px;padding:12px 16px;font-size:15px}
+.warn.kse{background:var(--ksef)}
+.callout{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+ul.plain,ol.plain{padding-left:1.25em;margin:.2em 0 .6em}
+ul.plain li,ol.plain li{margin-bottom:.35em}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{border-top:1px solid var(--line)}
+footer ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+footer li{margin-bottom:.4em}
+@media(max-width:600px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute);font-size:13px}
+ .stack th[scope=row]{padding-inline-start:0;font-size:15px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* original source figures, reproduced with credit */
+.ofig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.ofig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:22px}
+.ofig-pair .ofig{margin:0}
+@media (max-width:860px){.ofig-pair{grid-template-columns:1fr}}
+.ofig .ofig-img{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.ofig img{display:block;width:100%;max-width:var(--w,860px);min-width:min(var(--mw,0px),100%);height:auto;margin:0 auto;background:#fff;border-radius:6px}
+@media (max-width:620px){.ofig img{min-width:var(--mw,0px)}}
+.ofig figcaption{font-size:13.5px;line-height:1.55;color:var(--mute);margin-top:10px}
+.ofig figcaption b{color:var(--ink)}
+.ofig-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:2px;vertical-align:1px}
+.ofig .ofig-cr{display:block;margin-top:4px;font-size:12.5px}
+.ofig details{margin-top:6px}
+.ofig summary{cursor:pointer;color:var(--ink);font-size:13px}
+.ofig details p{margin:6px 0 0;font-size:12.5px}
+.ofig-links{margin:18px 0 0;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.ofig-links ul{margin:6px 0 0;padding-left:18px}
+.ofig-links li{margin:3px 0}
+.ofig-links a{font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* page: ai-ecg */
+.chart{display:grid;gap:2px;margin:10px 0 4px}
+.chart .r{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:15px;min-height:36px;padding:0 8px;border-radius:8px}
+.chart .r.sel{background:var(--panel)}
+.chart .r.sel .lab{font-weight:700}
+.chart .val{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.chart .tr{position:relative;height:32px}
+.chart .tr .g{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.chart .ci{position:absolute;height:2px;margin-top:-1px;border-radius:1px}
+.chart .pt{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.chart .r.sel .pt{box-shadow:0 0 0 2px var(--panel)}
+.chart .lo{background:var(--esc)}
+.chart .hi{background:var(--aha)}
+.chart .pt.hi{border-radius:2px}
+.chart .pt.acc{background:var(--acc)}
+.chart .pt.mute{background:var(--mute)}
+.chart .ax{min-height:20px}
+.chart .ax .tr{height:20px;font-size:12.5px;color:var(--mute)}
+.chart .ax .tr span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.key{display:inline-block;width:10px;height:10px;border-radius:50%}
+.key.sq{border-radius:2px;width:10px}
+.key.bar{border-radius:2px;width:16px}
+.key.esc{background:var(--esc)}.key.aha{background:var(--aha)}.key.acc{background:var(--acc)}.key.mute{background:var(--mute)}
+.mini{font-size:14px;margin-top:12px}
+.mini th,.mini td{padding:5px 8px}
+.mini td{text-align:right;font-variant-numeric:tabular-nums}
+.mini thead th{text-align:right}
+.mini thead th:first-child{text-align:left}
+.steps{list-style:none;padding:0;margin:14px 0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;counter-reset:s}
+.steps li{background:var(--card);border-top:3px solid var(--acc);border-radius:10px;padding:12px 14px;counter-increment:s;margin:0}
+.steps li::before{content:counter(s);font:800 22px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);display:block;margin-bottom:6px}
+.steps b{display:block;margin-bottom:4px}
+blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--line);font-size:16px}
+.tag{display:inline-block;font:700 12.5px/1.25 "Source Sans 3","Noto Sans KR",sans-serif;border-radius:6px;padding:2px 7px;background:var(--panel);color:var(--mute);border:1px solid var(--line);white-space:nowrap}
+.calc-note{font-size:14px;color:var(--mute);margin:10px 0 0}
+.tool h3,.tool h4{margin-top:4px}
+.fig small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+details summary{min-height:44px;padding-block:8px}
+@media(max-width:600px){
+ .chart .r{grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:4px 6px}
+ .chart .r .lab{grid-row:1;grid-column:1}
+ .chart .r .val{grid-row:1;grid-column:2}
+ .chart .r .tr{grid-row:2;grid-column:1/-1}
+ .chart .ax .sp{display:none}
+ .chart .val{font-size:13.5px}
+}
+</style>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">주술기 평가</span>
+  <nav class="sitetabs" aria-label="주술기 페이지">
+    <a href="index.html">개요</a>
+    <a href="risk-assessment.html">위험평가</a>
+    <a href="ai-ecg.html" aria-current="page">AI 심전도</a>
+    <a href="preop-echo.html">수술 전 심초음파</a>
+    <a href="conditions.html">질환별</a>
+    <a href="medications.html">약제</a>
+    <a href="myocardial-injury.html">심근손상</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">주술기 노트 · 연구 · AI 심전도</div>
+  <h1>AI 심전도와 수술 전 위험평가</h1>
+  <p class="lead">수술 전에 이미 찍은 12유도 심전도 이미지를 AI가 읽어 낸 점수가 RCRI보다 수술 후 사망을 잘 가려냈는지, 그리고 수술 전 심초음파 같은 검사를 걸러 낼 수 있었는지를 분당서울대병원(SNUBH) 두 논문의 숫자로 정리합니다.</p>
+  <div class="figs">
+   <div class="fig"><b>0.909</b>QCG-Critical 점수의 30일 원내 사망 AUROC. RCRI 0.725, ESC 수술 위험 0.728, ASA 0.886<small>EHJ-DH 2026, Figure 2B</small></div>
+   <div class="fig"><b>11.7%</b>QCG-Critical 40–100 구간의 30일 사망 (48/411). 0–10 구간은 0.1% (40/41,810)<small>EHJ-DH 2026, Figure 1</small></div>
+   <div class="fig"><b>92.3%</b>multitask AI-ECG가 저위험으로 분류한 수술 (42,599/46,135). 복합사건 0.2% 대 고위험 2.9%<small>JMIR 2026, Abstract</small></div>
+   <div class="fig"><b>35.2%</b>AI-ECG 고위험에만 검사했다고 가정할 때 줄일 수 있었던 수술 전 심혈관 검사의 이론상 최대치 (1,922/5,458)<small>JMIR 2026, Discussion</small></div>
+  </div>
+  <p class="warn" style="margin:22px 0 0"><b>두 논문은 같은 단일기관 후향적 코호트(SNUBH, 2020–2021)를 분석했습니다.</b> 외부 검증과 전향적 검증은 없고, AI-ECG로 검사를 거르는 전략이 환자 결과를 바꾸는지는 두 논문 모두 시험하지 않았습니다. 수술 전 심초음파의 무작위 연구인 PREOP-ECHO는 이 자료에 프로토콜만 있고 결과는 없습니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#model">두 논문</a><a href="#perf">성능 비교</a><a href="#explore">직접 보기</a><a href="#testing">검사와 비용</a><a href="#pathway">진료 경로</a><a href="#limits">한계</a><a href="#refs">출처</a></nav>
+
+<section class="band" id="model">
+ <div class="wrap">
+  <h2>두 논문은 무엇을 예측했나</h2>
+  <p>두 논문은 같은 병원, 같은 기간, 같은 IRB 승인(B-2409-927-106)의 수술 코호트를 썼습니다. 다른 점은 AI 출력 가운데 무엇을 썼고 어떤 결과를 봤는가입니다. 논문 1은 점수 하나(QCG-Critical)로 30일 사망을 예측했고, 논문 2는 심장 질환 점수 8개를 묶은 "모두 음성" 규칙으로 사망과 계획되지 않은 PCI의 복합사건, 그리고 수술 전 검사 이용을 봤습니다.</p>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>항목</th><th>논문 1 · EHJ-DH 2026</th><th>논문 2 · JMIR 2026</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">사용한 AI 출력</th><td><b>QCG-Critical 점수</b> 하나 (연속 점수와 10점 단위 구간)</td><td><b>심장 질환 QCG 점수 8개</b>: ACS, STEMI, myocardial injury, pulmonary edema, pericardial effusion, LV dysfunction, RV dysfunction, pulmonary hypertension. 8개가 모두 각자의 임계값 미만이면 <b>AI-ECG 저위험</b>, 하나라도 넘으면 <b>고위험</b></td></tr>
+    <tr><th scope="row">질문</th><td>30일 사망 예측이 ESC 수술 위험 분류, RCRI, ASA 신체등급보다 나은가</td><td>AI-ECG 분류로 수술 전 심혈관 검사(주로 TTE)를 걸러 낼 수 있었는가, 그 비용은 얼마였나</td></tr>
+    <tr><th scope="row">일차 결과</th><td>30일 전체 사망. 입원 중 사망만 셈 (30일 안 재입원 중 사망 포함). 병원 밖 사망은 포착하지 못함</td><td>30일 복합사건: 원내 전체 사망 + 계획되지 않은 PCI. 사망은 논문 1과 같은 정의</td></tr>
+    <tr><th scope="row">사건 수</th><td>사망 156건 (0.34%)</td><td>복합사건 180건 (0.4%)</td></tr>
+    <tr><th scope="row">비교 대상</th><td>2022 ESC 수술 위험 분류, RCRI (Lee 1999), ASA 신체등급</td><td>ESC 수술 위험과 RCRI 층 안의 비교, 나이 + RCRI 모델에 대한 증분(NRI), 실제 시행된 수술 전 검사</td></tr>
+    <tr><th scope="row">설계와 보고 지침</th><td>단일기관 후향적 코호트. STROBE, TRIPOD</td><td>단일기관 후향적 코호트. STROBE</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="cols" style="margin-top:26px">
+   <div>
+    <h3>공통 코호트</h3>
+    <ul class="plain">
+     <li>SNUBH(성남)에서 2020–2021년 비심장 수술을 받았고 <b>수술 전 30일 안에 12유도 ECG가 있는 경우</b>. 제외: 수술 전 30일 안 ECG 없음, 예정 심장 수술과 ECMO 관련 수술, 단순 통증 시술, 국소마취 수술, 뇌사 공여자 수술, rigid bronchoscopy, 치과 수술, 한 입원 중 여러 수술.</li>
+     <li><b>46,135 ECG–수술 쌍, 41,218명.</b> 평균 56.6세, 남성 44.6%, 응급 수술 6.1%, 전신마취 72.4%.</li>
+     <li>ESC 수술 위험 저/중간/고: 53.8 / 35.5 / 10.7%. RCRI ≥2: 1,929건 (4.2%). ASA ≥3: 8,191건 (17.8%). QCG-Critical 중앙값 1.32 (IQR 0.53–3.65).</li>
+     <li><b>위험이 농축된 코호트입니다.</b> JMIR 저자들은 최근 ECG가 없는 경우를 뺐기 때문에 이 코호트가 "inherently risk-enriched"이며, AI-ECG는 이미 기본 ECG 적응이 되는 환자를 분류하는 도구이지 모든 수술 환자의 선별 도구가 아니라고 씁니다.</li>
+     <li><b>검증의 성격:</b> 모델은 SNUBH 2017–2019년 ECG로 개발됐고, 2020–2021년 연구 ECG는 학습, 미세조정, 보정 어디에도 쓰이지 않았습니다 (JMIR). 같은 병원의 다른 시기 자료이며, 두 논문 모두 외부 검증은 없다고 밝힙니다. 당시 진료의는 AI-ECG 점수를 알지 못했습니다 (도구가 아직 없었음).</li>
+    </ul>
+   </div>
+   <div>
+    <h3>모델: QCG™ analyser (ECG Buddy)</h3>
+    <ul class="plain">
+     <li><b>입력:</b> 12유도 ECG 이미지 (JPEG, PNG, PDF). 연구에서는 25 mm/s, 10 mm/mV로 기록한 JPEG를 썼습니다. EHJ-DH 고찰은 스마트폰으로 찍은 ECG 사진도 입력할 수 있고 점수가 1초 안에 나온다고 씁니다.</li>
+     <li><b>구조:</b> residual connection, squeeze-excitation 모듈, non-local block을 갖춘 변형 CNN. 자기지도 사전학습 후 multitask 미세조정. SNUBH 2017–2019년 주석 ECG 이미지 47,194개.</li>
+     <li><b>출력:</b> 리듬 분류와 QCG 점수 10개 (critical, ACS, STEMI, myocardial injury, pulmonary edema, pericardial effusion, LV dysfunction, RV dysfunction, pulmonary hypertension, hyperkalemia). 각 점수는 확률을 숫자로 나타냅니다.</li>
+     <li><b>QCG-Critical</b>은 원래 응급실에서 shock, respiratory failure, cardiac arrest 같은 중증 질환 위험을 가리려고 개발됐고, 수술 환자용으로 수정하지 않고 적용됐습니다.</li>
+     <li><b>8개 점수의 임계값</b>은 모델 개발 단계에서 정한 최적값이며 이 수술 코호트에 맞춰 재보정하지 않았습니다. 임계값 수치는 보충자료 Table S1에 있고 이 자료에는 없습니다.</li>
+     <li>ECG Buddy 앱은 2024년 1월 식품의약품안전처 승인. JMIR 분석은 앱 v1.0.6을 썼습니다.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="src">출처: EHJ-DH 2026 Methods, Table 1, Discussion; JMIR 2026 Methods, Table 1, Limitations.</p>
+ </div>
+</section>
+
+<section class="band alt" id="perf">
+ <div class="wrap">
+  <h2>RCRI·ESC·ASA와 비교한 성능</h2>
+  <h3>논문 1: 30일 원내 사망 판별 (EHJ-DH)</h3>
+  <div class="split">
+   <div class="tool">
+    <h4>AUROC, 30일 원내 사망 (46,135건, 사망 156건)</h4>
+    <div class="chart" id="aucChart"></div>
+    <p class="small" style="margin:8px 0 0"><span class="key acc"></span> QCG-Critical &nbsp; <span class="key mute"></span> 기존 도구. 축은 0.5(우연 수준)에서 1.0까지입니다. <b>논문은 AUROC의 95% CI를 보고하지 않았으므로</b> 점만 표시합니다.</p>
+   </div>
+   <div>
+    <ul class="plain">
+     <li>QCG-Critical은 <b>ESC 수술 위험 분류와 RCRI보다 높았습니다</b> (DeLong P &lt; 0.05, 표에는 "0.000*"로 표기).</li>
+     <li><b>ASA 신체등급과는 차이가 유의하지 않았습니다</b> (P = 0.090). 저자들은 ASA의 평가자 간 변동을 지적하며 AI 점수는 평가자와 무관하다고 씁니다.</li>
+     <li>RCRI와 ESC 분류 사이에도 차이가 없었습니다 (P = 0.903). ASA는 두 도구보다 높았습니다 (P &lt; 0.05).</li>
+     <li>ESC 수술 위험 분류는 환자가 아니라 수술의 위험을 반영하므로, 저자들은 이 비교를 "exploratory rather than equivalent"로 봅니다.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="scrollx" style="margin-top:18px"><table class="stack">
+   <thead><tr><th>모델</th><th>AUROC</th><th>Youden 지수</th><th>민감도</th><th>특이도</th><th>PPV</th><th>NPV</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">QCG-Critical 점수</th><td><b>0.909</b></td><td>0.675</td><td>0.885</td><td>0.790</td><td>0.014</td><td>1.000</td></tr>
+    <tr><th scope="row">ASA 신체등급</th><td>0.886</td><td>0.677</td><td>0.853</td><td>0.825</td><td>0.016</td><td>0.999</td></tr>
+    <tr><th scope="row">ESC 수술 위험 분류</th><td>0.728</td><td>0.379</td><td>0.840</td><td>0.539</td><td>0.006</td><td>0.999</td></tr>
+    <tr><th scope="row">RCRI</th><td>0.725</td><td>0.375</td><td>0.750</td><td>0.625</td><td>0.007</td><td>0.999</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small" style="margin-top:8px">Figure 2B 표는 이 값들이 어느 절단점에서 계산됐는지, QCG-Critical의 절단 점수가 몇 점인지 밝히지 않습니다. 본문은 QCG-Critical 모델의 민감도와 특이도를 0.89와 0.79로 씁니다. ESC, RCRI, ASA의 절단점은 아래 <a href="#explore">직접 보기</a>에서 Figure 1 개수로 다시 계산해 볼 수 있습니다.</p>
+
+<figure class="ofig" style="--w:1000px;--mw:620px">
+  <a class="ofig-img" href="img/EHJDH2026_QCG_Fig2.webp" target="_blank" rel="noopener" title="원본 크기로 열기"><img src="img/EHJDH2026_QCG_Fig2.webp" alt="EHJ-DH 2026 Figure 2 원본: ROC 곡선과 AUROC 비교표" width="1507" height="703" loading="lazy"></a>
+  <figcaption><span class="ofig-tag">원본 그림</span> <b>EHJ-DH 2026, Figure 2.</b> <span lang="en">Comparison of receiver operating characteristic (ROC) curves and area under the ROC curve (AUROC) values among different perioperative risk models.</span> 위 표의 값은 이 그림의 B 패널 표에서 옮겼습니다.
+  <span class="ofig-cr">Choi HM, Kim Y, et al. Artificial intelligence-enhanced ECG score for perioperative risk assessment in non-cardiac surgery. <i>Eur Heart J Digit Health</i> 2026;7:ztag006, p. 6 (<a href="https://doi.org/10.1093/ehjdh/ztag006" target="_blank" rel="noopener">doi:10.1093/ehjdh/ztag006</a>). © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</span>
+  <details><summary>원문 캡션·각주</summary><p lang="en">(A) ROC curves for 30-day postoperative mortality prediction using the ESC surgical risk category, RCRI, ASA class, and QCG-Critical score models. (B) Pairwise AUROC comparison matrix with P-values from DeLong’s test, indicating the statistical significance of the QCG-Critical score’s superiority over the ESC and RCRI models. The accompanying table shows the AUROC, Youden Index, sensitivity, specificity, positive predictive value (PPV), and negative predictive value (NPV) for each model.</p></details></figcaption>
+</figure>
+  <div class="cols" style="margin-top:22px">
+   <div>
+    <h4>더 확인할 점</h4>
+    <ul class="plain">
+     <li><b>임상 변수를 더해도 나아지지 않았습니다.</b> 나이 ≥75세와 남성을 더하면 AUROC 0.900, 여기에 creatinine ≥1.5 mg/dL, Hb &lt;8 g/dL, 허혈성 심질환, 뇌혈관 사건, 심부전, 인슐린 사용 당뇨병을 더하면 0.902 (Table 2, 46,119건). 최종 모델은 점수 단독입니다.</li>
+     <li>점수 1점당 단변량 OR 1.08 (95% CI 1.07–1.09).</li>
+     <li>민감도 분석 4가지 (환자당 수술 1건, 수술 간 30일 washout, index 입원 중 사망만, 추적 소실 254명 제외)에서 AUROC 0.906–0.919.</li>
+     <li>보정: bias-corrected calibration curve가 이상선에 가까웠고 평균 절대 오차 0.002. Brier score나 NRI는 이 논문에 없습니다.</li>
+     <li>하위군 (Figure 3): 모든 하위군에서 유의했지만 나이, 응급 수술, ASA, ESC 분류, RCRI에서 유의한 상호작용이 있었고, <b>응급 수술과 기존 도구상 고위험군에서 연관이 약해졌습니다.</b></li>
+    </ul>
+   </div>
+   <div>
+    <h4>이차 결과 AUROC (Figure 4)</h4>
+    <div class="scrollx"><table class="stack">
+     <thead><tr><th>결과 (수술 후 30일 이내, 따로 적지 않으면)</th><th>AUROC</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">7일 사망</th><td>0.933</td></tr>
+      <tr><th scope="row">계획되지 않은 PCI</th><td>0.857</td></tr>
+      <tr><th scope="row">troponin I 상승</th><td>0.839</td></tr>
+      <tr><th scope="row">기계환기 ≥3일</th><td>0.829</td></tr>
+      <tr><th scope="row">IV furosemide 또는 NT-proBNP ≥300 pg/mL (심부전 추정)</th><td>0.774</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">troponin I는 심근손상이 의심될 때만 측정했고, 심부전은 표준 진단기준이 아닌 NT-proBNP나 IV furosemide로 정의했습니다. 저자들은 이차 결과를 조심해서 해석하라고 씁니다.</p>
+   </div>
+  </div>
+
+  <div class="callout" style="margin-top:18px">
+   <b>RCRI는 원래 다른 결과를 예측하도록 만들어졌습니다.</b> Lee 1999의 결과변수는 입원 중 주요 심장 합병증(심근경색, 폐부종, 심실세동 또는 일차 심정지, 완전 방실차단)이었고 사망은 그 복합 결과에 들어가지 않았습니다. 그 논문의 ROC 면적은 유도 코호트 0.759, 검증 코호트 0.806이었습니다. 위의 0.725는 30일 전체 사망에 대한 값이므로 같은 잣대가 아닙니다.
+  </div>
+
+  <h3 style="margin-top:34px">논문 2: 복합사건과 재분류 (JMIR)</h3>
+  <div class="split">
+   <div>
+    <div class="scrollx"><table class="stack">
+     <thead><tr><th>지표</th><th>AI-ECG 저위험</th><th>AI-ECG 고위험</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">수술 건수</th><td>42,599 (92.3%)</td><td>3,536 (7.7%)</td></tr>
+      <tr><th scope="row">30일 복합사건</th><td>79건, 0.19% (95% CI 0.15–0.23)</td><td>101건, 2.86% (95% CI 2.33–3.46)</td></tr>
+      <tr><th scope="row">상대위험 RR</th><td>기준</td><td>15.40 (95% CI 11.50–20.63)</td></tr>
+      <tr><th scope="row">위험 차이</th><td>기준</td><td>2.67%p (95% CI 2.12–3.22)</td></tr>
+      <tr><th scope="row">평균 나이</th><td>55.7세</td><td>67.4세</td></tr>
+      <tr><th scope="row">남성 / 응급 수술</th><td>42.9% / 5.5%</td><td>64.4% / 13.3%</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+   <div class="tool">
+    <h4>"모두 음성" 규칙의 민감도와 특이도 <span class="tag">계산값</span></h4>
+    <p style="font-size:15px">논문은 단독 도구로서 <b>NPV 99.8%, PPV 2.9%</b>를 보고하고, 기저 사건률 0.4%에 비해 PPV가 7.4배라고 씁니다. 민감도와 특이도는 직접 보고하지 않아 같은 개수로 계산했습니다.</p>
+    <ul class="plain" style="font-size:15px">
+     <li>민감도 = 고위험 중 사건 ÷ 전체 사건 = 101 ÷ 180 = <b>56.1%</b></li>
+     <li>특이도 = 저위험 중 무사건 ÷ 전체 무사건 = (42,599 − 79) ÷ (46,135 − 180) = 42,520 ÷ 45,955 = <b>92.5%</b></li>
+     <li>NPV = 42,520 ÷ 42,599 = 99.8%, PPV = 101 ÷ 3,536 = 2.9% (논문 값과 일치)</li>
+    </ul>
+    <p class="calc-note">복합사건 180건 중 79건(43.9%)은 AI-ECG 저위험군에서 일어났습니다. 높은 NPV는 사건이 드물어서이기도 합니다.</p>
+   </div>
+  </div>
+  <ul class="plain" style="margin-top:16px">
+   <li><b>나이 + RCRI 모델에 AI-ECG를 더한 재분류:</b> continuous NRI 0.675 (P &lt; .001). 사건 NRI 0.144 (P = .05, 유의하지 않음), 비사건 NRI 0.530 (P &lt; .001). 저자들은 개선이 주로 사건이 없던 환자를 낮은 쪽으로 정확히 재분류한 데서 왔다고 씁니다. AUROC와 IDI도 개선됐다고 하지만 수치는 보충자료 Figure S4에만 있어 여기 싣지 않습니다.</li>
+   <li><b>환자 군집을 고려한 GEE (나이, RCRI 보정):</b> AI-ECG 고위험 OR 8.26 (95% CI 5.93–11.50), P &lt; .001.</li>
+   <li>고위험군은 더 고령이고 남성과 응급 수술이 많았습니다. 저자들은 주 분석에서 이런 기저 차이를 보정하지 않았다는 점을 한계로 씁니다.</li>
+   <li>전신마취 주요 수술, 예정 수술, 응급 수술, 환자당 첫 수술(41,218건), 성향점수 매칭 코호트(5,122쌍, 10,244건)에서도 같은 경향이었다고 보고합니다 (보충 Tables S5–S8, 본문 서술).</li>
+  </ul>
+  <p class="src">출처: EHJ-DH 2026 Figure 2 (A, B), Table 2, Figure 3, Figure 4, Results, Discussion, Limitations; JMIR 2026 Abstract, Table 1, Table 2, Results "Postoperative Outcomes"; Lee 1999 Table 3 (RCRI ROC 면적과 결과 정의). 민감도·특이도 계산은 이 페이지에서 한 것입니다.</p>
+ </div>
+</section>
+
+<section class="band" id="explore">
+ <div class="wrap">
+  <h2>직접 보기: 절단값과 위험층</h2>
+  <p>아래 숫자는 모두 논문 그림과 표의 개수와 비율입니다. 민감도, 특이도, PPV, NPV처럼 논문이 해당 절단값에서 보고하지 않은 값은 <span class="tag">계산값</span>으로 표시하고 계산식을 함께 적었습니다.</p>
+  <div class="tabs" role="tablist" aria-label="데이터 선택" id="xtabs">
+   <button type="button" role="tab" id="tb1" aria-controls="pn1" aria-selected="true">논문 1 · 절단값별 30일 사망</button>
+   <button type="button" role="tab" id="tb2" aria-controls="pn2" aria-selected="false" tabindex="-1">논문 2 · 위험층별 복합사건</button>
+  </div>
+
+  <div role="tabpanel" id="pn1" aria-labelledby="tb1">
+   <div class="split">
+    <div class="tool">
+     <p class="q" id="sysq">점수 체계</p>
+     <div class="seg" role="radiogroup" aria-labelledby="sysq" id="sys">
+      <input type="radio" name="sys" id="s_qcg" value="qcg" checked><label for="s_qcg">QCG-Critical</label>
+      <input type="radio" name="sys" id="s_asa" value="asa"><label for="s_asa">ASA</label>
+      <input type="radio" name="sys" id="s_esc" value="esc"><label for="s_esc">ESC 수술 위험</label>
+      <input type="radio" name="sys" id="s_rcri" value="rcri"><label for="s_rcri">RCRI</label>
+     </div>
+     <p class="q" id="cutq">이 범주부터 양성으로 보기</p>
+     <div class="seg" role="radiogroup" aria-labelledby="cutq" id="cut"></div>
+     <h4 style="margin-top:16px">범주별 30일 사망 (Figure 1)</h4>
+     <div class="bars" id="f1bars"></div>
+     <p class="small" style="margin:0"><span class="key bar acc"></span> 양성으로 분류된 범주 &nbsp; <span class="key bar mute"></span> 음성. 막대는 네 체계 모두 같은 0–13% 축입니다.</p>
+    </div>
+    <div>
+     <div class="out" aria-live="polite" id="o1"></div>
+     <p class="calc-note">Figure 1의 사망/수술 수로 계산했습니다. 그림 1의 구간 경계값(예: 정확히 10점)이 어느 구간에 속하는지는 논문에 적혀 있지 않습니다. 절단값마다 민감도·특이도를 보고한 것은 논문이 아니라 이 계산입니다.</p>
+    </div>
+   </div>
+<figure class="ofig" style="--w:1000px;--mw:620px">
+  <a class="ofig-img" href="img/EHJDH2026_QCG_Fig1.webp" target="_blank" rel="noopener" title="원본 크기로 열기"><img src="img/EHJDH2026_QCG_Fig1.webp" alt="EHJ-DH 2026 Figure 1 원본: 위험 체계별 30일 사망률 막대그래프" width="1295" height="615" loading="lazy"></a>
+  <figcaption><span class="ofig-tag">원본 그림</span> <b>EHJ-DH 2026, Figure 1.</b> <span lang="en">Comparison of 30-day postoperative mortality rates across different risk-stratification systems.</span> 위 도구의 범주별 사망/수술 수는 이 그림 아래쪽 표에서 옮겼습니다.
+  <span class="ofig-cr">Choi HM, Kim Y, et al. Artificial intelligence-enhanced ECG score for perioperative risk assessment in non-cardiac surgery. <i>Eur Heart J Digit Health</i> 2026;7:ztag006, p. 5 (<a href="https://doi.org/10.1093/ehjdh/ztag006" target="_blank" rel="noopener">doi:10.1093/ehjdh/ztag006</a>). © The Author(s) 2026. Published by Oxford University Press on behalf of the European Society of Cardiology. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>.</span>
+  <details><summary>원문 캡션·각주</summary><p lang="en">The bar graphs show the 30-day mortality rates according to the 2022 ESC surgical risk categories, RCRI scores, ASA physical status classification, and QCG-Critical score groups. Each stratification method showed an increasing trend in mortality in higher risk categories.</p></details></figcaption>
+</figure>
+  </div>
+
+  <div role="tabpanel" id="pn2" aria-labelledby="tb2" hidden>
+   <div class="split">
+    <div class="tool">
+     <p class="q" id="stq">층</p>
+     <div class="seg" role="radiogroup" aria-labelledby="stq" id="strat"></div>
+     <h4 style="margin-top:16px">30일 복합사건 발생률, % (95% CI)</h4>
+     <p class="small" style="margin:0 0 4px"><span class="key esc"></span> AI-ECG 저위험 &nbsp; <span class="key sq aha"></span> AI-ECG 고위험. 오른쪽 숫자는 저위험 / 고위험.</p>
+     <div class="chart" id="t2chart"></div>
+    </div>
+    <div>
+     <div class="out" aria-live="polite" id="o2"></div>
+     <p class="calc-note">모든 값은 JMIR Table 2에 인쇄된 그대로입니다. 위험 차이는 %p 단위의 절대 차이입니다 (표 각주의 "relative difference"는 오기로 보입니다).</p>
+    </div>
+   </div>
+  </div>
+  <p class="src">출처: EHJ-DH 2026 Figure 1 (범주별 사망/수술 수), Figure 2B (Youden 지수 표); JMIR 2026 Table 2.</p>
+ </div>
+</section>
+
+<section class="band alt" id="testing">
+ <div class="wrap">
+  <h2>검사 이용과 비용 (JMIR 2026)</h2>
+  <p>수술 전 심혈관 검사는 TTE, CCTA, SPECT는 수술 전 90일 안, 관상동맥조영술(CAG)은 180일 안에 시행된 것을 <b>적응증과 관계없이 모두</b> 셌습니다. 검사 여부와 종류는 담당 외과의나 협진의가 정했습니다. "양성"의 정의는 다음과 같습니다.</p>
+  <ul class="plain">
+   <li><b>심초음파:</b> 중등도 이상 판막질환(AS, AR, MS, MR, TR), LVEF ≤50% (Methods; Table 1의 행 이름은 "LVEF &lt;50%"), 또는 국소 벽운동 이상(RWMA).</li>
+   <li><b>CCTA, CAG:</b> 주요 관상동맥 3개 가운데 하나라도 ≥50% 협착. <b>SPECT:</b> ≥10% 가역적 또는 비가역적 관류 결손.</li>
+  </ul>
+  <div class="figs">
+   <div class="fig"><b>11.8%</b>수술 전 심혈관 검사를 받은 수술 (5,458/46,135)</div>
+   <div class="fig"><b>16.3%</b>그 가운데 양성 소견이 있었던 비율 (892/5,458)</div>
+   <div class="fig"><b>88.1%</b>검사받은 수술 중 심초음파가 포함된 비율 (4,808/5,458)</div>
+   <div class="fig"><b>62.8%</b>그룹 2 (AI-ECG 저위험, 검사 음성)가 차지한 수술 전 심혈관 검사비</div>
+  </div>
+
+  <h3 style="margin-top:30px">AI-ECG 위험별 검사 시행과 양성률 (Table 1)</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>항목</th><th>전체 (46,135)</th><th>AI-ECG 저위험 (42,599)</th><th>AI-ECG 고위험 (3,536)</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">수술 전 심혈관 검사 시행</th><td>5,458 (11.8%)</td><td>4,251 (10.0%)</td><td>1,207 (34.1%)</td></tr>
+    <tr><th scope="row">양성 (검사받은 수술 중)</th><td>892 (16.3%)</td><td>383 (9.0%)</td><td>509 (42.2%)</td></tr>
+    <tr><th scope="row">심초음파 시행</th><td>4,808 (10.4%)</td><td>3,842 (9.0%)</td><td>966 (27.3%)</td></tr>
+    <tr><th scope="row">심초음파 양성 (심초음파 중)</th><td>574 (11.9%)</td><td><b>243 (6.3%)</b></td><td><b>331 (34.3%)</b></td></tr>
+    <tr><th scope="row">· 중등도 이상 판막질환</th><td>235 (4.9%)</td><td>114 (3.0%)</td><td>121 (12.6%)</td></tr>
+    <tr><th scope="row">· RWMA</th><td>374 (7.8%)</td><td>130 (3.4%)</td><td>244 (25.5%)</td></tr>
+    <tr><th scope="row">· LVEF &lt;50%</th><td>225 (4.7%)</td><td>54 (1.4%)</td><td>171 (17.8%)</td></tr>
+    <tr><th scope="row">CAG 시행 / 양성</th><td>470 (1.0%) / 273 (58.1%)</td><td>183 (0.4%) / 76 (41.5%)</td><td>287 (8.1%) / 197 (68.6%)</td></tr>
+    <tr><th scope="row">CCTA 시행 / 양성</th><td>579 (1.3%) / 165 (29.0%)</td><td>411 (1.0%) / 99 (24.4%)</td><td>168 (4.8%) / 66 (40.5%)</td></tr>
+    <tr><th scope="row">SPECT 시행 / 양성</th><td>245 (0.5%) / 7 (2.9%)</td><td>150 (0.4%) / 3 (2.0%)</td><td>95 (2.7%) / 4 (4.2%)</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small" style="margin-top:8px">저위험과 고위험의 차이는 SPECT 양성률(P = .54)을 빼고 모두 P &lt; .001이었습니다.</p>
+
+  <h3 style="margin-top:30px">여섯 그룹: AI-ECG 위험 × 검사 결과 (Table 3)</h3>
+  <div class="split">
+   <div class="tool">
+    <h4>30일 복합사건 발생률</h4>
+    <div class="bars">
+     <div class="bar"><span>G1 저위험 · 검사 없음</span><i class="esc" style="width:5.9%"></i><em>0.2%</em></div>
+     <div class="bar"><span>G2 저위험 · 음성</span><i class="esc" style="width:11.8%"></i><em>0.4%</em></div>
+     <div class="bar"><span>G3 저위험 · 양성</span><i class="esc" style="width:8.8%"></i><em>0.3%</em></div>
+     <div class="bar"><span>G4 고위험 · 검사 없음</span><i class="aha" style="width:82.4%"></i><em>2.8%</em></div>
+     <div class="bar"><span>G5 고위험 · 음성</span><i class="aha" style="width:100%"></i><em>3.4%</em></div>
+     <div class="bar"><span>G6 고위험 · 양성</span><i class="aha" style="width:76.5%"></i><em>2.6%</em></div>
+    </div>
+    <p class="small" style="margin:0"><span class="key bar esc"></span> AI-ECG 저위험 &nbsp; <span class="key bar aha"></span> AI-ECG 고위험. 축은 0에서 3.4%까지.</p>
+   </div>
+   <div>
+    <p>저위험 AI-ECG 그룹은 검사를 받았든, 결과가 어땠든 사건률이 낮았고 (0.2%, 0.4%, 0.3%; 명목상 P = .025), 고위험 그룹은 모두 높았습니다 (2.8%, 3.4%, 2.6%; P = .572). 저자들은 이를 "irrespective of advanced cardiovascular imaging"으로 요약합니다.</p>
+    <p>검사하지 않은 수술의 5.7% (2,329/40,677)가 AI-ECG 고위험이었고, 음성 검사의 84.7% (3,868/4,566)가 AI-ECG 저위험이었습니다 (Figure 3).</p>
+   </div>
+  </div>
+  <div class="scrollx" style="margin-top:16px"><table class="stack">
+   <thead><tr><th>그룹</th><th>n</th><th>복합사건</th><th>전체 사망</th><th>계획되지 않은 PCI</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">G1 저위험 · 검사 없음</th><td>38,348</td><td>64 (0.2%)</td><td>58 (0.2%)</td><td>6 (0.02%)</td></tr>
+    <tr><th scope="row">G2 저위험 · 검사 음성</th><td>3,868</td><td>14 (0.4%)</td><td>11 (0.3%)</td><td>3 (0.1%)</td></tr>
+    <tr><th scope="row">G3 저위험 · 검사 양성</th><td>383</td><td>1 (0.3%)</td><td>1 (0.3%)</td><td>0 (0.0%)</td></tr>
+    <tr><th scope="row">G4 고위험 · 검사 없음</th><td>2,329</td><td>64 (2.8%)</td><td>54 (2.3%)</td><td>11 (0.5%)</td></tr>
+    <tr><th scope="row">G5 고위험 · 검사 음성</th><td>698</td><td>24 (3.4%)</td><td>23 (3.3%)</td><td>2 (0.3%)</td></tr>
+    <tr><th scope="row">G6 고위험 · 검사 양성</th><td>509</td><td>13 (2.6%)</td><td>9 (1.8%)</td><td>4 (0.8%)</td></tr>
+   </tbody>
+  </table></div>
+
+<div class="ofig-pair">
+<figure class="ofig" style="--w:945px">
+  <a class="ofig-img" href="img/JMIR2026_AIECG_Fig1.webp" target="_blank" rel="noopener" title="원본 크기로 열기"><img src="img/JMIR2026_AIECG_Fig1.webp" alt="JMIR 2026 Figure 1 원본: 연구 설계와 여섯 그룹" width="945" height="517" loading="lazy"></a>
+  <figcaption><span class="ofig-tag">원본 그림</span> <b>JMIR 2026, Figure 1.</b> <span lang="en">Study design.</span> 수술 전 검사 여부·결과와 AI-ECG 위험으로 여섯 그룹을 나눈 방법입니다.
+  <span class="ofig-cr">Choi HM, Kim Y, et al. Multitask Artificial Intelligence–Based Electrocardiogram Tool for Preoperative Cardiac Testing in Noncardiac Surgery. <i>J Med Internet Res</i> 2026;28:e90099, p. 4 (<a href="https://doi.org/10.2196/90099" target="_blank" rel="noopener">doi:10.2196/90099</a>). Originally published in the Journal of Medical Internet Research (https://www.jmir.org), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
+  <details><summary>원문 캡션·각주</summary><p lang="en">Among the preoperative CV tests, we included EchoCG, SPECT, and CCTA that were performed within 90 days, and CAG performed within 180 days before the noncardiac surgery. Among the ECG scans performed within 30 days preoperatively, the ECG obtained nearest to the surgery was selected to estimate the QCG scores using an AI-ECG. Next, the preoperative risk was classified using eight QCG scores related to cardiac conditions. Six groups were created based on the preoperative CV test and AI-ECG risk classification. The blue square denotes the surgeries in which CV tests were performed (groups 2, 3, 5, and 6; blue square), and the green square implies the surgeries in which testing would have been required (groups 4, 5, and 6; green square) assuming that the decision to perform preoperative CV testing strictly followed the AI-ECG risk stratification (ie, tests performed only in high-risk cases). AI-ECG: artificial intelligence–enabled electrocardiography; CAG: coronary angiography; CCTA: coronary computed tomography angiography; CV: cardiovascular; ECG: electrocardiography; EchoCG: echocardiography; QCG: quantitative score for electrocardiography; SPECT: single-photon emission computed tomography.</p></details></figcaption>
+</figure>
+<figure class="ofig" style="--w:658px">
+  <a class="ofig-img" href="img/JMIR2026_AIECG_Fig2.webp" target="_blank" rel="noopener" title="원본 크기로 열기"><img src="img/JMIR2026_AIECG_Fig2.webp" alt="JMIR 2026 Figure 2 원본: 여섯 그룹의 사망과 계획되지 않은 PCI" width="658" height="447" loading="lazy"></a>
+  <figcaption><span class="ofig-tag">원본 그림</span> <b>JMIR 2026, Figure 2.</b> <span lang="en">Predefined outcome rates across the six study groups assigned by the AI-ECG (low-risk green; high-risk red) and the preoperative CV testing.</span> 위 막대와 표의 원본입니다.
+  <span class="ofig-cr">Choi HM, Kim Y, et al. Multitask Artificial Intelligence–Based Electrocardiogram Tool for Preoperative Cardiac Testing in Noncardiac Surgery. <i>J Med Internet Res</i> 2026;28:e90099, p. 9 (<a href="https://doi.org/10.2196/90099" target="_blank" rel="noopener">doi:10.2196/90099</a>). Originally published in the Journal of Medical Internet Research (https://www.jmir.org), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span>
+  <details><summary>원문 캡션·각주</summary><p lang="en">Death represents all-cause mortality; cardiac death was not adjudicated separately in this study. AI-ECG: artificial intelligence–enabled electrocardiography; CV: cardiovascular; PCI: percutaneous coronary intervention.</p></details></figcaption>
+</figure>
+</div>
+  <div class="cols" style="margin-top:22px">
+   <div>
+    <h4>그룹별로 저자들이 짚은 점</h4>
+    <ul class="plain">
+     <li><b>G2 (저위험 · 음성, 3,868건):</b> 심초음파 3,553건 (91.9%). 여섯 그룹 중 검사비가 가장 많았고 전체 수술 전 심혈관 검사비의 62.8%를 차지했습니다. 저자들은 이 그룹 검사의 약 40% (1,539/3,868)를 과잉 검사로 볼 수 있다고 추정하면서도, 검사를 하게 만든 증상과 징후를 고려하지 않았으므로 모두 불필요했다고 볼 수는 없다고 씁니다.</li>
+     <li><b>G3 (저위험 · 양성, 383건):</b> 사건 1건 (사망). 저위험 AI-ECG는 질환이 없다는 뜻이 아니며, 좋은 결과는 검사 뒤 치료(treatment paradox)나 verification bias 때문일 수 있다고 씁니다.</li>
+     <li><b>G4 (고위험 · 검사 없음, 2,329건):</b> 응급 수술 389건, 나머지는 대부분 RCRI 0–1 (1,991건) 또는 ESC 저위험 수술 (1,147건). 이 두 이유를 뺀 137건 중 105건은 다른 병원에서 검사를 받아, 진료의가 놓친 "true miss"는 32건이었고 그중 2건이 사망했습니다 (6.3%).</li>
+     <li><b>G5 (고위험 · 음성, 698건):</b> 사건률이 가장 높았습니다 (3.4%). AF, 심근 질환, 심한 LVH처럼 "양성" 정의에 들지 않는 이상, 기능이 보존된 개심술 병력, 변화 없는 안정 관상동맥 협착이나 이전 PCI가 섞인 그룹입니다.</li>
+     <li><b>G6 (고위험 · 양성, 509건):</b> 구조적 질환 부담이 가장 컸지만 G4, G5보다 사건률이 낮았습니다. 수술 전 관상동맥 재관류 같은 강화된 관리가 일부 설명한다고 봅니다. 중증 판막질환과 LVEF 저하는 주로 G6에 몰려 있었습니다 (보충 Table S4, 본문 서술).</li>
+    </ul>
+   </div>
+   <div>
+    <h4>비용과 자원</h4>
+    <ul class="plain">
+     <li><b>단가 (US$):</b> 심초음파 267 (서울 공시가격 중앙값, 2021년 환율로 환산), CCTA 232, SPECT 485, CAG 511 (CCTA, SPECT, CAG는 2018년 국내 연구의 값).</li>
+     <li><b>G2의 비중 62.8%.</b> 본문은 금액을 "USD $1,115,966,000/$1,777,059,000"로 적었지만 Figure 4의 y축 단위가 US$1000이므로 실제 규모는 약 US$1.12백만 / 1.78백만으로 보입니다 (<a href="#errata">원문 표기 메모</a>).</li>
+     <li><b>이론상 최대 35.2% 감소:</b> 검사를 받은 수술은 5,458건 (G2+G3+G5+G6), AI-ECG 고위험은 3,536건 (G4+G5+G6)이므로 차이는 1,922건입니다. 저자들은 증상, 징후, 기능적 용량을 고려하지 않았고 진료의가 AI-ECG 판단을 완전히 따른다고 가정한 "absolute theoretical maximum"이며, 방어 진료와 환자 불안 같은 이유로 실제 감소는 더 작을 것이라고 씁니다.</li>
+     <li><b>탐색적 비용 분석입니다.</b> 한국 단가만 썼고 하류 비용은 넣지 않았습니다. G4의 비용은 검사군의 평균 검사 빈도로 대입했기 때문에 과소추정됐을 수 있습니다. 한국 건강보험은 검사 접근이 쉬워 비용이 다른 체계보다 크게 잡혔을 수 있다고 쓰며, 공식적인 전향적 비용효과 분석이 필요하다고 결론짓습니다.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="src">출처: JMIR 2026 Methods ("Preoperative Advanced Cardiovascular Imaging"), Table 1, Table 3, Figure 3, Figure 4, Results ("Assessment for Individual Study Groups"), Discussion ("Group-Wise Analysis", "Potential for Health Care Resource Optimization").</p>
+ </div>
+</section>
+
+<section class="band" id="pathway">
+ <div class="wrap">
+  <h2>수술 전 경로에서 어디에 놓일 수 있나</h2>
+  <p>아래는 두 논문의 저자들과 이 위키가 제시한 틀을 옮긴 것입니다. <b>지침 권고가 아니고 이 페이지의 권고도 아니며, 전향적으로 시험된 경로도 아닙니다.</b> 지침이 정한 수술 전 ECG, 심초음파 적응증은 <a href="risk-assessment.html">위험평가</a>와 <a href="preop-echo.html">수술 전 심초음파: KSE 2026과 PREOP-ECHO</a> 페이지에 있습니다.</p>
+  <ol class="steps" aria-label="JMIR 저자들이 제안한 단계">
+   <li><b>병력과 신체진찰, 특히 청진</b>판막질환을 시사하는 소견(예: 잡음)이 있으면 AI-ECG 결과로 심초음파를 대신하지 않습니다.</li>
+   <li><b>AI-ECG로 분류</b>이미 시행한 수술 전 ECG 이미지를 AI가 다시 읽습니다.</li>
+   <li><b>고급 심혈관 검사의 필요를 가림</b>AI-ECG는 단독 결정 도구가 아니라 검사 필요를 가리는(triage) 보조 도구로 제안됐습니다.</li>
+  </ol>
+  <blockquote lang="en">"We suggest a stepwise pipeline where a standard physical examination (especially auscultation) is followed by the AI-ECG to triage the need for advanced cardiovascular tests, rather than using the AI-ECG as a stand-alone decision maker." <span class="small">(JMIR 2026, Discussion)</span></blockquote>
+
+  <div class="cols" style="margin-top:20px">
+   <div class="callout">
+    <h4>논문 1의 표현 (EHJ-DH)</h4>
+    <p>사망률이 0.34%로 낮아 PPV는 낮을 수밖에 없고, 높은 NPV가 AI-ECG를 <span lang="en">"a cost-effective 'gatekeeper' to prevent very low-risk patients from further unnecessary testing"</span>으로 쓸 근거라고 봅니다. 또한 수술 전후 더 면밀한 감시가 필요한 고위험 환자를 표시하는 간단한 방법이라고 씁니다.</p>
+   </div>
+   <div class="callout">
+    <h4>논문 2의 표현 (JMIR)</h4>
+    <p>저위험 AI-ECG는 <span lang="en">"should not be interpreted as a substitute for echocardiography in cases with clinical findings suggestive of valvular disease"</span>이며, 잡음이 있는 환자에서 저위험 점수만으로 심초음파를 생략하면 중대한 병변을 놓칠 수 있다고 씁니다. ECG에 뚜렷한 전기적 변화를 남기지 않는 판막 이상은 ECG 기반 모델의 본질적 한계라고 인정합니다.</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:28px">저자들이 이득이 클 것으로 본 상황 (JMIR Discussion)</h3>
+  <ul class="plain">
+   <li><b>저위험 수술 + 저위험 AI-ECG:</b> ESC 저위험 수술에서 AI-ECG 저위험군의 복합사건은 0.03%였습니다 (Table 2).</li>
+   <li><b>응급 수술:</b> 정밀 검사를 할 시간이 없는 상황입니다. 복합사건은 AI-ECG 저위험 1.6% 대 고위험 8.5%였고, 저자들은 수술 후 자원 배분에 쓸 수 있다고 봅니다. 다만 논문 1에서는 응급 수술에서 QCG-Critical과 사망의 연관이 약해졌습니다.</li>
+   <li><b>개심술이나 PCI 뒤 안정 환자의 반복 검사 (G5):</b> 자세한 병력 청취와 함께라면 수율 낮은 반복 검사를 대신할 수 있을지 모른다고 씁니다.</li>
+  </ul>
+
+  <h3 style="margin-top:24px">위키 정리의 해석 <span class="tag">편집적 해석</span></h3>
+  <p>이 위키는 ESC 2022 흐름도에서 AI-ECG가 들어갈 자연스러운 자리를 ECG·바이오마커 단계와 TTE·부하영상 단계 사이로 봅니다. 이미 ECG 적응이 되는 환자에서는 처방된 ECG를 다시 읽는 것이므로 추가 검사, 방문, 채혈이 없습니다. 그러나 소프트웨어 비용은 두 논문 모두 보고하지 않았으므로 "추가 검사 없음"이 "추가 비용 없음"은 아닙니다. 이 자리 매김은 두 논문이 검증한 주장이 아닙니다.</p>
+
+  <div class="warn kse" style="margin-top:20px">
+   <h4>PREOP-ECHO: 프로토콜만 있음</h4>
+   <p>한국심초음파학회가 주도한 다기관 전향적 연구로, 22개 대학병원이 참여합니다. 중간 위험 수술을 받고 임상 위험인자가 3개 미만인 환자를 TTE 대 TTE 없음으로 무작위 배정하는 RCT(계획 2,330명)와, 고위험군의 전향적 코호트(계획 2,184명)로 구성됩니다. 일차 결과는 수술 후 30일의 복합 심혈관 사건입니다. CRIS KCT0006279 (RCT), KCT0006280 (코호트).</p>
+   <p style="margin:0"><b>이 자료에는 PREOP-ECHO의 결과가 없습니다.</b> 위 두 AI-ECG 논문은 SNUBH의 후향적 자료를 썼고 PREOP-ECHO 자료를 쓰지 않았습니다. JMIR 저자들은 AI-ECG를 쓰고 그에 따라 중재했을 때 결과가 좋아지거나 비용이 줄어드는지는 아직 불확실하며, 이를 확인할 전향적 다기관 무작위 연구가 필요하다고 씁니다.</p>
+  </div>
+  <p class="src">출처: JMIR 2026 Discussion, Limitations, Conclusions; EHJ-DH 2026 Discussion; 위키 "AI-Enhanced ECG for Perioperative Risk" (How it fits the guideline algorithms); Kim EK, Choi HM 등 Trials 2022 (PREOP-ECHO 프로토콜, Abstract와 Methods).</p>
+ </div>
+</section>
+
+<section class="band alt" id="limits">
+ <div class="wrap">
+  <h2>논문이 밝힌 한계</h2>
+  <div class="cols">
+   <div>
+    <h3>논문 1 · EHJ-DH 2026</h3>
+    <ol class="plain">
+     <li>학습 자료와 기간이 겹치지 않았지만 다른 집단에서는 정확도가 떨어질 수 있어 <b>외부 검증이 필요</b>합니다. 저자들은 NSQIP 같은 대규모 자료를 예로 듭니다.</li>
+     <li><b>단일기관 후향적 설계:</b> 수술 구성과 외과의, 마취과의의 진료 차이에서 오는 측정되지 않은 편향이 있을 수 있습니다. 일부 수술 유형은 환자 수와 사망이 적어 일반화하기 이릅니다.</li>
+     <li>코호트 사망률이 낮아 (0.34%) 모델 성능에 영향을 줬을 수 있습니다.</li>
+     <li>결과를 병원 전자의무기록에서 확인했으므로 <b>병원 밖 30일 사망은 포착되지 않았을 수 있습니다.</b></li>
+     <li>troponin I는 심근손상이 의심될 때만 측정했고 심부전은 NT-proBNP나 IV furosemide로 추정했으므로, 이차 결과에는 선택 편향과 오분류가 있을 수 있습니다.</li>
+    </ol>
+   </div>
+   <div>
+    <h3>논문 2 · JMIR 2026</h3>
+    <ol class="plain">
+     <li><b>단일기관 후향적 분석</b>이라 과적합과 algorithm drift에 취약하고 외부 검증이 없습니다. 저위험 수술 비중이 높고 사망률이 낮았습니다. PPV 2.9%가 낮은 데에는 pulmonary hypertension, pericardial effusion처럼 사망이나 PCI로 이어지지 않는 상태를 표시하는 점수도 한몫합니다. 일차 결과는 심혈관 특이적이지 않고, 원내 사망만 셌으며, 계획되지 않은 PCI는 MINS와 type 2 MI를 놓칩니다. 최근 ECG가 있는 경우만 넣어 <b>위험이 농축된 코호트</b>이므로 보편적 선별 도구의 근거가 아닙니다.</li>
+     <li><b>임계값을 이 코호트에 재보정하지 않았습니다.</b> 8개 모두 음성이어야 저위험인 규칙은 안전을 우선하지만 위양성을 늘리고 중간 위험을 가립니다.</li>
+     <li>시간적, 선택 편향: index ECG보다 영상검사가 먼저였던 경우가 있습니다. 검사는 무작위 배정이 아니어서 인과적으로 해석할 수 없습니다. 성향점수 매칭 뒤에도 AI-ECG 고위험이 검사군 1,019건 대 비검사군 747건으로 불균형이 남았고, 주 분석은 기저 차이를 보정하지 않았습니다. 나이를 포함하는 ACS NSQIP 같은 계산기와의 비교가 필요합니다.</li>
+     <li>부하검사와 바이오마커(hs-troponin, natriuretic peptide)는 검사에 넣지 않았습니다. 안정 시 심초음파는 계획되지 않은 PCI가 필요한 허혈 사건을 예측하기 어렵습니다 (modality–endpoint mismatch). ≥50% 협착을 양성으로 본 정의는 검사 수율을 부풀렸을 수 있습니다.</li>
+     <li>증상, 징후, 기능적 용량을 넣지 않았습니다. AI-ECG는 병력과 신체진찰을 대신할 수 없습니다.</li>
+    </ol>
+   </div>
+  </div>
+
+  <h3 style="margin-top:24px">이해관계</h3>
+  <p>두 논문 모두 같은 이해관계를 밝힙니다: 알고리즘 개발자(J. Kim)는 ARPI Inc.의 창업자이자 CEO이고, 공동 교신저자(Y. Cho)는 ARPI Inc.에서 연구 책임자로 일했습니다. 연구비는 한국보건산업진흥원(KHIDI) 과제 RS-2023-00265933.</p>
+
+  <details id="errata">
+   <summary>원문 표기 메모 (인용 전 확인용)</summary>
+   <ul class="plain">
+    <li><b>JMIR 비용 금액:</b> 본문은 "USD $1,115,966,000/$1,777,059,000"이라고 적었지만 Figure 4의 y축은 "Total cost (US $1000)"이고 G2 막대는 약 1,100입니다. 금액이 1,000배 크게 적힌 것으로 보입니다. 비율 62.8%는 그대로입니다.</li>
+    <li><b>JMIR 결과 본문의 분모:</b> "16.3% (892/46,135)". 16.3%는 892/5,458입니다 (Abstract, Table 1). 892/46,135는 1.9%입니다.</li>
+    <li><b>JMIR 결과 본문의 방향:</b> RR이 "higher in the low-risk AI-ECG group"이라고 적었지만, Table 2에서 사건률은 고위험군이 높고 RR 58.1, 14.3은 고위험 대 저위험입니다.</li>
+    <li><b>JMIR Table 2 각주:</b> RD를 "relative difference"라 했지만 값은 %p 단위의 절대 위험 차이입니다 (예: 2.86 − 0.19 = 2.67).</li>
+    <li><b>JMIR 양성 심초음파의 LVEF 기준:</b> Methods는 "≤50%", Table 1 행 이름은 "&lt;50%"입니다.</li>
+    <li><b>EHJ-DH QCG-Critical &gt;10:</b> 본문 "4326 cases (10.0%)", Figure 1 개수의 합은 4,325건 (9.4%).</li>
+    <li><b>EHJ-DH RCRI ≥2의 사망률:</b> 본문 2.3%, Figure 1 개수로는 43/1,929 = 2.2%.</li>
+    <li><b>EHJ-DH의 RCRI ≥2 설명:</b> 본문은 "more than 10% of major cardiac event risk"라고 쓰지만, Lee 1999 검증 코호트에서 RCRI 2점은 6.6% (17/258), 3점 이상은 11.0% (12/109)였습니다.</li>
+    <li><b>EHJ-DH Table 2 Model 3:</b> 95% CI 열이 OR, P값과 맞지 않습니다 (예: creatinine ≥1.5 mg/dL OR 2.07, CI 0.52–1.73, P = 0.001). 이 페이지는 Model 3의 AUROC(0.902)만 인용합니다.</li>
+    <li><b>같은 코호트, 다른 숫자:</b> 응급 수술 2,803건 (EHJ-DH) 대 2,806건 (JMIR). ESC 고위험 4,919건 (EHJ-DH Table 1) 대 4,918건 (JMIR Table 1, EHJ-DH Figure 1). QCG 점수 범위 1–100 (EHJ-DH) 대 0–100 (JMIR). EHJ-DH Methods는 "elective" 수술이라고 썼지만 응급 수술 6.1%가 포함돼 있습니다.</li>
+   </ul>
+  </details>
+  <p class="src">출처: EHJ-DH 2026 Limitations, Conflict of interest, Funding; JMIR 2026 Limitations, Conflicts of Interest, Funding. 표기 메모는 두 PDF의 본문, 표, 그림을 대조한 것입니다.</p>
+ </div>
+</section>
+
+<footer class="band" id="refs">
+ <div class="wrap">
+  <h3>출처</h3>
+  <ol>
+   <li>Choi HM, Kim Y, Kim J, Park J, Lee JH, Yoon YE, Oh IY, Song IA, Cho Y. Artificial intelligence-enhanced ECG score for perioperative risk assessment in non-cardiac surgery. <i>Eur Heart J Digit Health</i> 2026;7(2):ztag006. <a href="https://doi.org/10.1093/ehjdh/ztag006">doi:10.1093/ehjdh/ztag006</a> (Choi HM, Kim Y 공동 제1저자)</li>
+   <li>Choi HM, Kim Y, Kim J, Park J, Hwang IC, Choi YY, Lee JH, Yoon YE, Oh IY, Cho GY, Song IA, Cho Y. Multitask Artificial Intelligence-Based Electrocardiogram Tool for Preoperative Cardiac Testing in Noncardiac Surgery: Retrospective Cohort Study of Health Care Utilization and Costs. <i>J Med Internet Res</i> 2026;28:e90099. <a href="https://doi.org/10.2196/90099">doi:10.2196/90099</a> (Choi HM, Kim Y 공동 제1저자)</li>
+   <li>Lee TH, Marcantonio ER, Mangione CM, Thomas EJ, Polanczyk CA, Cook EF, et al. Derivation and Prospective Validation of a Simple Index for Prediction of Cardiac Risk of Major Noncardiac Surgery. <i>Circulation</i> 1999;100(10):1043-1049. <a href="https://doi.org/10.1161/01.CIR.100.10.1043">doi:10.1161/01.CIR.100.10.1043</a></li>
+   <li>Kim EK, Choi HM, Choi EY, Lee HS, Park G, Han DW, et al. PREOPerative ECHOcardiograhy [sic] for prevention of cardiovascular events after noncardiac surgery in intermediate and high-risk patients: protocol for a low-interventional, mixed-cohort prospective study design (PREOP-ECHO). <i>Trials</i> 2022;23:776. <a href="https://doi.org/10.1186/s13063-022-06701-2">doi:10.1186/s13063-022-06701-2</a></li>
+  </ol>
+  <p class="small">이 페이지는 위키 문서 "AI-Enhanced ECG for Perioperative Risk", "Preoperative Echocardiography", "Cardiac Risk Indices for Noncardiac Surgery"와 위 논문의 원문 PDF를 바탕으로 했습니다. 보충자료(Table S1의 임계값, ΔAUROC, IDI 수치 등)는 이 자료에 없습니다.</p>
+  <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 계산값은 논문이 보고한 개수에서 이 페이지가 직접 계산한 것입니다. 수치는 인용 전 원문을 확인하십시오.</p>
+  <p class="small"><a href="index.html">주술기 노트 처음으로</a> · <a href="risk-assessment.html">위험평가</a> · <a href="preop-echo.html">수술 전 심초음파</a></p>
+ </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const pc=(a,b,d)=>(100*a/b).toFixed(d)+'%';
+
+/* generic one-axis dot chart. rows: {lab,val,sel,title,marks:[{v,l,u,cls,top}]} */
+function dotChart(el,rows,o){
+ const X=v=>((v-o.min)/(o.max-o.min)*100).toFixed(2)+'%';
+ const grid=o.ticks.map(t=>`<span class="g" style="left:${X(t)}"></span>`).join('');
+ let h='';
+ for(const r of rows){
+  let m='';
+  for(const k of r.marks){
+   if(k.l!=null)m+=`<span class="ci ${k.cls}" style="top:${k.top}%;left:${X(k.l)};width:calc(${X(k.u)} - ${X(k.l)})"></span>`;
+   m+=`<span class="pt ${k.cls}" style="top:${k.top}%;left:${X(k.v)}"></span>`;
+  }
+  h+=`<div class="r${r.sel?' sel':''}" title="${esc(r.title||'')}"><span class="lab">${esc(r.lab)}</span><span class="tr" aria-hidden="true">${grid}${m}</span><span class="val">${esc(r.val)}</span></div>`;
+ }
+ h+=`<div class="r ax" aria-hidden="true"><span class="sp"></span><span class="tr">${o.ticks.map(t=>`<span style="left:${X(t)}">${esc(o.tf(t))}</span>`).join('')}</span><span class="sp"></span></div>`;
+ el.innerHTML=h;
+}
+
+/* AUROC chart: EHJ-DH Figure 2B */
+dotChart($('aucChart'),[
+ ['QCG-Critical','0.909','acc'],['ASA 신체등급','0.886','mute'],['ESC 수술 위험','0.728','mute'],['RCRI','0.725','mute']
+].map(([lab,v,c])=>({lab,val:v,title:lab+' AUROC '+v,marks:[{v:+v,cls:c,top:50}]})),
+ {min:.5,max:1,ticks:[.5,.6,.7,.8,.9,1],tf:t=>t.toFixed(1)});
+
+/* Tab 1: EHJ-DH Figure 1 — [category, deaths, n, printed %] */
+const F1={
+ qcg:{name:'QCG-Critical',cats:[['0–10',40,41810,'0.1%'],['10–20',29,2707,'1.1%'],['20–30',21,817,'2.6%'],['30–40',18,390,'4.6%'],['40–100',48,411,'11.7%']],cuts:[[1,'>10'],[2,'>20'],[3,'>30'],[4,'>40']],def:4},
+ asa:{name:'ASA',cats:[['ASA 1',1,13814,'0.0%'],['ASA 2',22,24130,'0.1%'],['ASA 3',71,7332,'1.0%'],['ASA 4',50,765,'6.5%'],['ASA 5',12,94,'12.8%']],cuts:[[1,'≥2'],[2,'≥3'],[3,'≥4'],[4,'5']],def:2},
+ esc:{name:'ESC 수술 위험',cats:[['저위험',25,24825,'0.1%'],['중간 위험',75,16392,'0.5%'],['고위험',56,4918,'1.1%']],cuts:[[1,'중간 위험 이상'],[2,'고위험']],def:2},
+ rcri:{name:'RCRI',cats:[['RCRI 0',39,28738,'0.1%'],['RCRI 1',74,15468,'0.5%'],['RCRI 2',33,1562,'2.1%'],['RCRI ≥3',10,367,'2.7%']],cuts:[[1,'≥1'],[2,'≥2'],[3,'≥3']],def:2}
+};
+/* Figure 2B sensitivity/specificity, printed */
+const F2B={qcg:['0.885','0.790'],asa:['0.853','0.825'],esc:['0.840','0.539'],rcri:['0.750','0.625']};
+const N=46135,D=156,S=N-D;
+
+function buildCuts(sys){
+ const s=F1[sys];
+ $('cut').innerHTML=s.cuts.map(([k,l])=>`<input type="radio" name="cut" id="c_${sys}_${k}" value="${k}"${k===s.def?' checked':''}><label for="c_${sys}_${k}">${esc(l)}</label>`).join('');
+}
+function renderF1(){
+ const sys=document.querySelector('input[name=sys]:checked').value;
+ const s=F1[sys];
+ const k=+document.querySelector('input[name=cut]:checked').value;
+ const cutLab=s.cuts.find(c=>c[0]===k)[1];
+ let fd=0,fn=0;
+ s.cats.forEach((c,i)=>{if(i>=k){fd+=c[1];fn+=c[2];}});
+ const tp=fd,fp=fn-fd,fnn=D-fd,tn=N-fn-fnn,un=N-fn;
+ $('f1bars').innerHTML=s.cats.map((c,i)=>{
+  const w=(100*c[1]/c[2])/13*100;
+  return `<div class="bar"><span>${esc(c[0])}${i>=k?' · 양성':''}</span><i class="${i>=k?'':'mute'}" style="width:${w.toFixed(1)}%" title="${esc(c[0]+': '+c[1]+'/'+fmt(c[2]))}"></i><em>${esc(c[3])}</em></div>`;
+ }).join('');
+ const sens=tp/D,spec=tn/S;
+ let note='';
+ const f=F2B[sys];
+ if(sys==='qcg'){
+  note=`Figure 2B의 QCG-Critical 민감도·특이도는 ${f[0]} / ${f[1]}입니다. 그 절단 점수는 본문에 없고, 그림 1의 10점 단위 구간으로는 재현할 수 없습니다.`;
+ }else{
+  note=`Figure 2B에 보고된 ${esc(s.name)}의 민감도·특이도는 ${f[0]} / ${f[1]}입니다. 이 절단값에서 계산한 값은 ${sens.toFixed(3)} / ${spec.toFixed(3)}입니다.`;
+ }
+ $('o1').innerHTML=`<div class="g">${esc(s.name)} ${esc(cutLab)}: ${fmt(fn)}건 양성 (${pc(fn,N,1)})</div>
+ <ul>
+  <li>민감도 <b>${pc(tp,D,1)}</b> <span class="tag">계산값</span> = 양성 중 사망 ÷ 전체 사망 = ${fmt(tp)} ÷ ${fmt(D)}</li>
+  <li>특이도 <b>${pc(tn,S,1)}</b> <span class="tag">계산값</span> = 음성 중 생존 ÷ 전체 생존 = ${fmt(tn)} ÷ ${fmt(S)}</li>
+  <li>PPV (양성의 30일 사망) <b>${pc(tp,fn,1)}</b> = ${fmt(tp)} ÷ ${fmt(fn)}</li>
+  <li>NPV (음성의 30일 생존) <b>${pc(tn,un,2)}</b> = ${fmt(tn)} ÷ ${fmt(un)}</li>
+ </ul>
+ <table class="mini"><caption class="small" style="text-align:left;caption-side:top;padding-bottom:4px">2×2 표, EHJ-DH Figure 1 개수 (n = 46,135)</caption>
+  <thead><tr><th scope="col">판정</th><th scope="col">30일 사망</th><th scope="col">생존</th><th scope="col">계</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">양성 (${esc(cutLab)})</th><td>${fmt(tp)}</td><td>${fmt(fp)}</td><td>${fmt(fn)}</td></tr>
+   <tr><th scope="row">음성</th><td>${fmt(fnn)}</td><td>${fmt(tn)}</td><td>${fmt(un)}</td></tr>
+   <tr><th scope="row">계</th><td>${fmt(D)}</td><td>${fmt(S)}</td><td>${fmt(N)}</td></tr>
+  </tbody></table>
+ <p class="calc-note" style="margin-bottom:0">${note}</p>`;
+}
+document.querySelectorAll('input[name=sys]').forEach(r=>r.addEventListener('change',()=>{buildCuts(r.value);renderF1();}));
+$('cut').addEventListener('change',renderF1);
+buildCuts('qcg');renderF1();
+
+/* Tab 2: JMIR Table 2, printed values */
+const T2=[
+ ['total','전체','0.19','0.15','0.23','2.86','2.33','3.46','15.40','11.50','20.63','2.67','2.12','3.22','저위험 79/42,599 대 고위험 101/3,536.'],
+ ['el','예정 수술','0.10','0.07','0.14','1.99','1.52','2.55','19.53','13.17','28.97','1.89','1.39','2.38',''],
+ ['em','응급 수술','1.63','1.15','2.23','8.53','6.16','11.43','5.25','3.40','8.09','6.90','4.32','9.48','저자들이 AI-ECG의 이득이 클 것으로 본 상황입니다. 논문 1에서는 응급 수술에서 QCG-Critical과 사망의 연관이 약해졌습니다 (Figure 3).'],
+ ['escl','ESC 저위험 수술','0.03','0.01','0.06','1.75','1.15','2.53','58.12','25.35','133.25','1.72','1.06','2.37','RR이 가장 크지만 저위험군의 사건률이 매우 낮아 신뢰구간이 넓습니다.'],
+ ['esci','ESC 중간 위험 수술','0.31','0.23','0.41','3.01','2.12','4.12','9.70','6.33','14.86','2.70','1.74','3.65',''],
+ ['esch','ESC 고위험 수술','0.60','0.39','0.89','4.87','3.45','6.65','8.10','4.90','13.37','4.27','2.72','5.82',''],
+ ['r01','RCRI 0–1','0.16','0.12','0.20','2.27','1.75','2.90','14.28','10.13','20.12','2.12','1.56','2.67',''],
+ ['r2','RCRI ≥2','1.12','0.60','1.90','4.96','3.53','6.75','4.44','2.38','8.28','3.84','2.19','5.50','']
+];
+$('strat').innerHTML=T2.map((r,i)=>`<input type="radio" name="st" id="st_${r[0]}" value="${i}"${i===0?' checked':''}><label for="st_${r[0]}">${esc(r[1])}</label>`).join('');
+function renderT2(){
+ const i=+document.querySelector('input[name=st]:checked').value;
+ const r=T2[i];
+ dotChart($('t2chart'),T2.map((x,j)=>({lab:x[1],val:x[2]+' / '+x[5],sel:j===i,
+  title:`${x[1]}: 저위험 ${x[2]}% (${x[3]}–${x[4]}), 고위험 ${x[5]}% (${x[6]}–${x[7]})`,
+  marks:[{v:+x[2],l:+x[3],u:+x[4],cls:'lo',top:32},{v:+x[5],l:+x[6],u:+x[7],cls:'hi',top:68}]})),
+  {min:0,max:12,ticks:[0,2,4,6,8,10,12],tf:t=>t+'%'});
+ $('o2').innerHTML=`<div class="g">${esc(r[1])}: ${r[2]}% 대 ${r[5]}%</div>
+ <ul>
+  <li>AI-ECG 저위험: 복합사건 <b>${r[2]}%</b> (95% CI ${r[3]}–${r[4]})</li>
+  <li>AI-ECG 고위험: 복합사건 <b>${r[5]}%</b> (95% CI ${r[6]}–${r[7]})</li>
+  <li>상대위험 RR (고위험 대 저위험) <b>${r[8]}</b> (95% CI ${r[9]}–${r[10]})</li>
+  <li>위험 차이 <b>${r[11]}%p</b> (95% CI ${r[12]}–${r[13]})</li>
+ </ul>${r[14]?`<p class="calc-note" style="margin-bottom:0">${esc(r[14])}</p>`:''}`;
+}
+$('strat').addEventListener('change',renderT2);
+renderT2();
+
+/* tabs */
+const tabs=[...document.querySelectorAll('#xtabs [role=tab]')];
+function selTab(b){tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>selTab(t));
+ t.addEventListener('keydown',e=>{
+  let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;
+  else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+  if(j!==null){e.preventDefault();selTab(tabs[j]);tabs[j].focus();}
+ });
+});
+</script>
+<script>
+/* sticky section menu: sits under the site bar (when the bar is sticky) and marks the section in view */
+{
+ const nv=document.querySelector('nav.scroll'),sb=document.querySelector('.sitebar'),root=document.documentElement;
+ if(nv){
+  const sbh=()=>sb&&getComputedStyle(sb).position==='sticky'?sb.offsetHeight:0;
+  const bars=()=>{const a=sbh();root.style.setProperty('--sbh',a+'px');root.style.setProperty('--navh',nv.offsetHeight+'px');root.style.scrollPaddingTop=(a+nv.offsetHeight+8)+'px'};
+  const navRO=new ResizeObserver(bars);if(sb)navRO.observe(sb);navRO.observe(nv);addEventListener('resize',bars);bars();
+  const secs=[...nv.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);
+  let tick=0,last=null;
+  const spy=()=>{tick=0;const y=sbh()+nv.offsetHeight+24;let cur=null;for(const[a,sec]of secs)if(sec.getBoundingClientRect().top<=y)cur=a;
+   if(cur===last)return;last=cur;secs.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   if(cur)nv.scrollTo({left:cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});spy();
+ }
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle'), stored = null;
+  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ph-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

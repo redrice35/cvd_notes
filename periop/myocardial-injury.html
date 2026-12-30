@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수술 후 심근손상과 수술 중·후 심혈관 합병증</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
+ --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
+ --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
+ --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
+ --kse:light-dark(#0b6b61,#4cc4b3);--ksef:light-dark(#d5ece8,#14312d);
+ --red:light-dark(#b3192f,#ff6b7d);--redf:light-dark(#fbe0e4,#3d1820);
+ --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+h4{font-size:16px;font-weight:700}
+p,li{word-break:keep-all}
+p{margin:0 0 .8em}
+a{color:var(--esc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero)}
+.kicker{font:700 14px/1.2 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--acc);letter-spacing:.02em;margin-bottom:8px}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px;margin-top:20px}
+.fig{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.fig b{display:block;font:800 36px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:6px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;position:sticky;top:var(--sbh,0px);z-index:15;background:var(--bg)}
+nav.scroll::-webkit-scrollbar{display:none}
+@media(max-width:700px){header.sitebar{position:static}}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:2px 0;border-bottom:2px solid transparent}
+nav.scroll a[aria-current]{color:var(--acc);border-bottom-color:var(--acc)}
+nav.scroll a:hover{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,44px)}
+.tool{background:var(--card);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#0b6b6114,#00000060)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;width:max-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--esc);outline-offset:-3px}
+.q{font-weight:700;margin:14px 0 6px}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
+form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.checks{display:grid;gap:2px;margin:0 0 12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
+.tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* readouts */
+.out{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out.hi{border-color:var(--red);background:var(--redf)}
+.out.ok{border-color:var(--ok);background:var(--okf)}
+.out .g{font:800 22px/1.2 Archivo,"Noto Sans KR",sans-serif;margin-bottom:6px}
+.out ul{margin:0;padding-left:1.2em;font-size:16px}
+.out li{margin-bottom:.35em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pair>div{border-radius:12px;padding:12px 14px;border-top:4px solid}
+.pair .esc{border-color:var(--esc);background:var(--escf)}
+.pair .aha{border-color:var(--aha);background:var(--ahaf)}
+.pair .kse{border-color:var(--kse);background:var(--ksef)}
+.pair h4{margin-bottom:6px}
+/* chips */
+.chip{display:inline-block;font:700 12.5px/1.25 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.chip.esc{background:var(--escf);color:var(--esc)}
+.chip.aha{background:var(--ahaf);color:var(--aha)}
+.chip.kse{background:var(--ksef);color:var(--kse)}
+.chip.harm{background:var(--redf);color:var(--red)}
+.lg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-right:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);word-break:keep-all}
+thead th{font-size:14px;color:var(--mute);font-weight:700;vertical-align:bottom}
+th.esc{color:var(--esc)}th.aha{color:var(--aha)}th.kse{color:var(--kse)}
+.scrollx{overflow-x:auto}
+/* simple bars */
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bar i.esc{background:var(--esc)}.bar i.aha{background:var(--aha)}.bar i.mute{background:var(--mute)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+/* notes */
+.warn{background:var(--escf);border-radius:10px;padding:12px 16px;font-size:15px}
+.warn.kse{background:var(--ksef)}
+.callout{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+ul.plain,ol.plain{padding-left:1.25em;margin:.2em 0 .6em}
+ul.plain li,ol.plain li{margin-bottom:.35em}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{border-top:1px solid var(--line)}
+footer ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+footer li{margin-bottom:.4em}
+@media(max-width:600px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute);font-size:13px}
+ .stack th[scope=row]{padding-inline-start:0;font-size:15px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* original source figures, reproduced with credit */
+.ofig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.ofig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:22px}
+.ofig-pair .ofig{margin:0}
+@media (max-width:860px){.ofig-pair{grid-template-columns:1fr}}
+.ofig .ofig-img{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.ofig img{display:block;width:100%;max-width:var(--w,860px);min-width:min(var(--mw,0px),100%);height:auto;margin:0 auto;background:#fff;border-radius:6px}
+@media (max-width:620px){.ofig img{min-width:var(--mw,0px)}}
+.ofig figcaption{font-size:13.5px;line-height:1.55;color:var(--mute);margin-top:10px}
+.ofig figcaption b{color:var(--ink)}
+.ofig-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:2px;vertical-align:1px}
+.ofig .ofig-cr{display:block;margin-top:4px;font-size:12.5px}
+.ofig details{margin-top:6px}
+.ofig summary{cursor:pointer;color:var(--ink);font-size:13px}
+.ofig details p{margin:6px 0 0;font-size:12.5px}
+.ofig-links{margin:18px 0 0;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.ofig-links ul{margin:6px 0 0;padding-left:18px}
+.ofig-links li{margin:3px 0}
+.ofig-links a{font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* page: perioperative myocardial injury */
+h3.sub{margin-top:28px}
+.tsplit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,32px);align-items:start}
+@media(max-width:1000px){.tsplit{grid-template-columns:minmax(0,1fr)}}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:4px 10px 6px;margin:0 0 12px}
+legend{font-weight:700;font-size:15px;padding:0 6px}
+fieldset .checks{margin:0}
+fieldset .hint{font-size:13.5px;color:var(--mute);margin:2px 8px 4px}
+.cases{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cases .btn{font-size:14px;padding:8px 12px}
+.calc small{font-weight:400;color:var(--mute);font-size:13px}
+form.calc .full{grid-column:1/-1}
+form.calc .seg{margin:0}
+form.calc p.hint{margin:-4px 0 0;font-size:13.5px;color:var(--mute)}
+.pair .cat{font:800 19px/1.3 Archivo,"Noto Sans KR",sans-serif;margin:0 0 8px}
+.pair ul.mem{display:flex;flex-wrap:wrap;gap:4px 6px;margin:0 0 10px;padding:0;list-style:none;font-size:13.5px}
+.pair ul.mem li{border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--card);margin:0}
+.pair h5{font:700 14px/1.3 "Source Sans 3","Noto Sans KR",sans-serif;margin:10px 0 4px;color:var(--mute)}
+.pair ul.nx{margin:0;padding-left:1.15em;font-size:15.5px}
+.pair ul.nx li{margin-bottom:.4em}
+.pair .nt{font-size:14px;color:var(--mute);margin:8px 0 0}
+#tPair{margin-top:12px}
+ol.trace{list-style:none;padding:0;margin:6px 0 0;font-size:14.5px}
+ol.trace li{display:grid;grid-template-columns:1.7em minmax(0,1fr);gap:2px 6px;padding:7px 0;border-bottom:1px solid var(--line)}
+ol.trace li:last-child{border-bottom:0}
+ol.trace .m{font-weight:800;text-align:center}
+ol.trace .y .m{color:var(--acc)}
+ol.trace .n .m,ol.trace .na .m{color:var(--mute)}
+ol.trace .qq .m{color:var(--aha)}
+.nw{white-space:nowrap}
+ol.trace .na{color:var(--mute)}
+ol.trace .tg{display:inline-block;font-weight:700;font-size:12.5px;color:var(--mute);margin-right:6px}
+ol.trace .st{font-weight:700;font-size:13px;margin-left:6px}
+ol.trace .d{display:block;color:var(--mute);font-size:13.5px}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin:10px 0 16px}
+.sets figure{margin:0;background:var(--card);border-radius:14px;padding:14px;box-shadow:0 1px 0 var(--line)}
+.sets figcaption h4{margin:0 0 2px}
+.sets figcaption p{margin:0 0 4px}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:7px 9px 9px;font-size:14.5px;line-height:1.4;margin-top:8px}
+.box>.h{display:block;font-weight:700}
+.box>.s{display:block;color:var(--mute);font-size:13.5px}
+.box.e{border-color:var(--esc)}.box.a{border-color:var(--aha)}
+.box.ms{border-width:3px}
+.box.ms.e{background:var(--escf)}.box.ms.a{background:var(--ahaf)}
+.box.dash{border-style:dashed}
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;align-items:start}
+.setnote{font-size:14px;margin:10px 0 0;font-weight:700}
+.chartcap{font-size:13.5px;color:var(--mute);margin:-6px 0 8px}
+.bar span small{display:block;color:var(--mute);font-size:12.5px;line-height:1.2}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.mtable td .chip,.mtable td{line-height:1.5}
+</style>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">주술기 평가</span>
+  <nav class="sitetabs" aria-label="주술기 페이지">
+    <a href="index.html">개요</a>
+    <a href="risk-assessment.html">위험평가</a>
+    <a href="ai-ecg.html">AI 심전도</a>
+    <a href="preop-echo.html">수술 전 심초음파</a>
+    <a href="conditions.html">질환별</a>
+    <a href="medications.html">약제</a>
+    <a href="myocardial-injury.html" aria-current="page">심근손상</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">주술기 노트 · 수술 중·후 관리</div>
+  <h1>수술 후 심근손상과 수술 <span class="nw">중·후</span> 심혈관 합병증</h1>
+  <p class="lead">수술 후 hs-troponin 상승에 어떤 이름을 붙이고 무엇을 할지는 ESC 2022와 ACC/AHA 2024가 가장 크게 갈리는 지점입니다. 감시 권고의 강도가 다르고, 같은 약어 MINS가 서로 다른 환자 집합을 가리킵니다. 아래 분류기는 같은 수치와 소견에 두 지침의 정의를 각각 적용합니다. 수술 후 심방세동과 수술 중 저혈압의 권고도 함께 비교합니다.</p>
+  <div class="figs">
+   <div class="fig"><b>I B · 2b</b>수술 후 24 h·48 h hs-cTn 감시: ESC 2022 대 ACC/AHA 2024 (B-NR)</div>
+   <div class="fig"><b>16%</b>BASEL-PMI의 PMI 발생 (397/2546 수술). 82%는 허혈 증상 없음</div>
+   <div class="fig"><b>9.8%</b>BASEL-PMI 30일 사망, PMI 환자 (PMI 없음 1.6%)</div>
+   <div class="fig"><b>HR 2.00</b>비심장수술 후 POAF의 장기 뇌졸중 위험 (1.70–2.35)</div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#diverge">두 지침의 차이</a><a href="#tool">트로포닌 분류기</a><a href="#prog">발생률과 예후</a><a href="#poaf">수술 후 심방세동</a><a href="#ioh">수술 중 저혈압</a><a href="#gaps">공백과 불일치</a><a href="index.html">주술기 노트 홈</a></nav>
+
+<section class="band" id="diverge">
+ <div class="wrap">
+  <h2>두 지침이 가장 크게 갈리는 곳</h2>
+  <p>감시 일정은 같습니다(수술 전, 수술 후 24 h·48 h). 그러나 권고 강도와 대상이 다르고, 상승을 해석하는 틀도 다릅니다. ESC는 원인부터 묻고(Figure 19), ACC/AHA는 universal definition of MI(UDMI) 기준 충족 여부부터 묻습니다(Figure 6).</p>
+
+  <h3 class="sub">1. 감시 권고: 같은 일정, 다른 강도</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>항목</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">수술 후 24 h·48 h hs-cTn</th><td>수술 전 값과 함께 측정 <span class="chip esc">I B</span>. 중간·고위험 NCS에서 PMI 감시와 합병증에 대한 높은 경각심 <span class="chip esc">I B</span></td><td>cTn 측정이 타당할 수 있음 <span class="chip aha">2b B-NR</span></td></tr>
+    <tr><th scope="row">대상</th><td>알려진 CVD, CV 위험인자(65세 이상 단독 포함) 또는 CVD 시사 증상·징후. 중간·고위험 NCS</td><td>알려진 CVD, CVD 증상, 또는 <b>65세 이상이면서</b> CV 위험인자. elevated-risk NCS</td></tr>
+    <tr><th scope="row">수술 전 cTn</th><td>위 권고에 포함 <span class="chip esc">I B</span></td><td>알려진 CVD, 65세 이상, 또는 45세 이상 + CVD 증상 <span class="chip aha">2b B-NR</span></td></tr>
+    <tr><th scope="row">저위험</th><td>저위험 환자의 저·중간위험 NCS: 일상 측정 권고 안 함 <span class="chip esc harm">III B</span></td><td>저위험 NCS, 증상·징후 없음: 일상 수술 후 선별 안 함 <span class="chip aha harm">3: No Benefit B-NR</span></td></tr>
+    <tr><th scope="row">근거의 논리</th><td>PMI는 흔하고(~15%) 대부분 조용하며(~90% 무증상) 30일 사망이 약 10%. 감시는 비용효과적인 것으로 드러나는 중</td><td>결과에 따라 조치했을 때 예후가 나아진다는 연구가 없음</td></tr>
+    <tr><th scope="row">수술 위험의 기준</th><td>3단계 (&lt;1%, 1–5%, &gt;5%)</td><td>2단계 (MACE &lt;1% 대 ≥1%)</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small">ESC §8 본문은 감시 대상을 "고위험 환자(알려진 CAD, PAD, 인슐린 의존 당뇨, 심장 질환 시사 증상)의 중간·고위험 NCS"로 Rec. Table 7보다 좁게 씁니다. 둘 다 원문 그대로입니다. 변천: ESC/ESA 2014는 고위험 환자에서 수술 전과 수술 48–72 h 후 측정 <span class="chip esc">IIb B</span>, 일괄 측정 <span class="chip esc harm">III C</span>. ACC/AHA 2014는 허혈 증상·징후가 있을 때 troponin <span class="chip aha">I A</span>, 무증상 고위험 선별 <span class="chip aha">IIb B</span>, 선택되지 않은 환자의 일상 선별 <span class="chip aha harm">III: No Benefit B</span>.</p>
+
+  <h3 class="sub">2. "MINS"는 다른 집합이다</h3>
+  <p>ESC 2022에서 <b>PMI</b>는 상위 개념입니다. 수술 후 hs-cTn 상승으로 드러나는 급성 심근세포 손상이며, 증상이나 ECG·영상의 허혈 소견은 있어도 없어도 됩니다. <b>MINS</b>는 그중 CAD에 의한 허혈(수요-공급 불균형 또는 혈전)이 가장 그럴듯한 cardiac PMI의 일부입니다. 원인으로 정의하므로 <b>ESC의 MINS는 MI를 포함할 수 있습니다.</b> ACC/AHA 2024 Figure 6에서 MINS는 UDMI 기준을 하나도 충족하지 않고 비허혈성 원인도 없는 troponin 상승입니다. <b>MI(STEMI·NSTEMI)와 겹치지 않습니다.</b></p>
+  <div class="sets">
+   <figure aria-labelledby="setE">
+    <figcaption><h4 id="setE" style="color:var(--esc)">ESC 2022 — 원인 기준</h4><p class="small">MINS는 cardiac PMI 안의 CAD-허혈 부분집합 (§8.1, Figure 18)</p></figcaption>
+    <div class="box"><span class="h">수술 후 1–2일 hs-cTn 상승</span>
+     <div class="brow">
+      <div class="box"><span class="h">만성 상승</span><span class="s">수술 전부터 높고, 수술 전 대비 상승 ≤ ULN</span></div>
+      <div class="box e"><span class="h">PMI — 급성 상승</span><span class="s">수술 전 대비 절대 상승 &gt; ULN</span>
+       <div class="brow">
+        <div class="box"><span class="h">심장 외 원인</span><span class="s">패혈증 · PE · 뇌졸중</span></div>
+        <div class="box e"><span class="h">심장 원인 (cardiac PMI)</span>
+         <div class="brow">
+          <div class="box"><span class="h">비-CAD 심장 원인</span><span class="s">빈맥성 부정맥 · 급성 HF · AS</span></div>
+          <div class="box e ms"><span class="h">MINS (ESC)</span><span class="s">CAD + 허혈: 수요-공급 불균형 또는 혈전. type 1 MI도 들어갈 수 있음</span></div>
+         </div>
+        </div>
+       </div>
+       <div class="box e dash"><span class="h">Perioperative MI = PMI + 4th UDMI 기준 ≥1</span><span class="s">원인과 별개의 꼬리표. MINS 안(type 1 MI)에도, 밖(빈맥에 의한 type 2 MI)에도 붙을 수 있음</span></div>
+      </div>
+     </div>
+    </div>
+    <p class="setnote">MI와 MINS가 겹칠 수 있음</p>
+   </figure>
+   <figure aria-labelledby="setA">
+    <figcaption><h4 id="setA" style="color:var(--aha)">ACC/AHA 2024 Figure 6 — UDMI 기준</h4><p class="small">MINS는 UDMI 기준이 없는 손상의 일부 (§9.1)</p></figcaption>
+    <div class="box"><span class="h">Troponin &gt; 99th percentile URL</span><span class="s">급성 손상에 합당한 rise/fall을 전제 (그림 각주)</span>
+     <div class="brow">
+      <div class="box a"><span class="h">MI: UDMI 기준 ≥1</span><span class="s">STEMI · type 1 NSTEMI · type 2 NSTEMI</span></div>
+      <div class="box a"><span class="h">Postoperative myocardial injury: UDMI 기준 없음</span>
+       <div class="brow">
+        <div class="box"><span class="h">비허혈성 손상</span><span class="s">PE · 패혈증 · ADHF · 급성 뇌졸중</span></div>
+        <div class="box a ms"><span class="h">MINS (ACC/AHA)</span><span class="s">나머지, 허혈성으로 추정</span></div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <p class="setnote">MI와 MINS가 겹치지 않음</p>
+   </figure>
+  </div>
+  <p class="warn"><b>ACC/AHA 2024 내부 불일치.</b> 본문 synopsis는 "MINS encompasses both type 1 and type 2 MI, including asymptomatic myocardial injury"라고 써서 Figure 6과 어긋납니다. 이 페이지는 Figure 6의 운용상 의미를 따릅니다. 진단 정의는 "requires &gt;1 elevated cTn (&gt;99th percentile of the upper reference limit) of presumed ischemic origin"으로 인쇄되어 있습니다('&gt;1'은 원문 그대로).</p>
+
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 18</a> <span lang="en">Differential diagnosis of elevated post-operative cardiac troponin concentrations.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3895. 위 ESC 집합도는 이 그림과 §8.1 본문에서 만들었습니다.</li>
+  </ul>
+</div>
+
+  <h3 class="sub">3. 용어, 역치, 판정 순서</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>항목</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">PMI</th><td>상위 개념이며 초기 평가에서 권장되는 용어. 수술 후 hs-cTn 상승, 허혈 소견 유무와 무관</td><td>해당 용어 없음. Figure 6의 "postoperative myocardial injury"는 UDMI 기준이 없는 가지(비허혈성 손상 + MINS)</td></tr>
+    <tr><th scope="row">MINS</th><td>cardiac PMI 중 CAD + 허혈이 가장 그럴듯하고, 비전형적 수술 생리 스트레스가 없으며, 비-CAD 심장 원인(예: rapid AF, 급성 HF)이 없는 경우</td><td>허혈성으로 추정되는 cTn 상승(&gt;99th URL). PE·뇌졸중·패혈증 제외. Figure 6에서는 UDMI 기준이 없는 가지</td></tr>
+    <tr><th scope="row">Perioperative MI</th><td>PMI + 4th UDMI 기준 ≥1: 허혈성 통증, 허혈성 ECG 변화, 새 생존 심근 소실 또는 허혈 양상의 새 국소벽운동이상, 조영상 관상동맥 혈전</td><td>STEMI 또는 NSTEMI(type 1·2). UDMI 기준: 급성 허혈 증상, 새 허혈성 ECG 변화, 병적 Q파, 영상상 생존 심근 소실 또는 새 RWMA, 관상동맥 혈전</td></tr>
+    <tr><th scope="row">진단 역치</th><td><b>상대값(Δ):</b> day 1 또는 2의 hs-cTn이 수술 전보다 ULN(99th percentile)을 넘게 상승. 기저치가 없으면 day 1 &gt;5×ULN, 또는 day 1→2 변화(증가·감소) &gt; ULN. ESC 0/1/2 h 알고리즘은 수술 전후에 쓸 수 없음</td><td><b>절대값:</b> &gt;99th percentile URL, 급성 손상에 합당한 rise/fall 전제(크기 기준 없음). 4세대 또는 hs 분석법. 수술 전 cTn은 기준선 역할</td></tr>
+    <tr><th scope="row">판정 순서</th><td>원인 우선: ECG·증상·Hb → TTE → 심장 외 원인 → type 2 유발 인자 → 상대적·기록되지 않은 저혈압</td><td>UDMI 우선: ST 상승 → UDMI 기준 → 비허혈성 원인</td></tr>
+   </tbody>
+  </table></div>
+  <p>용어의 계보(Devereaux &amp; Ofori 2023): perioperative MI(UDMI) → <b>MINS</b>(VISION 2014: MI와, MI 기준에 못 미치는 허혈성 손상. 패혈증·rapid AF·PE·만성 상승 같은 비허혈성 원인은 제외. 허혈성 비MI 손상의 30일 사망 HR 3.30, 95% CI 2.26–4.81) → <b>PMI</b>(BASEL-PMI 2018: 원인과 무관한 모든 급성 손상). 뒤로 갈수록 범위가 넓어집니다. 편집자들은 예후가 있는 손상을 모두 잡는 데는 PMI가, 공통 허혈 기전과 치료를 찾는 데는 MINS가 낫다고 봅니다. 수술 전 troponin·NP 측정은 <a href="risk-assessment.html">위험 평가</a> 페이지에서 다룹니다.</p>
+  <p class="src">출처: ESC 2022 §4.4 Figure 4·Rec. Table 7, §8 Figures 18–19·Rec. Table 34; ACC/AHA 2024 §3.4, §9.1 Figure 6; ESC/ESA 2014; ACC/AHA 2014 §8; Devereaux &amp; Ofori 2023.</p>
+ </div>
+</section>
+
+<section class="band alt" id="tool">
+ <div class="wrap">
+  <h2>트로포닌 분류기: 같은 수치, 두 지침의 판정</h2>
+  <p>수술 전·후 hs-cTn과 임상 소견을 넣으면 ESC 2022(Figure 4 역치 → Figure 19 순차 work-up)와 ACC/AHA 2024(Figure 6)를 각각 적용하고, 어떤 규칙이 발동했는지 보여 줍니다. hs-cTnI인지 hs-cTnT인지 고르고 분석법을 고르면 제조사가 지정한 99th percentile URL이 채워집니다(IFCC C-CB 표). 검사실이 쓰는 값이 다르면 URL 칸에 직접 넣으십시오. 사례 버튼의 수치는 고른 URL에 맞춰 바뀝니다.</p>
+  <div class="tsplit">
+   <div class="tool">
+    <h3>입력</h3>
+    <p class="q" id="caseLbl">사례 불러오기</p>
+    <div class="cases" role="group" aria-labelledby="caseLbl">
+     <button type="button" class="btn" data-case="c1">① 무증상 Δ 상승</button>
+     <button type="button" class="btn" data-case="c2">② 정상→URL 초과, Δ&lt;URL</button>
+     <button type="button" class="btn" data-case="c3">③ 기저치 이미 높음</button>
+     <button type="button" class="btn" data-case="c4">④ ST 하강 + 흉통</button>
+     <button type="button" class="btn" data-case="c5">⑤ Rapid AF</button>
+     <button type="button" class="btn" data-case="c6">⑥ 패혈증</button>
+     <button type="button" class="btn" data-case="c7">⑦ 기저치 없음</button>
+     <button type="button" class="btn" id="tReset">초기화</button>
+    </div>
+    <form class="calc" onsubmit="return false" aria-label="hs-cTn 수치">
+     <div class="full">
+      <p class="q" id="q_ty" style="margin:0 0 6px">트로포닌</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_ty">
+       <input type="radio" name="tTy" id="ty_i" value="I" checked><label for="ty_i">hs-cTnI</label>
+       <input type="radio" name="tTy" id="ty_t" value="T"><label for="ty_t">hs-cTnT</label>
+      </div>
+     </div>
+     <label class="full">분석법<select id="tAssay"></select></label>
+     <div class="full">
+      <p class="q" id="q_sx" style="margin:0 0 6px">URL 기준</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_sx">
+       <input type="radio" name="tSx" id="sx_o" value="o" checked><label for="sx_o">전체</label>
+       <input type="radio" name="tSx" id="sx_f" value="f"><label for="sx_f">여성</label>
+       <input type="radio" name="tSx" id="sx_m" value="m"><label for="sx_m">남성</label>
+      </div>
+     </div>
+     <label>99th percentile URL (ng/L)<input type="number" inputmode="decimal" min="0" step="any" id="tUrl" value="26.2"><small id="tUrlSrc">제조사 지정값</small></label>
+     <label>수술 전 (ng/L)<input type="number" inputmode="decimal" min="0" step="any" id="tPre" value="22"><small>없으면 비워 둠</small></label>
+     <label>POD 1, 24 h (ng/L)<input type="number" inputmode="decimal" min="0" step="any" id="tD1" value="77"></label>
+     <label>POD 2, 48 h (ng/L)<input type="number" inputmode="decimal" min="0" step="any" id="tD2" value="66"></label>
+     <p class="hint full">최고치는 POD 1과 POD 2 중 큰 값입니다.</p>
+    </form>
+    <fieldset>
+     <legend>허혈 소견 (4th UDMI 기준)</legend>
+     <div class="checks">
+      <label><input type="checkbox" id="s_cp"> 전형적 흉통</label>
+      <label><input type="checkbox" id="s_oth"> 기타 허혈 증상 (호흡곤란, 비전형 증상)</label>
+      <label><input type="checkbox" id="e_ste"> 새 ST 상승</label>
+      <label><input type="checkbox" id="e_std"> 새 ST 하강</label>
+      <label><input type="checkbox" id="e_oth"> 기타 새 허혈성 ECG 변화 (T파 역전, 새 LBBB)</label>
+      <label><input type="checkbox" id="e_q"> 새 병적 Q파</label>
+      <label><input type="checkbox" id="i_wma"> 영상: 새 생존 심근 소실 또는 새 국소벽운동이상</label>
+      <label><input type="checkbox" id="a_thr"> 조영: 관상동맥 혈전</label>
+      <label><input type="checkbox" id="p_rup"> 급성 plaque rupture 의심 (ACC/AHA NSTEMI 분기)</label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>다른 심장 원인 (TTE·ECG)</legend>
+     <div class="checks">
+      <label><input type="checkbox" id="c_arr"> 빈맥성 부정맥 (예: rapid AF)</label>
+      <label><input type="checkbox" id="c_hf"> 급성 심부전</label>
+      <label><input type="checkbox" id="c_as"> 대동맥판 협착</label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>심장 외 원인</legend>
+     <div class="checks">
+      <label><input type="checkbox" id="n_sep"> 패혈증</label>
+      <label><input type="checkbox" id="n_pe"> 폐색전증</label>
+      <label><input type="checkbox" id="n_str"> 급성 뇌졸중</label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>Type 2 유발 인자</legend>
+     <div class="checks">
+      <label><input type="checkbox" id="t_anem"> 중증 빈혈 (Hb &lt;80 g/L) 또는 활동성 출혈</label>
+      <label><input type="checkbox" id="t_hyp"> 중증 저혈압 (기록됨)</label>
+      <label><input type="checkbox" id="t_oth"> 기타: 저산소혈증, 빈맥, 고혈압</label>
+     </div>
+     <p class="hint">아무것도 없으면 ESC Step 5(상대적이거나 기록되지 않은 저혈압)로 판정합니다.</p>
+    </fieldset>
+   </div>
+   <div>
+    <div class="out" id="tOut" aria-live="polite"></div>
+    <div class="pair" id="tPair"></div>
+    <details open>
+     <summary>발동한 규칙</summary>
+     <ol class="trace" id="tTrace"></ol>
+    </details>
+   </div>
+  </div>
+
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 4</a> <span lang="en">Recommended measurements to assess and detect the risk of post-operative cardiac complications.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3850. 분류기의 ESC 역치(Δ hs-cTn ≥ ULN)가 이 그림입니다.</li>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 19</a> <span lang="en">Systematic work-up (aetiology) and therapy of peri-operative myocardial infarction/injury.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3896.</li>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001285" target="_blank" rel="noopener">ACC/AHA 2024, Figure 6</a> <span lang="en">Evaluation of an Abnormal Troponin Obtained for Postoperative Surveillance.</span> <i>Circulation</i> 2024;150:e351–e442, p. e407.</li>
+  </ul>
+</div>
+
+  <h3 class="sub">권고 한눈에</h3>
+  <div class="scrollx"><table class="stack mtable">
+   <thead><tr><th>상황</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">PMI·이상 troponin의 원인 규명</th><td>체계적 PMI work-up으로 기전을 찾고 치료를 정함 <span class="chip esc">I B</span></td><td>Figure 6 알고리즘 (등급은 가지별)</td></tr>
+    <tr><th scope="row">수술 후 STEMI</th><td>STEMI·NSTE-ACS·급성 HF·빈맥성 부정맥은 비수술 지침대로 치료하되 출혈 위험을 외과와 논의한 뒤 <span class="chip esc">I C</span></td><td>GDMT, 관상동맥조영 고려, 출혈·혈전 위험과 임상 중증도 균형 <span class="chip aha">1 B-NR</span></td></tr>
+    <tr><th scope="row">수술 후 NSTEMI</th><td>(위와 같음) <span class="chip esc">I C</span>. Figure 19 type 1 MI: ICA, aspirin(스텐트 후 DAPT), statin, 모니터링 <span class="chip esc">I</span></td><td>자발성 MI처럼 약물치료, 출혈 위험·혈역학 고려 <span class="chip aha">1 C-EO</span>. 관상동맥조영 고려 <span class="chip aha">2a C-LD</span></td></tr>
+    <tr><th scope="row">MINS: 항혈전요법</th><td>출혈 위험이 낮으면 NCS 약 1주 후부터 dabigatran 110 mg 경구 b.i.d. 고려 <span class="chip esc">IIb B</span></td><td>혈전색전 사건을 줄이기 위해 항혈전요법 고려, 약제 미지정 <span class="chip aha">2b C-LD</span></td></tr>
+    <tr><th scope="row">MINS: 추적</th><td>대부분의 type 2 MI와 무증상 type 1 MI는 퇴원 후 외래에서 stress imaging 또는 CCTA/ICA (Figure 19 각주)</td><td>특히 알려진 CV 위험이 크지 않으면 외래 추적으로 CV 위험인자 최적화 <span class="chip aha">2a B-NR</span></td></tr>
+    <tr><th scope="row">PE가 원인일 때</th><td>임상 가능성 high·intermediate, 출혈 위험 낮음: 진단 중에도 지체 없이 항응고 <span class="chip esc">I C</span>. 경구 항응고 ≥3개월 <span class="chip esc">I C</span>. NOAC &gt; VKA <span class="chip esc">I A</span></td><td>Figure 6: 원인 치료 (VTE·PE 관리 항목 없음)</td></tr>
+   </tbody>
+  </table></div>
+  <details>
+   <summary>MANAGE: MINS의 유일한 치료 RCT</summary>
+   <ul class="plain">
+    <li><b>설계.</b> MINS 환자 1754명(평균 70세). 수술 후 35일 이내(중앙 6일)에 dabigatran 110 mg b.i.d. 대 위약, 평균 약 9개월 복용. 60%는 이미 aspirin이나 P2Y12 억제제 복용. MINS 진단 시 hs-cTn 최고치 중앙값 82 ng/L, &gt;90%는 허혈 증상·징후 없음.</li>
+    <li><b>결과 (ESC 2022 인용).</b> 주요 혈관 합병증 11% (97/877) 대 15% (133/877), HR 0.72 (0.55–0.93), P = 0.0115. 주요 출혈 증가 없음.</li>
+    <li><b>ACC/AHA 2024의 유보.</b> 경미한 출혈과 위장관 출혈 증가, 약 절반이 투약 중단, 사후 결과 변경. 그래서 dabigatran을 지정하지 않은 "antithrombotic therapy" <span class="chip aha">2b C-LD</span>입니다. 관찰 연구는 aspirin + statin을 지지하며, MINS 환자 중 GDMT가 강화된 경우는 1/3 미만이었습니다.</li>
+    <li><b>시작 시점.</b> ESC 본문과 요약표는 "about 1 week"입니다. 수술 후 처음 5일 미만은 출혈이 항혈전요법을 제한합니다(ESC §8.2).</li>
+   </ul>
+  </details>
+  <p class="src">출처: ESC 2022 §4.4 Figure 4, §8.1 Figures 18–19, §8.2–8.5, Rec. Table 34; ACC/AHA 2024 §9.1 Figure 6, §9.2; Puelacher 2018 (BASEL-PMI 정의). 분류기의 규칙 구현과 해석은 아래 '공백과 불일치'를 함께 보십시오.</p>
+ </div>
+</section>
+
+<section class="band" id="prog">
+ <div class="wrap">
+  <h2>발생률과 예후</h2>
+  <p>BASEL-PMI(바젤, 2014–2015)는 65세 이상, 또는 CAD·PAD·뇌졸중 병력이 있는 45세 이상 환자에서 비심장수술 전과 POD 1·2에 hs-cTnT를 일상 측정한 전향적 연구입니다. PMI는 수술 전 대비 절대 상승 ≥14 ng/L(99th percentile)이며 증상이나 ECG 변화를 요구하지 않았습니다. ESC 2022의 "~15%"와 감시 Class I 권고의 근거입니다.</p>
+  <div class="figs">
+   <div class="fig"><b>16%</b>PMI 발생, 397/2546 수술 (95% CI 14–17%)</div>
+   <div class="fig"><b>82%</b>허혈 증상 없음. 전형적 흉통은 6%</div>
+   <div class="fig"><b>29%</b>자발성 AMI의 추가 기준 충족 (117/397)</div>
+   <div class="fig"><b>HR 2.73</b>보정 30일 사망 (1.54–4.84). 1년 HR 1.58 (1.16–2.15)</div>
+  </div>
+  <div class="cols" style="margin-top:26px">
+   <div>
+    <h4>30일 사망, 환자 단위</h4>
+    <p class="chartcap">막대 척도 0–40%</p>
+    <div class="bars">
+     <div class="bar" title="PMI 없음 1.6% (95% CI 1.1–2.4), 28/1733"><span>PMI 없음<small>28/1733</small></span><i class="mute" style="width:4%"></i><em>1.6%</em></div>
+     <div class="bar" title="PMI 9.8% (95% CI 6.8–14.0), 28/285"><span>PMI<small>28/285</small></span><i style="width:24.5%"></i><em>9.8%</em></div>
+     <div class="bar" title="심장 PMI 6.1% (95% CI 3.6–10.0), 15/245"><span>심장 PMI<small>15/245</small></span><i style="width:15.25%"></i><em>6.1%</em></div>
+     <div class="bar" title="심장 외 PMI 32.5% (95% CI 19.8–48.4), 13/40"><span>심장 외 PMI<small>13/40</small></span><i style="width:81.25%"></i><em>32.5%</em></div>
+    </div>
+   </div>
+   <div>
+    <h4>1년 사망, 환자 단위</h4>
+    <p class="chartcap">막대 척도 0–40%</p>
+    <div class="bars">
+     <div class="bar" title="PMI 없음 9.3% (95% CI 8.0–10.8), 160/1733"><span>PMI 없음<small>160/1733</small></span><i class="mute" style="width:23.25%"></i><em>9.3%</em></div>
+     <div class="bar" title="PMI 22.5% (95% CI 17.9–27.8), 64/285"><span>PMI<small>64/285</small></span><i style="width:56.25%"></i><em>22.5%</em></div>
+     <div class="bar" title="심장 PMI 20% (95% CI 15–26), 49/245"><span>심장 PMI<small>49/245</small></span><i style="width:50%"></i><em>20%</em></div>
+     <div class="bar" title="심장 외 PMI 38% (95% CI 24–53), 15/40"><span>심장 외 PMI<small>15/40</small></span><i style="width:95%"></i><em>38%</em></div>
+    </div>
+   </div>
+   <div>
+    <h4>PMI 발생, 수술 후 위치별 (수술 단위)</h4>
+    <p class="chartcap">막대 척도 0–60%</p>
+    <div class="bars">
+     <div class="bar" title="병동 13% (95% CI 12–15)"><span>병동</span><i style="width:21.67%"></i><em>13%</em></div>
+     <div class="bar" title="짧은 ICU 체류 19% (95% CI 15–23)"><span>짧은 ICU 체류</span><i style="width:31.67%"></i><em>19%</em></div>
+     <div class="bar" title="ICU 2일 이상 56% (95% CI 46–65)"><span>ICU ≥2일</span><i style="width:93.33%"></i><em>56%</em></div>
+    </div>
+    <p class="small">심장 외 PMI의 비율도 병동 9% → 긴 ICU 체류 38%로 늘었습니다. ESC/ESA 수술 위험 범주별 발생은 9%(최저) → 25%(최고).</p>
+   </div>
+  </div>
+  <details>
+   <summary>표로 보기: 막대의 수치와 95% CI</summary>
+   <div class="scrollx"><table class="stack">
+    <thead><tr><th>군</th><th>30일 사망 (95% CI)</th><th>1년 사망 (95% CI)</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">PMI 없음</th><td>28/1733 = 1.6% (1.1–2.4)</td><td>160/1733 = 9.3% (8.0–10.8)</td></tr>
+     <tr><th scope="row">PMI</th><td>28/285 = 9.8% (6.8–14.0)</td><td>64/285 = 22.5% (17.9–27.8)</td></tr>
+     <tr><th scope="row">심장 PMI</th><td>15/245 = 6.1% (3.6–10.0)</td><td>49/245 = 20% (15–26)</td></tr>
+     <tr><th scope="row">심장 외 PMI</th><td>13/40 = 32.5% (19.8–48.4)</td><td>15/40 = 38% (24–53)</td></tr>
+    </tbody>
+   </table></div>
+  </details>
+
+  <h3 class="sub">세 출처의 수치</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>지표</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th><th>BASEL-PMI 원 논문</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">발생</th><td>~15% (CAD/PAD 또는 &gt;65세, 주요 NCS)</td><td>심근손상 ~20%. perioperative MI 0.9–15%, 대부분 type 2</td><td>16%. 수술 전 hs-cTnT &gt;14 ng/L가 이미 51%</td></tr>
+    <tr><th scope="row">무증상</th><td>~90%</td><td>MINS의 80–90%</td><td>82% (전형적 흉통 없는 비율은 94%)</td></tr>
+    <tr><th scope="row">30일 사망</th><td>≈10%</td><td>~10%. 최고치 사분위에 비례(최고 17% 대 최저 1%). 30일 사망의 인구기여위험 34%</td><td>9.8% 대 1.6%</td></tr>
+    <tr><th scope="row">그 이후</th><td>위험이 3–5개월의 "취약기" 동안 지속</td><td>perioperative STEMI 원내 사망 30–35%. perioperative MI의 약 1/3이 30일 안에 사망하거나 재입원</td><td>1년 사망 22.5% 대 9.3%</td></tr>
+    <tr><th scope="row">표현형</th><td>심장 외(패혈증·PE)와 급성 HF가 가장 나쁨. type 1 MI·빈맥 중간. likely type 2 MI는 소폭 상승</td><td>VISION(21 842명, ≥45세): 허혈 소견 없는 손상 3배, 있는 손상 5배의 30일 사망 위험</td><td>심장 PMI 86% 대 심장 외 14%(55명 중 40명이 패혈증)</td></tr>
+   </tbody>
+  </table></div>
+  <ul class="plain">
+   <li><b>MI 기준을 채우든 못 채우든 위험하다.</b> 추가 AMI 기준이 없는 PMI(71%)와 있는 PMI의 30일 사망은 10.4% 대 8.7% (P = 0.684).</li>
+   <li><b>급성 손상은 만성 손상에 더해진다.</b> 수술 전 hs-cTnT가 URL을 넘은 비율은 PMI 군 80%, 비PMI 군 46%. 기저치가 낮든 높든 PMI는 예후를 나쁘게 했습니다. ESC 2022: 수술 전 hs-cTnT &gt;14 ng/L에서 원내 사망 6.9% 대 1.2%.</li>
+   <li><b>용량-반응.</b> 30일 사망은 Δ ≤5 ng/L(코호트의 68%)와 최고치 ≤10 ng/L에서 낮고 평탄했고, 그 이상에서 올라갔습니다.</li>
+   <li><b>기전.</b> 심장내과가 관상동맥조영을 권한 경우는 PMI의 10%였습니다. 주된 기전은 plaque rupture보다 수요-공급 불균형으로 보입니다. ESC: PMI의 약 절반은 기전을 확정할 수 없습니다.</li>
+   <li><b>VISION 비교.</b> 최고 hs-cTnT ≥20 ng/L 기준으로 17.9%. 45세 이상(평균 63세)의 더 낮은 위험 코호트였고 30일 사망은 BASEL-PMI의 약 절반이었습니다.</li>
+   <li><b>다른 수술 후 사건 (ESC 2022).</b> day 2 이후 자발성 MI는 30일 ~0.5%, 1년 1–2%. 급성 HF는 30일 1–2%, 1년 4–6%.</li>
+  </ul>
+  <p class="warn"><b>인용 시 주의.</b> ESC의 "~90% 무증상"은 BASEL-PMI 원 논문의 82%보다 높습니다(VISION·MANAGE의 &gt;90%에 가까움). BASEL-PMI 초록의 30일 사망 8.9% 대 1.5%는 본문 결과(28/285, 28/1733)와 다르며 여기서는 본문 값을 씁니다. 발생은 수술 단위(397/2546), 사망은 환자 단위(285/2018)입니다. 저자들은 Δ ≥14 ng/L 역치가 "at large, arbitrary"이고, POD 1–2만 측정해 발생률이 다소 과소추정되며, 단일 기관이고, 심장·심장 외 분류는 대부분 조영술 없이 했다고 밝힙니다.</p>
+  <p class="src">출처: Puelacher 2018 Tables 1–4, Results, Limitations; ESC 2022 §4.4, §8.1–8.5; ACC/AHA 2024 §9.1–9.2; Devereaux &amp; Ofori 2023 (VISION).</p>
+ </div>
+</section>
+
+<section class="band alt" id="poaf">
+ <div class="wrap">
+  <h2>수술 후 심방세동 (POAF)</h2>
+  <p>비심장수술 중이나 직후에 새로 생긴 AF입니다. 예전에는 수술 스트레스에 따른 일시적 현상으로 보았지만, 두 현행 지침은 이를 실제 AF의 표지이자 뇌졸중 위험으로 다룹니다. ESC 2022는 장기 OAC를 <span class="chip esc">IIa B</span>로 권하고, ACC/AHA 2024는 퇴원 후 외래 추적을 <span class="chip aha">1 C-LD</span>로 권합니다. 수술 전부터 있던 AF의 항응고 중단·재개는 <a href="medications.html">약물</a> 페이지, 부정맥·기기 일반은 <a href="conditions.html">질환별</a> 페이지에 있습니다.</p>
+  <div class="figs">
+   <div class="fig"><b>2–30%</b>발생, 정점 POD 2–4 (ESC 2022)</div>
+   <div class="fig"><b>HR 2.00</b>비심장수술 후 장기 뇌졸중 (1.70–2.35). 심장수술 후 HR 1.20</div>
+   <div class="fig"><b>39%</b>비심장수술 후 POAF의 5년 AF 재발 (ACC/AHA 2024)</div>
+   <div class="fig"><b>48%</b>퇴원 후 30일 안에 OAC를 시작했을 때 혈전색전 감소 (덴마크 레지스트리)</div>
+  </div>
+  <div class="scrollx" style="margin-top:22px"><table class="stack">
+   <thead><tr><th>항목</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">혈역학적 불안정</th><td>응급 전기적 심율동전환 <span class="chip esc">I B</span>. 급성 심박수 조절에 amiodarone 고려 <span class="chip esc">IIb B</span></td><td>동기화 DCCV (본문)</td></tr>
+    <tr><th scope="row">유발 인자</th><td>Figure 20 묶음: 혈역학 최적화, 전해질 교정 (서술)</td><td>패혈증·빈혈·통증 등 유발 인자 치료 <span class="chip aha">2a C-LD</span></td></tr>
+    <tr><th scope="row">심박수 조절</th><td>필수. 안정 시 HR &lt;110 bpm. LVEF 보존: β차단제, CCB, digoxin. LVEF 저하: β차단제, digoxin(급성기에는 혈압이 높지 않으면 저용량 β차단제 + digoxin 부하)</td><td>&lt;110 bpm. β차단제, CCB, digoxin은 보조 (본문)</td></tr>
+    <tr><th scope="row">리듬 조절</th><td>증상이 있거나 심박수 조절이 어려울 때. AAD: LVEF 정상이면 class I·III, 저하면 amiodarone. 심장수술 후 RCT에서 리듬 조절의 순이득 없음</td><td>심박수 조절에 불응할 때 (본문)</td></tr>
+    <tr><th scope="row">48 h 이상 지속 시 심율동전환</th><td>TEE로 LA 혈전 배제 또는 3주 치료적 OAC</td><td>&gt;48 h 또는 고위험이면 LAA 혈전 배제</td></tr>
+    <tr><th scope="row">입원 중 항응고</th><td>CHA₂DS₂-VASc와 수술 후 출혈 위험에 따라 가능한 한 빨리 시작 (서술, Figure 20)</td><td>혈전색전과 출혈 위험을 따진 뒤 수술 후 항응고 시작이 유익할 수 있음 <span class="chip aha">2a C-LD</span></td></tr>
+    <tr><th scope="row">장기 OAC</th><td>뇌졸중 위험이 있는 모든 POAF에서 순임상이득과 환자 선호를 따져 고려 <span class="chip esc">IIa B</span></td><td>별도 권고 없음. 추적에서 결정</td></tr>
+    <tr><th scope="row">약제</th><td>수술 후 OAC 적응증이면 NOAC &gt; VKA <span class="chip esc">I A</span>. 비경구는 LMWH·fondaparinux &gt; UFH. 3개월 후 재평가</td><td>명시 없음</td></tr>
+    <tr><th scope="row">퇴원 후 추적</th><td>3개월 이내 심장내과 방문을 포함한 개별 추적, 리듬·AAD 재평가 (Figure 20)</td><td>혈전색전 위험 층화와 AF 감시를 위한 외래 추적 <span class="chip aha">1 C-LD</span>. 3–6개월 이내. 선택적으로 1–2주 Holter, 30일 event monitor, ICM</td></tr>
+    <tr><th scope="row">예방적 β차단제</th><td>POAF 예방 목적의 일상 투여 권고 안 함 <span class="chip esc harm">III B</span></td><td>POAF 예방 권고 없음. 단, 수술 당일 β차단제 시작은 <span class="chip aha harm">3: Harm B-R</span></td></tr>
+   </tbody>
+  </table></div>
+  <ul class="plain" style="margin-top:14px">
+   <li><b>위험의 크기.</b> 메타분석(ACC/AHA 2024 표기 2 458 010명): POAF 후 조기 뇌졸중 +62%, 장기 뇌졸중 +37%(2.4% 대 0.4%, ESC), 조기 사망 +44%, 장기 사망 +37%. 장기 뇌졸중과의 연관은 심장수술 후(HR 1.20)보다 비심장수술 후(HR 2.00)에 더 강합니다.</li>
+   <li><b>비수술 AF와 비슷하다.</b> 비심장수술 후 POAF의 혈전색전 위험은 비수술 AF와 비슷하고, OAC는 비슷한 위험 감소와 연관되었습니다(평균 CHA₂DS₂-VASc 3.0, ESC).</li>
+   <li><b>예방.</b> 수술 전 β차단제는 POAF를 줄이지만 사망·뇌졸중·AKI는 줄이지 않고, POISE에서는 metoprolol이 사망을 늘렸습니다. amiodarone은 β차단제와 비슷하고 병용이 더 낫습니다. 누적 amiodarone &lt;3000 mg(원문 표기)도 효과가 있을 수 있습니다. 만성 β차단제를 수술 후 2일 넘게 끊으면 AF 위험이 두 배가 될 수 있습니다.</li>
+   <li><b>재발.</b> 심장수술 후 POAF는 5년 재발 위험 4–5배(ESC). 비심장수술 후 5년 재발 39%(ACC/AHA).</li>
+   <li><b>ASPIRE-AF</b>(NCT03968393)는 비심장수술 후 POAF의 항응고를 검증하는 RCT로 아직 진행 중입니다. 두 지침 모두 OAC의 필요성을 근거 공백으로 꼽습니다.</li>
+  </ul>
+  <p class="small">발생과 정점은 출처마다 다릅니다: ESC 2022 2–30%, POD 2–4. ACC/AHA 2014(대체됨) 0.37%(비흉부)–30%(식도절제·폐전절제), POD 1–3.</p>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 20</a> <span lang="en">Prevention and management of post-operative atrial fibrillation.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3898.</li>
+  </ul>
+</div>
+  <p class="src">출처: ESC 2022 §8.6 Figure 20, Rec. Table 34, §6.4 Rec. Table 22; ACC/AHA 2024 §6.5, §7.7, take-home message 7; ACC/AHA 2014 (부정맥 서술).</p>
+ </div>
+</section>
+
+<section class="band" id="ioh">
+ <div class="wrap">
+  <h2>수술 중 저혈압</h2>
+  <p>두 지침 모두 수술 중 저혈압 회피를 Class I로 권고하지만 정의가 다릅니다. ESC는 기저치 대비 <b>상대 하강</b>과 절대 하한을 함께 쓰고 지속 시간을 정합니다. ACC/AHA는 <b>절대 하한</b>만 주고, 수술 후 저혈압 치료도 Class 1로 따로 권고합니다.</p>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>항목</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">수술 중 정의·목표</th><td>수술 후 장기 기능장애를 줄이기 위해, MAP가 기저치보다 &gt;20% 떨어지거나 &lt;60–70 mmHg인 상태가 ≥10분 지속되지 않게 함 <span class="chip esc">I B</span></td><td>심근손상 위험을 줄이기 위해 MAP ≥60–65 mmHg 또는 SBP ≥90 mmHg 유지 <span class="chip aha">1 B-NR</span></td></tr>
+    <tr><th scope="row">수술 후</th><td>처음 4일의 수술 후 저혈압도 중요 (서술)</td><td>저혈압(MAP &lt;60–65 또는 SBP &lt;90 mmHg)을 치료 <span class="chip aha">1 B-NR</span></td></tr>
+    <tr><th scope="row">만성 고혈압</th><td>큰 혈압 변동, 특히 저혈압 회피 <span class="chip esc">I A</span></td><td>대부분 항고혈압제 지속 <span class="chip aha">2a C-EO</span>. 수술 후 가능한 한 빨리 재개 <span class="chip aha">1 C-EO</span></td></tr>
+    <tr><th scope="row">고혈압으로 수술 연기</th><td>1–2단계 고혈압으로는 연기하지 않음 <span class="chip esc harm">III C</span>. SBP ≥180 또는 DBP ≥110이면 응급이 아닌 한 조절될 때까지 연기 (서술)</td><td>elevated-risk 수술, CV 위험인자, 수술 당일 이전 SBP ≥180 또는 DBP ≥110: 연기 고려 <span class="chip aha">2b C-LD</span></td></tr>
+    <tr><th scope="row">RAAS 억제제</th><td>HF가 없으면 수술 당일 중단 고려 (수술 중 저혈압 예방) <span class="chip esc">IIa B</span></td><td>고혈압으로 복용하는 일부 환자, elevated-risk NCS: 수술 24시간 전 중단이 유익할 수 있음 <span class="chip aha">2b B-R</span></td></tr>
+    <tr><th scope="row">개별화 목표</th><td>수술 전 외래 SBP의 10% 이내 (RCT 292명: 수술 후 장기 기능장애 38.1% 대 51.7%)</td><td>INPRESS(298명): 기저치 10% 이내 SBP로 약 25% 상대위험 감소 (본문)</td></tr>
+    <tr><th scope="row">상한</th><td>일반 상한 없음. &gt;160 mmHg는 심근손상·MI와 연관</td><td>제시 없음</td></tr>
+   </tbody>
+  </table></div>
+
+  <div class="split" style="margin-top:24px">
+   <div class="tool">
+    <h3>두 정의에 적용해 보기</h3>
+    <form class="calc" onsubmit="return false" aria-label="혈압 입력">
+     <label>수술 전 기저 MAP (mmHg)<input type="number" inputmode="decimal" min="0" step="any" id="hBase" value="95"></label>
+     <label>수술 중 최저 MAP (mmHg)<input type="number" inputmode="decimal" min="0" step="any" id="hMap" value="72"></label>
+     <label>그 MAP의 지속 시간 (분)<input type="number" inputmode="decimal" min="0" step="any" id="hDur" value="15"></label>
+     <label>같은 시점 SBP (mmHg)<input type="number" inputmode="decimal" min="0" step="any" id="hSbp" placeholder="선택"></label>
+    </form>
+    <p class="small">기본값은 상대 하강만 큰 예입니다: 95 → 72 mmHg(24% 하강), 15분.</p>
+   </div>
+   <div>
+    <div class="out" id="hOut" aria-live="polite"></div>
+    <div class="pair" id="hPair" style="margin-top:12px"></div>
+   </div>
+  </div>
+
+  <h3 class="sub">근거</h3>
+  <ul class="plain">
+   <li><b>어디서부터 해로운가 (ESC).</b> 체계적 고찰(42편): MAP &lt;80 mmHg가 ≥10분이면 장기 손상이 시작되고 혈압이 낮을수록 위험이 커짐. 전문가 합의는 MAP &lt;60–70 mmHg(심한 정도 × 지속 시간).</li>
+   <li><b>정의가 48가지.</b> 15 509명에서 SBP &lt;80이 41%, 기저치 대비 &gt;20% 하강이 한 번 이상 있었던 경우가 93%. 130 862명: 수술 중 저혈압과 이환 OR 2.08, 사망 OR 1.94, 심장 합병증 OR 2.44, AKI OR 2.68.</li>
+   <li><b>ACC/AHA.</b> 관찰 자료의 위해 역치는 약 MAP &lt;65 또는 SBP &lt;90 mmHg가 15분가량. POISE-2 하위분석: POD 4까지 SBP &lt;90 mmHg가 10분 늘 때마다 OR 2.83.</li>
+   <li><b>목표를 더 높여도 이득 없음.</b> 단일기관 RCT(458명) MAP ≥60 대 ≥75 차이 없음. POISE-3(7490명) 저혈압 회피(MAP ≥80) 대 고혈압 회피(MAP ≥60) 차이 없음.</li>
+   <li><b>ESC Figure 16 — 기전별 접근.</b> 하강 정도(&gt;20%)와 지속 시간으로 중증도를 정한 뒤 기전을 찾습니다. 교감신경 차단·혈관확장(부드러운 유도, 과도한 마취 깊이 회피, 체위, 장기 관류를 고려한 혈관수축제), 저혈량(정맥 환류 장애 배제, 용량 보충), 기타 복합 원인(예: 수술 전후 심근 부전 → 정밀 진단과 표적 치료).</li>
+   <li><b>빈맥 (ESC).</b> HR &gt;90 bpm이 심근손상과 연관된 분석(41 140명, VISION)과 연관이 없다는 연구가 공존합니다. ESC는 수술 중 빈맥을 β차단제 증량의 대상이 아니라 혈역학 장애의 지표로 보라고 합니다.</li>
+   <li><b>변천.</b> ESC/ESA 2014는 MAP &lt;60 mmHg 누적 &gt;30분 회피 <span class="chip esc">IIb B</span>. ACC/AHA 2014에는 혈압 목표 항목이 없었습니다. ESC 2022는 I B로 올리고 지속 시간을 10분으로 줄였습니다.</li>
+  </ul>
+  <p class="warn"><b>부등호 복원.</b> ESC 2022 PDF의 텍스트층에서 부등호가 빠져 "&gt;20%", "&lt;60–70 mmHg", "≥10 min"은 문맥으로 복원된 값입니다. 임상 문서에 인용하기 전에 원문을 확인하십시오. 마취 학회 지침(예: ESAIC)은 이 페이지에 반영하지 않았습니다.</p>
+  <p class="src">출처: ESC 2022 §7 Rec. Table 33·Figure 16, §6.8 Rec. Table 27, §5.2 (RAAS 억제제); ACC/AHA 2024 §6.2, §7.2; ESC/ESA 2014; ACC/AHA 2014 §7.</p>
+ </div>
+</section>
+
+<section class="band alt" id="gaps">
+ <div class="wrap">
+  <h2>근거 공백과 출처 간 불일치</h2>
+  <div class="cols">
+   <div>
+    <h3>공백</h3>
+    <ul class="plain">
+     <li>일차 시험(MANAGE, VISION, POISE-2/-3, INPRESS, ASPIRE-AF)은 원 논문이 아니라 지침이 인용한 수치로만 실었습니다. ACC/AHA 2024가 따르는 2021 AHA MINS scientific statement도 반영하지 않았습니다.</li>
+     <li>ACC/AHA 2024에는 수술 후 VTE·PE와 뇌졸중 관리 항목이 없습니다. 분류기의 PE 권고는 ESC 2022만 근거입니다.</li>
+     <li>분류기의 분석법별·성별 URL은 제조사가 지정한 값을 모은 IFCC C-CB 표(Collinson 2018)에서 가져왔습니다. 검사실이 자체 설정한 값이 다르면 그 값이 우선입니다. 분석법별 역치는 서로 바꿔 쓸 수 없습니다(Devereaux &amp; Ofori). Roche hs-cTnT는 유럽 허가값이 14 ng/L(여 9, 남 16)이고 미국 허가값은 19 ng/L(여 14, 남 22)입니다. 분류기는 BASEL-PMI와 같은 14를 씁니다. BASEL-PMI와 VISION의 PMI 정의·예후 자료는 hs-cTnT에서 나왔고, hs-cTnI에 같은 Δ 규칙을 쓰는 근거는 이 자료에 없습니다.</li>
+     <li>ACC/AHA는 rise/fall의 크기 기준을 주지 않습니다. 분류기는 기저치 ≤ URL에서 URL 초과로 오른 경우만 rise/fall 확인으로 보고, 기저치가 이미 높거나 없는 경우는 "판단 필요"로 표시합니다.</li>
+     <li>ESC의 MINS 정의에 나오는 "비전형적 수술 생리 스트레스"는 정의되지 않았습니다. 명백한 유발 인자(중증 빈혈·출혈·중증 저혈압)가 있는 type 2 MI의 MINS 소속을 분류기는 "불명확"으로 둡니다.</li>
+     <li>한국인 PMI 발생률·예후 자료와 수술 후 troponin 감시의 국내 급여 기준은 이 자료에 없습니다.</li>
+     <li>지침이 꼽은 공백. ESC: 병원 안팎에서 PMI의 최적 work-up과 치료, POAF 항응고, 저혈압 치료의 효과. ACC/AHA: MINS의 기전과 치료(항혈소판제, statin), 수술 전 단독 troponin 상승 뒤 추가 검사, 혈압 목표.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>출처 간 불일치 (원문대로 표기)</h3>
+    <ul class="plain">
+     <li><b>MINS의 범위.</b> ACC/AHA 2024 synopsis("type 1·2 MI 포함") 대 Figure 6(UDMI 기준이 없는 가지). 이 페이지는 Figure 6을 따릅니다.</li>
+     <li><b>역치의 경계.</b> ESC는 "more than the ULN"(Δ &gt; URL), BASEL-PMI는 Δ ≥14 ng/L(≥ URL)입니다. Δ가 정확히 URL이면 두 정의가 갈리므로 분류기는 둘을 따로 보여 줍니다.</li>
+     <li><b>감시 대상.</b> ESC Rec. Table 7(65세 이상 단독 포함) 대 §8 본문(알려진 CAD·PAD·인슐린 의존 당뇨·증상).</li>
+     <li><b>dabigatran 시작 시점.</b> 본문과 요약표는 "about 1 week"입니다. Rec. Table 34의 근사 기호는 PDF 텍스트층에서 깨져 있어 "from 1 week"로 읽힐 수 있습니다. MANAGE의 중앙 시작일은 6일입니다.</li>
+     <li><b>무증상 비율.</b> ESC ~90%, BASEL-PMI 82%, ACC/AHA 80–90%. <b>발생률.</b> ESC ~15%(BASEL-PMI 16%) 대 ACC/AHA ~20%.</li>
+     <li><b>ESC Figure 19 Step 4.</b> 처치 칸은 "원인 치료"이고, stress imaging·CCTA·ICA는 Step 5와 그림 각주(대부분의 type 2 MI와 무증상 type 1 MI는 퇴원 후 외래)에 있습니다.</li>
+     <li><b>POAF 정점.</b> ESC 2022 POD 2–4 대 ACC/AHA 2014 POD 1–3.</li>
+    </ul>
+   </div>
+  </div>
+  <p class="src">출처: ESC 2022 §10 Gaps in evidence; ACC/AHA 2024 §12; Puelacher 2018 Limitations; 각 지침 PDF 원문 대조.</p>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h3>출처</h3>
+  <ol>
+   <li>Halvorsen S, Mehilli J, Cassese S, Hall TS, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <i>Eur Heart J</i> 2022;43:3826–3924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
+   <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery: a report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. <i>Circulation</i> 2024;150:e351–e442. <a href="https://doi.org/10.1161/CIR.0000000000001285">doi:10.1161/CIR.0000000000001285</a></li>
+   <li>Puelacher C, Lurati Buse G, Seeberger D, et al.; BASEL-PMI Investigators. Perioperative myocardial injury after noncardiac surgery: incidence, mortality, and characterization. <i>Circulation</i> 2018;137:1221–1232. <a href="https://doi.org/10.1161/CIRCULATIONAHA.117.030114">doi:10.1161/CIRCULATIONAHA.117.030114</a></li>
+   <li>Devereaux PJ, Ofori S. Utility of pre-operative cardiac biomarkers to predict myocardial infarction and injury after non-cardiac surgery. <i>Eur Heart J Acute Cardiovasc Care</i> 2023;12:740–742. <a href="https://doi.org/10.1093/ehjacc/zuad127">doi:10.1093/ehjacc/zuad127</a></li>
+   <li>Kristensen SD, Knuuti J, Saraste A, et al. 2014 ESC/ESA Guidelines on non-cardiac surgery: cardiovascular assessment and management. <i>Eur Heart J</i> 2014;35:2383–2431. <a href="https://doi.org/10.1093/eurheartj/ehu282">doi:10.1093/eurheartj/ehu282</a> (대체됨, 변천 비교에만 사용)</li>
+   <li>Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA Guideline on Perioperative Cardiovascular Evaluation and Management of Patients Undergoing Noncardiac Surgery. <i>J Am Coll Cardiol</i> 2014;64:e77–e137. <a href="https://doi.org/10.1016/j.jacc.2014.07.944">doi:10.1016/j.jacc.2014.07.944</a> (대체됨, 변천 비교에만 사용)</li>
+   <li>Collinson PO, Saenger AK, Apple FS; IFCC C-CB. High sensitivity, contemporary and point-of-care cardiac troponin assays: educational aids developed by the IFCC Committee on Clinical Application of Cardiac Bio-Markers. <i>Clin Chem Lab Med</i> 2018 (online ahead of print), Table 1. <a href="https://doi.org/10.1515/cclm-2018-1211" target="_blank" rel="noopener">doi:10.1515/cclm-2018-1211</a>. 분류기의 분석법별 99th percentile URL.</li>
+  </ol>
+  <p class="small">관련 페이지: <a href="index.html">주술기 노트 홈</a> · <a href="risk-assessment.html">수술 전 위험 평가</a> · <a href="medications.html">주술기 약물</a> · <a href="conditions.html">질환별 관리</a></p>
+  <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 분류기는 지침의 정의를 기계적으로 적용한 교육용 도구로, 임상 판단을 대신하지 않습니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
+ </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ce=(t,h)=>`<span class="chip esc${h?' harm':''}">${t}</span>`;
+const ca=(t,h)=>`<span class="chip aha${h?' harm':''}">${t}</span>`;
+const fm=v=>String(Math.round(v*10)/10);
+const readNum=id=>{const s=$(id).value.trim();if(s==='')return null;const n=Number(s);return Number.isFinite(n)&&n>=0?n:NaN};
+
+/* ---------- troponin classifier ---------- */
+const FLAGS=['s_cp','s_oth','e_ste','e_std','e_oth','e_q','i_wma','a_thr','p_rup','c_arr','c_hf','c_as','n_sep','n_pe','n_str','t_anem','t_hyp','t_oth'];
+const UDMI=[['s_cp','전형적 흉통'],['s_oth','기타 허혈 증상'],['e_ste','ST 상승'],['e_std','ST 하강'],['e_oth','기타 새 허혈성 ECG 변화'],['e_q','새 병적 Q파'],['i_wma','영상상 생존 심근 소실·새 RWMA'],['a_thr','관상동맥 혈전']];
+const NAMES={c_arr:'빈맥성 부정맥',c_hf:'급성 HF',c_as:'대동맥판 협착',n_sep:'패혈증',n_pe:'PE',n_str:'뇌졸중',t_anem:'중증 빈혈·출혈',t_hyp:'중증 저혈압',t_oth:'기타 유발 인자',e_ste:'ST 상승',e_std:'ST 하강',s_cp:'전형적 흉통'};
+const on=(f,ks)=>ks.filter(k=>f[k]).map(k=>NAMES[k]);
+const yn=v=>({yes:'예',no:'아니오',unclear:'불명확',na:'해당 없음',indet:'판정 보류'})[v];
+
+function classify(url,pre,d1,d2,f){
+ const post=[d1,d2].filter(v=>v!==null),peak=Math.max(...post),delta=pre===null?null:peak-pre;
+ const R=[],add=(g,t,s,d)=>R.push({g,t,s,d});
+ const udmiL=UDMI.filter(([k])=>f[k]).map(([,l])=>l),udmi=udmiL.length>0;
+
+ /* ESC threshold (Figure 4, §8.1): absolute rise above pre-op of more than the ULN */
+ let es;
+ if(pre!==null){
+  const hit=delta>url;
+  add('ESC','수술 전 대비 절대 상승 > URL (Figure 4, §8.1)',hit,`Δ = ${fm(peak)} − ${fm(pre)} = ${fm(delta)} ng/L ${hit?'>':'≤'} ${fm(url)}`);
+  es=hit?'pmi':'no';
+ }else{
+  const r5=d1===null?null:d1>5*url;
+  add('ESC','기저치 없음: POD 1 > 5×URL',r5,d1===null?'POD 1 값 없음':`POD 1 ${fm(d1)} ${r5?'>':'≤'} ${fm(5*url)} ng/L`);
+  const ch=(d1!==null&&d2!==null)?Math.abs(d2-d1):null,rc=ch===null?null:ch>url;
+  add('ESC','기저치 없음: POD 1→2 변화(증가·감소) > URL',rc,ch===null?'POD 1·2 값이 모두 있어야 함':`|${fm(d2)} − ${fm(d1)}| = ${fm(ch)} ${rc?'>':'≤'} ${fm(url)} ng/L`);
+  es=(r5||rc)?'pmi':(peak>url?'indet':'no');
+ }
+ /* BASEL-PMI research definition: absolute rise >= 99th percentile (14 ng/L hs-cTnT) */
+ if(pre!==null){
+  const b=delta>=url;
+  add('BASEL-PMI','연구 정의: 수술 전 대비 절대 상승 ≥ URL',b,`Δ ${fm(delta)} ${b?'≥':'<'} ${fm(url)} ng/L (원 연구: hs-cTnT 14 ng/L, 수술 후 7일 이내${tType()==='I'?'. hs-cTnI에 같은 규칙을 쓰는 것은 외삽':''})`);
+ }else if(d1!==null&&d2!==null){
+  const inc=d2-d1,b=inc>=url;
+  add('BASEL-PMI','연구 정의(기저치 없음): 두 수술 후 값 사이 상승 ≥ URL',b,`${fm(d2)} − ${fm(d1)} = ${fm(inc)} ${b?'≥':'<'} ${fm(url)} ng/L`);
+ }else add('BASEL-PMI','연구 정의',null,'기저치도 두 번째 수술 후 값도 없음. 원 연구는 이런 경우를 분석에서 제외');
+
+ /* ESC phenotype: Figure 19 sequential steps */
+ const E={s:es,mins:es==='pmi'?'':(es==='indet'?'indet':'na'),step:0,cat:'',short:'',mem:[],nx:[],nt:[]};
+ if(es==='pmi'){
+  const s1=f.e_ste||f.e_std||f.s_cp,s2=f.c_arr||f.c_hf||f.c_as,s3=f.n_sep||f.n_pe||f.n_str,s4=f.t_anem||f.t_hyp||f.t_oth;
+  const st=s1?1:s2?2:s3?3:s4?4:5;E.step=st;
+  const lab=['','Step 1: ST↑·ST↓ 또는 전형적 흉통','Step 2: TTE·ECG에서 다른 심장 원인','Step 3: 심장 외 원인 (패혈증·PE·뇌졸중)','Step 4: 중증 빈혈(Hb <80 g/L)·출혈, 중증 저혈압, 기타 type 2 유발 인자','Step 5: 상대적 또는 기록되지 않은 저혈압 (나머지)'];
+  const hit=['',on(f,['e_ste','e_std','s_cp']),on(f,['c_arr','c_hf','c_as']),on(f,['n_sep','n_pe','n_str']),on(f,['t_anem','t_hyp','t_oth']),[]];
+  for(let i=1;i<=5;i++)add('ESC Figure 19',lab[i],i<st?false:(i===st?true:null),i<st?'해당 없음 → 다음 단계':(i===st?(hit[i].length?hit[i].join(', ')+' → 여기서 판정':'앞 단계에 해당 없음 → 여기서 판정'):'평가하지 않음 (앞 단계에서 판정)'));
+  E.nx.push(`체계적 PMI work-up으로 기전을 찾고 치료를 정함 ${ce('I B')}`);
+  if(st===1&&!f.t_anem){
+   E.cat='Type 1 MI (Figure 19 Step 1)';E.short='Type 1 MI';E.mins='yes';
+   E.nx.push(`ICA, aspirin(스텐트 후 DAPT), statin, 모니터링 ${ce('I')} (Figure 19)`,`STEMI·NSTE-ACS는 비수술 지침대로, 출혈 위험을 외과와 논의한 뒤 ${ce('I C')}`);
+   E.nt.push('MINS 소속: CAD + 혈전이므로 ESC 정의상 MINS 집합에 들어가지만, 관리는 ACS 경로를 따릅니다.');
+  }else if(st===1){
+   E.cat='Type 2 MI — 중증 빈혈·활동성 출혈 (Figure 19 Step 1)';E.short='Type 2 MI (빈혈·출혈)';E.mins='unclear';
+   E.nx.push('즉시 수혈한 뒤 ICA 필요성 재평가 (Figure 19)');
+  }else if(st===2){
+   const p=[];if(f.c_arr)p.push('빈맥성 부정맥 → type 2 MI');if(f.c_hf)p.push('급성 HF → myocardial injury');if(f.c_as)p.push('대동맥판 협착 → myocardial injury');
+   E.cat=`다른 심장 원인: ${p.join('; ')} (Step 2)`;E.short=f.c_arr?'Type 2 MI (빈맥)':'심장 원인 손상';E.mins='no';
+   E.nx.push('원인 치료 (Figure 19 Step 2, TTE 확인)');
+   if(f.c_arr||f.c_hf)E.nx.push(`빈맥성 부정맥·급성 HF는 비수술 지침대로, 출혈 위험을 외과와 논의한 뒤 ${ce('I C')}`);
+   E.nt.push('MINS 소속: 비-CAD 심장 원인(예: rapid AF, 급성 HF)이 있으면 ESC MINS에서 제외됩니다.');
+  }else if(st===3){
+   E.cat=`심장 외 PMI: ${on(f,['n_sep','n_pe','n_str']).join(', ')} (Step 3)`;E.short='심장 외 PMI';E.mins='no';
+   E.nx.push('원인 치료 (Figure 19 Step 3)');
+   if(f.n_pe)E.nx.push(`PE 임상 가능성 high·intermediate, 출혈 위험 낮음: 진단 중에도 지체 없이 항응고 ${ce('I C')}`,`수술 후 PE 경구 항응고 ≥3개월 ${ce('I C')}, NOAC > VKA ${ce('I A')}`);
+   if(f.n_str)E.nx.push('수술 후 뇌졸중: 즉시 CT 혈관조영과 신경과·신경외과 협진 (서술, 등급 없음)');
+   E.nt.push('예후: 심장 외 PMI는 표현형 중 가장 나쁩니다 (BASEL-PMI 30일 사망 32.5%).');
+  }else if(st===4){
+   E.cat=`Type 2 MI — 명백한 유발 인자: ${on(f,['t_anem','t_hyp','t_oth']).join(', ')} (Step 4)`;E.short='Type 2 MI (유발 인자)';E.mins='unclear';
+   E.nx.push('원인 치료: 수혈·출혈 조절, 저혈압·저산소혈증·빈맥·고혈압 교정 (Figure 19 Step 4)','대부분의 type 2 MI는 퇴원 후 외래에서 stress imaging 또는 CCTA/ICA (Figure 19 각주)');
+  }else{
+   E.cat='Likely type 2 MI 또는 missed type 1 MI (Step 5)';E.short='Likely type 2 MI';E.mins='yes';
+   E.nx.push('aspirin, statin; stress imaging 또는 CCTA/ICA (Figure 19 Step 5)',`MINS이고 출혈 위험이 낮으면 NCS 약 1주 후부터 dabigatran 110 mg b.i.d. 고려 ${ce('IIb B')}`,'원인이 분명하지 않은 PMI에서는 PE를 의심');
+   E.nt.push('ESC: PMI의 약 절반은 기전을 확정할 수 없으며 likely type 2 MI로 간주되지만, missed type 1 MI나 PE일 수 있습니다.');
+  }
+  E.mem=[['PMI','예'],['cardiac PMI',st===3?'아니오':'예'],['MINS (ESC)',yn(E.mins)],['perioperative MI',udmi?'예':'아니오']];
+  if(udmi)E.nt.push(`4th UDMI 기준 충족(${udmiL.join(', ')}) → perioperative myocardial infarction.`);
+ }else if(es==='indet'){
+  E.cat='판정 보류 — 기저치 없이 급성·만성 구분 불가';E.short='판정 보류';
+  E.nx.push(d2===null?'POD 2 값을 얻어 POD 1 대비 변화 > URL인지 확인 (Figure 4)':'POD 1 ≤5×URL이고 POD 1→2 변화 ≤ URL: 기저치 없이 급성 손상을 입증할 수 없음','급성과 만성 상승을 구분하려면 수술 전 값이 필요 (§8.1)');
+  E.mem=[['PMI','판정 보류']];
+ }else{
+  if(pre!==null&&pre>url){E.cat='PMI 아님 — 만성 상승';E.nx.push('수술 전부터 URL 초과: Figure 18의 만성 cardiac troponin 상승. 수술 후 급성 상승의 증거가 아님','만성 상승 자체가 위험 표지: 수술 전 hs-cTnT >14 ng/L에서 원내 사망 6.9% 대 1.2% (§4.4)');}
+  else if(peak>url){E.cat='PMI 아님 — URL은 넘었으나 상승폭 ≤ URL';E.nx.push('ESC의 PMI 역치(수술 전 대비 Δ > URL)에 못 미침','ESC 0/1/2 h 알고리즘은 수술 전후에 검증되지 않음 (Figure 4)');}
+  else{E.cat='PMI 아님';E.nx.push('수술 후 급성 손상의 증거 없음');}
+  E.short='PMI 아님';E.mem=[['PMI','아니오']];
+  if(udmi)E.nt.push('허혈 소견이 있지만 hs-cTn 역치를 충족하지 않습니다. 이 도구는 hs-cTn 정의만 적용하므로 임상 판단이 우선합니다.');
+ }
+
+ /* ACC/AHA Figure 6 */
+ const A={s:'',mins:'no',entered:false,cat:'',short:'',mem:[],nx:[],nt:[]};
+ const above=peak>url;
+ add('ACC/AHA','수술 후 cTn > 99th percentile URL (Figure 6 진입)',above,`최고치 ${fm(peak)} ${above?'>':'≤'} ${fm(url)} ng/L`);
+ if(!above){
+  A.s='none';A.mins='na';A.cat='Figure 6 비해당 — cTn ≤ 99th URL';A.short='Figure 6 비해당';A.nx.push('수술 후 감시 결과 정상 범위');A.mem=[['Figure 6 진입','아니오']];
+ }else{
+  let rf,rfd;
+  if(pre!==null){
+   if(peak<=pre){rf='no';rfd=`수술 후 최고치 ${fm(peak)} ≤ 수술 전 ${fm(pre)}: 수술 후 상승 없음`}
+   else if(pre<=url){rf='yes';rfd=`수술 전 ${fm(pre)}(URL 이하) → ${fm(peak)}(URL 초과)`}
+   else{rf='size';rfd=`수술 전 ${fm(pre)}이 이미 URL 초과, ${fm(delta)} ng/L 상승. 지침에 크기 기준 없음`}
+  }else if(d1!==null&&d2!==null&&d1!==d2){rf='serial';rfd=`POD 1→2 ${fm(d2-d1)} ng/L 변화. 지침에 크기 기준 없음`}
+  else{rf='unk';rfd='기저치가 없고 연속 변화도 확인되지 않음'}
+  add('ACC/AHA','rise/fall (Figure 6 각주: 급성 손상에 합당한 상승·하강을 전제)',rf==='yes'?true:rf==='no'?false:'?',rfd);
+  if(rf==='no'){
+   A.s='norise';A.mins='no';A.cat='Figure 6 전제 불충족 — 수술 후 상승 없음';A.short='만성 상승';
+   A.nx.push('URL 초과지만 수술 전보다 높지 않음: 만성 손상으로 해석. Figure 6은 급성 손상에 합당한 rise/fall을 전제함','수술 전 cTn은 기준선 역할을 하며, 이 정보만으로 취할 조치는 없음 (§3.4)');
+   A.mem=[['Figure 6 진입','아니오']];
+  }else{
+   A.entered=true;
+   if(rf==='size')A.nt.push(delta>url?`기저치가 이미 URL을 넘습니다. 상승폭(Δ ${fm(delta)} ng/L)은 크지만, ACC/AHA는 rise/fall의 크기 기준을 주지 않습니다.`:'기저치가 이미 URL을 넘습니다. Figure 6은 급성 손상에 합당한 rise/fall을 전제하지만 그 크기를 정하지 않습니다. 연속 측정으로 동적 변화를 확인하기 전에는 만성 상승을 배제할 수 없습니다.');
+   if(rf==='serial')A.nt.push('rise/fall은 POD 1→2 변화로만 판단했습니다. 지침에는 크기 기준이 없습니다.');
+   if(rf==='unk')A.nt.push('기저치가 없고 연속 변화도 없어 rise/fall을 확인할 수 없습니다. 만성 상승을 배제하지 못한 채 Figure 6을 적용한 결과입니다.');
+   const ste=f.e_ste;
+   add('ACC/AHA Figure 6','ST 상승',ste,ste?'예 → STEMI':'아니오 → UDMI 기준 확인');
+   if(ste){
+    A.s='stemi';A.cat='STEMI';A.short='STEMI';
+    A.nx.push(`GDMT, 관상동맥조영 고려, 출혈·혈전 위험과 임상 중증도 균형 ${ca('1 B-NR')}`);
+   }else{
+    add('ACC/AHA Figure 6','UDMI 기준 ≥1',udmi,udmi?udmiL.join(', ')+' → NSTEMI':'없음 → postoperative myocardial injury');
+    if(udmi){
+     const rup=f.p_rup||f.a_thr;
+     add('ACC/AHA Figure 6','급성 plaque rupture 의심',rup,rup?(f.a_thr&&!f.p_rup?'관상동맥 혈전 → type 1 NSTEMI':'예 → type 1 NSTEMI'):'아니오 → type 2 NSTEMI');
+     if(rup){A.s='t1';A.cat='Type 1 NSTEMI';A.short='Type 1 NSTEMI';A.nx.push(`자발성 MI처럼 GDMT, 출혈 위험·혈역학 고려 ${ca('1 C-EO')}`,`관상동맥조영 고려 ${ca('2a C-LD')}`,'≥1 항혈소판제(이득 > 출혈), 고강도 statin. 혈역학이 허락하면 β차단제, ACEi, 질산염');}
+     else{A.s='t2';A.cat='Type 2 NSTEMI';A.short='Type 2 NSTEMI';A.nx.push('수요-공급 불균형의 원인을 치료하고, 출혈 위험과 수술 후 혈역학이 허락하는 범위에서 GDMT 최적화 (Figure 6, 등급 표시 없음)');}
+    }else{
+     const nis=on(f,['n_pe','n_sep','c_hf','n_str']);
+     add('ACC/AHA Figure 6','비허혈성 원인 (PE·패혈증·ADHF·급성 뇌졸중)',nis.length>0,nis.length?nis.join(', ')+' → 비허혈성 손상':'없음 → MINS');
+     if(nis.length){A.s='inj';A.mins='no';A.cat=`비허혈성 심근손상: ${nis.join(', ')}`;A.short='비허혈성 손상';A.nx.push('원인 치료 (Figure 6, 등급 표시 없음)');}
+     else{
+      A.s='mins';A.mins='yes';A.cat='MINS';A.short='MINS';
+      A.nx.push(`진단을 인지·논의하고 외래 의뢰. 특히 알려진 CV 위험이 크지 않으면 외래 추적으로 위험인자 최적화 ${ca('2a B-NR')}`,`혈전색전 사건을 줄이기 위해 항혈전요법 고려, 약제 미지정 ${ca('2b C-LD')}`,'관찰 연구: aspirin + statin');
+      if(f.c_arr||f.c_as)A.nt.push(`Figure 6의 비허혈성 목록에 ${on(f,['c_arr','c_as']).join('·')}이 없어 문자 그대로 적용하면 MINS가 됩니다.`);
+     }
+    }
+   }
+   const mi=['stemi','t1','t2'].includes(A.s);
+   A.mem=[['Figure 6 진입','예'],['MI',mi?'예':'아니오'],['MINS (ACC/AHA)',A.mins==='yes'?'예':'아니오']];
+  }
+ }
+ const cardio='심장내과 관여는 낮은 사망률과 연관됩니다 (두 지침).';
+ if(E.s==='pmi')E.nt.push(cardio);else if(A.entered)A.nt.push(cardio);
+ return {peak,delta,R,E,A,udmi};
+}
+
+function explain(r,f,pre){
+ const {E,A}=r,w=[];
+ if(E.s==='no'&&A.entered)w.push('ESC는 수술 전 대비 상승폭(Δ > URL)으로, ACC/AHA는 절대값(URL 초과)과 rise/fall로 판정합니다. 기저치가 정상이었다가 URL을 넘었지만 Δ가 URL 이하이거나, 기저치가 이미 높을 때 두 지침이 갈립니다.');
+ if(E.s==='indet'&&A.entered)w.push('기저치가 없으면 ESC는 POD 1 >5×URL 또는 POD 1→2 변화 > URL일 때만 PMI로 봅니다. ACC/AHA는 URL을 넘는 절대값으로 Figure 6에 들어갑니다.');
+ if(E.s==='pmi'&&E.mins==='yes'&&['stemi','t1','t2'].includes(A.s))w.push('ESC의 MINS는 원인(CAD 허혈) 기준이라 MI를 포함할 수 있습니다. ACC/AHA Figure 6의 MINS는 UDMI 기준이 하나도 없을 때뿐입니다.');
+ if(E.s==='pmi'&&E.step===2&&A.s==='mins')w.push('Figure 6의 비허혈성 목록(PE·패혈증·ADHF·급성 뇌졸중)에는 빈맥성 부정맥과 대동맥판 협착이 없습니다. ESC 정의와 VISION의 원래 MINS 정의는 rapid AF 같은 비-CAD 원인을 뺍니다.');
+ if(E.s==='pmi'&&E.step===3&&['t1','t2','stemi'].includes(A.s))w.push('ACC/AHA는 UDMI 기준을 먼저 보므로, 비허혈성 원인이 있어도 기준을 충족하면 MI 가지로 갑니다. ESC는 원인(Step 3)으로 분류합니다.');
+ if(E.mins==='unclear')w.push('ESC의 MINS 정의는 "비전형적 수술 생리 스트레스가 없을 때"로 한정하지만 그 스트레스를 정의하지 않습니다. 명백한 유발 인자가 있는 type 2 MI의 MINS 소속은 지침 문구만으로 정해지지 않습니다.');
+ return w;
+}
+
+/* Case values were written for hs-cTnT with URL 14 ng/L; loadCase rescales them to the URL in use. */
+const CASES={
+ c1:{pre:12,d1:41,d2:35,f:[]},
+ c2:{pre:8,d1:20,d2:17,f:[]},
+ c3:{pre:30,d1:38,d2:36,f:[]},
+ c4:{pre:12,d1:160,d2:240,f:['s_cp','e_std','p_rup']},
+ c5:{pre:10,d1:48,d2:40,f:['c_arr']},
+ c6:{pre:12,d1:95,d2:120,f:['n_sep']},
+ c7:{pre:null,d1:30,d2:null,f:[]}
+};
+/* Manufacturer-designated 99th percentile URLs (ng/L): overall, female, male.
+   IFCC C-CB Table 1 (Collinson, Saenger, Apple. Clin Chem Lab Med 2018, doi:10.1515/cclm-2018-1211). */
+const ASSAYS={
+ I:[['abbott','Abbott ARCHITECT STAT hs-TnI',26.2,15.6,34.2],
+    ['atellica','Siemens Atellica IM TnIH',45.4,38.6,53.5],
+    ['centaur','Siemens ADVIA Centaur TnIH',46.5,39.6,58.0],
+    ['exl','Siemens Dimension EXL TNIH',58.2,47.8,71.8],
+    ['vista','Siemens Dimension VISTA TNIH',57.9,51.1,74.9],
+    ['access','Beckman Coulter Access hsTnI (heparin plasma)',17.5,11.6,19.8]],
+ T:[['roche','Roche Elecsys Troponin T hs (cobas)',14,9,16]]
+};
+const tType=()=>document.querySelector('input[name="tTy"]:checked').value;
+function fillAssays(){
+ const t=tType();
+ $('tAssay').innerHTML=ASSAYS[t].map(a=>`<option value="${a[0]}">${esc(a[1])}</option>`).join('')+'<option value="custom">직접 입력 (검사실 값)</option>';
+}
+function applyAssay(){
+ const k=$('tAssay').value,a=ASSAYS[tType()].find(x=>x[0]===k);
+ if(!a){$('tUrlSrc').textContent='검사실 값을 넣으십시오';return}
+ const sx=document.querySelector('input[name="tSx"]:checked').value,v=a[{o:2,f:3,m:4}[sx]];
+ $('tUrl').value=v;$('tUrlSrc').textContent=`제조사 지정값, ${{o:'전체',f:'여성',m:'남성'}[sx]}`;
+}
+
+function renderT(){
+ const url=readNum('tUrl'),pre=readNum('tPre'),d1=readNum('tD1'),d2=readNum('tD2');
+ const f={};FLAGS.forEach(k=>f[k]=$(k).checked);
+ const out=$('tOut');
+ const bad=[url,pre,d1,d2].some(v=>Number.isNaN(v));
+ let err='';
+ if(bad)err='음수가 아닌 숫자를 입력하십시오.';
+ else if(url===null||url<=0)err='분석법의 99th percentile URL(0보다 큰 값)을 입력하십시오.';
+ else if(d1===null&&d2===null)err='수술 후 값(POD 1 또는 POD 2)을 하나 이상 입력하십시오.';
+ if(err){out.className='out';out.innerHTML=`<div class="g">입력 확인</div><ul><li>${esc(err)}</li></ul>`;$('tPair').innerHTML='';$('tTrace').innerHTML='';return}
+ const r=classify(url,pre,d1,d2,f),{E,A}=r;
+ out.className='out'+((E.s==='pmi'||A.entered)?' hi':(E.s==='no'&&!A.entered?' ok':''));
+ const agree=(E.mins==='yes')===(A.mins==='yes');
+ const sfx=(E.mins==='na'&&A.mins==='na')?'':E.mins==='indet'?' (ESC 판정 보류)':E.mins==='unclear'?' (ESC 쪽 불명확)':agree?' (일치)':' (불일치)';
+ const minsLine=`MINS 판정 — ESC: ${yn(E.mins)} · ACC/AHA: ${yn(A.mins)}${sfx}`;
+ const li=[`수술 후 최고치 ${fm(r.peak)} ng/L${pre!==null?` · 수술 전 대비 Δ ${fm(r.delta)} ng/L`:' · 수술 전 값 없음'} · URL ${fm(url)} ng/L`,minsLine,...explain(r,f,pre)];
+ out.innerHTML=`<div class="g">ESC: ${esc(E.s==='pmi'?'PMI · '+E.short:E.short)}<br>ACC/AHA: ${esc(A.short)}</div><ul>${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const card=(o,cls,h)=>`<div class="${cls}"><h4>${h}</h4><p class="cat">${esc(o.cat)}</p><ul class="mem">${o.mem.map(([k,v])=>`<li>${esc(k)}: <b>${esc(v)}</b></li>`).join('')}</ul><h5>다음 단계</h5><ul class="nx">${o.nx.map(x=>`<li>${x}</li>`).join('')}</ul>${o.nt.map(x=>`<p class="nt">${esc(x)}</p>`).join('')}</div>`;
+ $('tPair').innerHTML=card(E,'esc','ESC 2022')+card(A,'aha','ACC/AHA 2024');
+ const mk=s=>s===true?['y','✓','충족']:s===false?['n','✗','미충족']:s==='?'?['qq','?','판단 필요']:['na','–','평가 안 함'];
+ $('tTrace').innerHTML=r.R.map(x=>{const [c,m,w]=mk(x.s);return `<li class="${c}"><span class="m" aria-hidden="true">${m}</span><span><span class="tg">${esc(x.g)}</span>${esc(x.t)}<span class="st">${w}</span><span class="d">${esc(x.d)}</span></span></li>`}).join('');
+}
+function loadCase(k){
+ const c=CASES[k];if(!c)return;
+ let u=readNum('tUrl');if(!(u>0)){applyAssay();u=readNum('tUrl');if(!(u>0)){u=14;$('tUrl').value=14}}
+ const sc=v=>v===null?'':Math.round(v*u/14);
+ $('tPre').value=sc(c.pre);$('tD1').value=sc(c.d1);$('tD2').value=sc(c.d2);
+ FLAGS.forEach(x=>$(x).checked=c.f.includes(x));renderT();
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>loadCase(b.dataset.case)));
+$('tReset').addEventListener('click',()=>{$('ty_i').checked=true;$('sx_o').checked=true;fillAssays();applyAssay();loadCase('c1')});
+['tUrl','tPre','tD1','tD2'].forEach(id=>$(id).addEventListener('input',renderT));
+$('tUrl').addEventListener('input',()=>{const a=ASSAYS[tType()].find(x=>x[0]===$('tAssay').value);if(a&&![a[2],a[3],a[4]].includes(readNum('tUrl'))){$('tAssay').value='custom';$('tUrlSrc').textContent='직접 입력한 값'}});
+document.querySelectorAll('input[name="tTy"]').forEach(r=>r.addEventListener('change',()=>{fillAssays();applyAssay();renderT()}));
+$('tAssay').addEventListener('change',()=>{applyAssay();renderT()});
+document.querySelectorAll('input[name="tSx"]').forEach(r=>r.addEventListener('change',()=>{applyAssay();renderT()}));
+fillAssays();
+FLAGS.forEach(id=>$(id).addEventListener('change',renderT));
+renderT();
+
+/* ---------- intraoperative hypotension check ---------- */
+function renderH(){
+ const b=readNum('hBase'),m=readNum('hMap'),d=readNum('hDur'),s=readNum('hSbp');
+ const out=$('hOut');
+ if([b,m,d,s].some(v=>Number.isNaN(v))||m===null||d===null){out.className='out';out.innerHTML='<div class="g">입력 확인</div><ul><li>최저 MAP와 지속 시간을 음수가 아닌 숫자로 입력하십시오.</li></ul>';$('hPair').innerHTML='';return}
+ const rel=(b!==null&&b>0)?(b-m)/b*100:null,relHit=rel!==null&&rel>20;
+ const abs=m<60?'below':m<70?'range':'above',dur=d>=10;
+ let eT,eL=[],eHit=false;
+ eL.push(rel===null?'기저 MAP가 없어 상대 하강을 계산할 수 없음':`기저치 대비 ${fm(rel)}% ${rel>0?'하강':'변화'} → ${relHit?'>20% 충족':'≤20%'}`);
+ eL.push(`MAP ${fm(m)} mmHg → ${abs==='below'?'<60 (절대 기준 충족)':abs==='range'?'60–70 범위 안 (지침은 단일 값을 주지 않음)':'≥70 (절대 기준 미충족)'}`);
+ eL.push(`지속 ${fm(d)}분 → ${dur?'≥10분':'<10분'}`);
+ if(!dur){eT='권고의 정의에 해당하지 않음 (지속 <10분)'}
+ else if(relHit||abs==='below'){eT='회피 대상 저혈압에 해당';eHit=true}
+ else if(abs==='range'){eT='경계: 절대 하한이 60–70 mmHg 범위로만 제시됨'}
+ else eT='해당 없음';
+ const mS=m<60?'below':m<65?'range':'met',sS=s===null?null:(s<90?'below':'met');
+ let aT,aL=[],aHit=false;
+ aL.push(`MAP ${fm(m)} mmHg → ${mS==='below'?'<60 (목표 미달)':mS==='range'?'60–65 범위 안 (지침은 범위로 제시)':'≥65 (목표 충족)'}`);
+ aL.push(s===null?'SBP 입력 없음':`SBP ${fm(s)} mmHg → ${sS==='below'?'<90 (목표 미달)':'≥90 (목표 충족)'}`);
+ if(mS==='below'||sS==='below'){aT='목표 미달';aHit=true}
+ else if(mS==='range'&&sS!=='met')aT='경계: MAP 60–65 mmHg 범위';
+ else aT='목표 충족';
+ aL.push('권고에는 지속 시간 기준이 없음. 관찰 자료의 위해 역치는 약 15분');
+ out.className='out'+(eHit||aHit?' hi':(eT==='해당 없음'&&aT==='목표 충족'?' ok':''));
+ out.innerHTML=`<div class="g">ESC: ${esc(eT)}<br>ACC/AHA: ${esc(aT)}</div><ul><li>${(eHit!==aHit)?'두 정의의 판정이 다릅니다. ESC는 상대 하강(>20%)을 함께 보고, ACC/AHA는 절대 하한만 봅니다.':'두 정의의 판정이 같은 방향입니다.'}</li></ul>`;
+ $('hPair').innerHTML=`<div class="esc"><h4>ESC 2022 ${ce('I B')}</h4><ul class="nx">${eL.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="aha"><h4>ACC/AHA 2024 ${ca('1 B-NR')}</h4><ul class="nx">${aL.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="nt">MAP와 SBP 중 하나라도 하한 미만이면 미달로 표시합니다. 원문은 "MAP ≥60–65 mm Hg or SBP ≥90 mm Hg"로 두 지표를 나란히 제시합니다.</p></div>`;
+}
+['hBase','hMap','hDur','hSbp'].forEach(id=>$(id).addEventListener('input',renderH));
+renderH();
+</script>
+<script>
+/* sticky section menu: sits under the site bar (when the bar is sticky) and marks the section in view */
+{
+ const nv=document.querySelector('nav.scroll'),sb=document.querySelector('.sitebar'),root=document.documentElement;
+ if(nv){
+  const sbh=()=>sb&&getComputedStyle(sb).position==='sticky'?sb.offsetHeight:0;
+  const bars=()=>{const a=sbh();root.style.setProperty('--sbh',a+'px');root.style.setProperty('--navh',nv.offsetHeight+'px');root.style.scrollPaddingTop=(a+nv.offsetHeight+8)+'px'};
+  const navRO=new ResizeObserver(bars);if(sb)navRO.observe(sb);navRO.observe(nv);addEventListener('resize',bars);bars();
+  const secs=[...nv.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);
+  let tick=0,last=null;
+  const spy=()=>{tick=0;const y=sbh()+nv.offsetHeight+24;let cur=null;for(const[a,sec]of secs)if(sec.getBoundingClientRect().top<=y)cur=a;
+   if(cur===last)return;last=cur;secs.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   if(cur)nv.scrollTo({left:cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});spy();
+ }
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle'), stored = null;
+  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ph-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

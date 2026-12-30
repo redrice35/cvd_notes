@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질환별 고려사항: 비심장 수술 전후</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
+ --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
+ --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
+ --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
+ --kse:light-dark(#0b6b61,#4cc4b3);--ksef:light-dark(#d5ece8,#14312d);
+ --red:light-dark(#b3192f,#ff6b7d);--redf:light-dark(#fbe0e4,#3d1820);
+ --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+h4{font-size:16px;font-weight:700}
+p,li{word-break:keep-all}
+p{margin:0 0 .8em}
+a{color:var(--esc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero)}
+.kicker{font:700 14px/1.2 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--acc);letter-spacing:.02em;margin-bottom:8px}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px;margin-top:20px}
+.fig{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.fig b{display:block;font:800 36px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:6px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;position:sticky;top:var(--sbh,0px);z-index:15;background:var(--bg)}
+nav.scroll::-webkit-scrollbar{display:none}
+@media(max-width:700px){header.sitebar{position:static}}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:2px 0;border-bottom:2px solid transparent}
+nav.scroll a[aria-current]{color:var(--acc);border-bottom-color:var(--acc)}
+nav.scroll a:hover{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,44px)}
+.tool{background:var(--card);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#0b6b6114,#00000060)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;width:max-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--esc);outline-offset:-3px}
+.q{font-weight:700;margin:14px 0 6px}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
+form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.checks{display:grid;gap:2px;margin:0 0 12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
+.tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* readouts */
+.out{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out.hi{border-color:var(--red);background:var(--redf)}
+.out.ok{border-color:var(--ok);background:var(--okf)}
+.out .g{font:800 22px/1.2 Archivo,"Noto Sans KR",sans-serif;margin-bottom:6px}
+.out ul{margin:0;padding-left:1.2em;font-size:16px}
+.out li{margin-bottom:.35em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pair>div{border-radius:12px;padding:12px 14px;border-top:4px solid}
+.pair .esc{border-color:var(--esc);background:var(--escf)}
+.pair .aha{border-color:var(--aha);background:var(--ahaf)}
+.pair .kse{border-color:var(--kse);background:var(--ksef)}
+.pair h4{margin-bottom:6px}
+/* chips */
+.chip{display:inline-block;font:700 12.5px/1.25 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.chip.esc{background:var(--escf);color:var(--esc)}
+.chip.aha{background:var(--ahaf);color:var(--aha)}
+.chip.kse{background:var(--ksef);color:var(--kse)}
+.chip.harm{background:var(--redf);color:var(--red)}
+.lg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-right:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);word-break:keep-all}
+thead th{font-size:14px;color:var(--mute);font-weight:700;vertical-align:bottom}
+th.esc{color:var(--esc)}th.aha{color:var(--aha)}th.kse{color:var(--kse)}
+.scrollx{overflow-x:auto}
+/* simple bars */
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bar i.esc{background:var(--esc)}.bar i.aha{background:var(--aha)}.bar i.mute{background:var(--mute)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+/* notes */
+.warn{background:var(--escf);border-radius:10px;padding:12px 16px;font-size:15px}
+.warn.kse{background:var(--ksef)}
+.callout{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+ul.plain,ol.plain{padding-left:1.25em;margin:.2em 0 .6em}
+ul.plain li,ol.plain li{margin-bottom:.35em}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{border-top:1px solid var(--line)}
+footer ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+footer li{margin-bottom:.4em}
+@media(max-width:600px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute);font-size:13px}
+ .stack th[scope=row]{padding-inline-start:0;font-size:15px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* original source figures, reproduced with credit */
+.ofig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.ofig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:22px}
+.ofig-pair .ofig{margin:0}
+@media (max-width:860px){.ofig-pair{grid-template-columns:1fr}}
+.ofig .ofig-img{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.ofig img{display:block;width:100%;max-width:var(--w,860px);min-width:min(var(--mw,0px),100%);height:auto;margin:0 auto;background:#fff;border-radius:6px}
+@media (max-width:620px){.ofig img{min-width:var(--mw,0px)}}
+.ofig figcaption{font-size:13.5px;line-height:1.55;color:var(--mute);margin-top:10px}
+.ofig figcaption b{color:var(--ink)}
+.ofig-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:2px;vertical-align:1px}
+.ofig .ofig-cr{display:block;margin-top:4px;font-size:12.5px}
+.ofig details{margin-top:6px}
+.ofig summary{cursor:pointer;color:var(--ink);font-size:13px}
+.ofig details p{margin:6px 0 0;font-size:12.5px}
+.ofig-links{margin:18px 0 0;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.ofig-links ul{margin:6px 0 0;padding-left:18px}
+.ofig-links li{margin:3px 0}
+.ofig-links a{font-weight:600}
+.seg.dev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* page-specific */
+body{word-break:keep-all;overflow-wrap:break-word}
+.nw{white-space:nowrap}
+.rd .pair .chip:not(.harm):not(.st){background:var(--card)}
+.thesis{font-size:18px}
+.chip.st{background:var(--panel);color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
+[role=tabpanel]:focus-visible{outline:3px solid var(--esc);outline-offset:6px;border-radius:6px}
+.ph-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.ph-h h3{font-size:clamp(21px,2.4vw,26px);font-weight:800;margin:0}
+h4.sub{margin:26px 0 8px;font-size:17px}
+@media(min-width:601px){table.dec th[scope=row]{width:28%}}
+table.dec th[scope=row]{font-weight:700}
+table.dec td p{margin:0 0 .4em}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px}
+.more b{margin-right:4px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;font-weight:700;text-decoration:none;background:var(--card)}
+.more a:hover{background:var(--panel)}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;padding:0;margin:14px 0 6px}
+.seg input:disabled+label{opacity:.45;cursor:not-allowed}
+.checks.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.out h4{margin:12px 0 4px;font-size:15px}
+.out .sum{margin:0 0 8px;font-size:16px}
+.out .sum b{font-weight:700}
+.mini{font-size:14px;color:var(--mute);margin:8px 0 0}
+.tool .small{margin-top:4px}
+.rd .pair{margin-top:12px}
+.rd .pair ul{margin:0;padding-left:1.15em;font-size:15px}
+.rd .pair li{margin-bottom:.35em}
+.chk3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.chk3>div{border-top:3px solid var(--acc);background:var(--card);border-radius:0 0 10px 10px;padding:10px 14px}
+.chk3 h4{margin-bottom:4px}
+.chk3 ul{margin:0;padding-left:1.15em;font-size:15px}
+footer a{overflow-wrap:anywhere}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 8px}
+.fgrid label{display:grid;gap:4px;font-weight:700;font-size:15px}
+</style>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">주술기 평가</span>
+  <nav class="sitetabs" aria-label="주술기 페이지">
+    <a href="index.html">개요</a>
+    <a href="risk-assessment.html">위험평가</a>
+    <a href="ai-ecg.html">AI 심전도</a>
+    <a href="preop-echo.html">수술 전 심초음파</a>
+    <a href="conditions.html" aria-current="page">질환별</a>
+    <a href="medications.html">약제</a>
+    <a href="myocardial-injury.html">심근손상</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">주술기 노트 · 질환별 고려사항</div>
+  <h1>비심장 수술을 앞둔 <span class="nw">심혈관·심폐</span> 질환</h1>
+  <p class="lead">이미 가진 질환이 비심장 수술(NCS)의 위험을 얼마나 바꾸는지, 수술을 미뤄야 하는지, 무엇을 먼저 치료해야 하는지를 질환별로 정리했습니다. 결정마다 ESC 2022와 ACC/AHA 2024의 권고 등급을 나란히 둡니다. 질환과 무관한 일반 위험평가 알고리즘은 <a href="risk-assessment.html">위험평가</a>, 약물 중단·유지는 <a href="medications.html">주술기 약물</a> 페이지에 있습니다.</p>
+  <p><b>중증 폐고혈압은 ACC/AHA 2024 단계별 알고리즘(Figure 1)의 위험 수정인자(risk modifier) 7개 중 하나입니다.</b> 계산된 위험이 낮아도 이 인자가 있으면 수술 시기와 검사를 팀 기반 협진으로 정합니다. 위키의 이 영역에서 폐고혈압 문서가 가장 깁니다. 다만 길이가 근거 수준을 뜻하지는 않습니다. 자료 대부분이 후향적 단일기관 증례군이고, 가장 완전한 문서인 AHA 2023은 권고 등급이 없는 과학적 성명서입니다.</p>
+  <div class="figs">
+   <div class="fig"><b>7개</b>ACC/AHA 2024 위험 수정인자: 중증 판막질환, 중증 PH, elevated-risk 선천심질환, 관상동맥 스텐트·CABG, 최근 뇌졸중, CIED, 노쇠</div>
+   <div class="fig"><b>9.3% · 2.9%</b>NCS 후 30일 사망: 비허혈성 심부전 대 안정 관상동맥질환 (van Diepen, n = 38,047)</div>
+   <div class="fig"><b>8.3% · 2.0%</b>주술기 MACE: 폐고혈압 있음 대 없음 (Smilowitz 2019, 미국 전국 자료)</div>
+   <div class="fig"><b>~80%</b>ILD 환자의 수술 후 급성 악화 사망률 (비폐 수술 후 발생 6.3%, Takao 2019)</div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#cond">질환별 결정</a><a href="#cross">질환 간 충돌</a><a href="#gaps">근거 공백</a><a href="#refs">출처</a></nav>
+
+<section class="band" id="cond">
+ <div class="wrap">
+  <h2>질환별 결정</h2>
+  <p class="small"><span class="lg"><span class="chip esc">I C</span>ESC 2022</span><span class="lg"><span class="chip aha">1 C-LD</span>ACC/AHA 2024</span><span class="lg"><span class="chip esc harm">III</span>해로움·권고 안 함</span><span class="lg"><span class="chip st">성명서</span>등급 없는 근거 (성명서·리뷰·서술)</span></p>
+
+  <div class="tabs" role="tablist" aria-label="질환 선택">
+   <button type="button" role="tab" id="t-cad" aria-controls="cad" aria-selected="true" tabindex="0">관상동맥질환</button>
+   <button type="button" role="tab" id="t-hf" aria-controls="hf" aria-selected="false" tabindex="-1">심부전</button>
+   <button type="button" role="tab" id="t-vhd" aria-controls="vhd" aria-selected="false" tabindex="-1">판막질환</button>
+   <button type="button" role="tab" id="t-arr" aria-controls="arr" aria-selected="false" tabindex="-1">부정맥·기기</button>
+   <button type="button" role="tab" id="t-ph" aria-controls="ph" aria-selected="false" tabindex="-1">폐고혈압</button>
+   <button type="button" role="tab" id="t-ild" aria-controls="ild" aria-selected="false" tabindex="-1">간질성 폐질환</button>
+   <button type="button" role="tab" id="t-com" aria-controls="com" aria-selected="false" tabindex="-1">동반질환</button>
+  </div>
+
+  <!-- ============ CAD ============ -->
+  <div role="tabpanel" id="cad" aria-labelledby="t-cad" tabindex="0">
+   <div class="ph-h"><h3>관상동맥질환</h3><span class="small">NCS 환자의 약 18%</span></div>
+   <p class="thesis">수술을 통과시키려고 안정 관상동맥질환을 재개통하는 것은 효과가 없습니다(CARP). 재개통술(revascularization) 적응증은 수술이 없을 때와 같고, 수술 전 결정은 <b>언제</b> 수술할지로 옮겨 갑니다.</p>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>수술 전 결정</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">안정 CAD는 수술 때문에 재개통하지 않는다</th>
+      <td><p><span class="chip esc harm">III B</span> 저·중등도 위험 NCS 전 만성 관상동맥증후군(CCS)의 일상적 재개통술.</p><p><span class="chip esc">I C</span> 관상동맥조영술·재개통술 적응증은 비수술 상황과 같다.</p></td>
+      <td><span class="chip aha harm">3: No Benefit B-R</span> 좌주간부 외 CAD의 일상적 수술 전 재개통술.</td></tr>
+     <tr><th scope="row">좌주간부 협착: 두 지침의 강도가 다른 곳</th>
+      <td><span class="chip esc">IIb B</span> 고위험 예정 NCS 전, 허혈 범위·불응성 증상·조영 소견(예: 좌주간부)에 따라 재개통술을 고려할 수 있다.</td>
+      <td><span class="chip aha">2a C-LD</span> 혈역학적으로 의미 있는 좌주간부 협착 ≥50%: 재개통술과 수술 연기가 합리적.</td></tr>
+     <tr><th scope="row">최근 ACS: 수술을 미루고 ACS로 치료한다</th>
+      <td><p><span class="chip esc">I A</span> NCS를 안전하게 미룰 수 있으면(예: ≥3개월) 일반 ACS와 같이 진단·치료.</p><p><span class="chip esc">IIa C</span> 긴급(urgent) NCS가 필요한 생명 위협 상황과 재개통이 필요한 NSTE-ACS가 겹치면 전문가 팀이 사례별로 우선순위를 정한다.</p></td>
+      <td><span class="chip aha">1 C-LD</span> 예정 NCS를 앞둔 ACS: 적절한 재개통술과 수술 연기.</td></tr>
+     <tr><th scope="row">PCI를 한다면 스텐트 종류와 수술까지의 기간</th>
+      <td><p><span class="chip esc">I A</span> 신세대 DES를 BMS·풍선확장술보다 우선.</p><p><span class="chip esc">I A</span> 예정 PCI 후 6개월, ACS 후 12개월까지 예정 NCS 연기. <span class="chip esc">I B</span> 시간 민감 NCS는 DAPT ≥1개월 이후.</p></td>
+      <td><p><span class="chip aha">1 B-NR</span> ACS로 DES 후 ≥12개월. <span class="chip aha">2a B-NR</span> CCD로 DES 후 ≥6개월. <span class="chip aha">2b B-NR</span> 시간 민감 NCS는 DES 후 ≥3개월.</p><p><span class="chip aha harm">3: Harm B-NR</span> BMS·DES 후 ≤30일에 항혈소판제를 끊어야 하는 예정 NCS.</p></td></tr>
+     <tr><th scope="row">수술 결과를 위한 일상적 관상동맥조영술은 하지 않는다</th>
+      <td><p><span class="chip esc harm">III C</span> 안정 CCS + 저·중등도 위험 NCS.</p><p><span class="chip esc">IIb B</span> 예정 경동맥 내막절제술 전에는 고려할 수 있다.</p></td>
+      <td><span class="chip aha harm">3: No Benefit C-LD</span> 주술기 결과 개선을 위한 일상적 침습적 조영술.</td></tr>
+    </tbody>
+   </table></div>
+
+   <div class="cols" style="margin-top:22px">
+    <div>
+     <h4 class="sub" style="margin-top:0">MI 후 수술까지의 간격과 수술 후 MI</h4>
+     <div class="bars" role="img" aria-label="MI 후 수술 간격별 수술 후 MI 발생률: 0–30일 32.8%, 31–60일 18.7%, 61–90일 8.4%, 91–180일 5.9%">
+      <div class="bar"><span>0–30일</span><i class="mute" style="width:98%"></i><em>32.8%</em></div>
+      <div class="bar"><span>31–60일</span><i class="mute" style="width:56%"></i><em>18.7%</em></div>
+      <div class="bar"><span>61–90일</span><i class="mute" style="width:25%"></i><em>8.4%</em></div>
+      <div class="bar"><span>91–180일</span><i class="mute" style="width:18%"></i><em>5.9%</em></div>
+     </div>
+     <p class="small">Livhits 자료, ACC/AHA 2014 경유. 30일 사망은 14.2% → 11.5% → 10.5% → 9.9%. MI 당시 재개통에 성공하면 위험이 줄었다. 이 자료가 2014 ACC/AHA의 “MI 후 ≥60일” 규칙의 근거이고, ESC 2022는 “예: ≥3개월”로 적는다.</p>
+    </div>
+    <div>
+     <h4 class="sub" style="margin-top:0">CARP가 보여 준 것과 보여 주지 못한 것</h4>
+     <ul class="plain">
+      <li>주요 혈관 수술 전 510명: 재개통 대 약물치료, <b>30일 MI 8.4% 대 8.4%</b>, 2.7년 사망 22% 대 23%.</li>
+      <li><b>좌주간부, LVEF &lt;20%, 중증 AS는 제외</b>되었다. 그래서 좌주간부에서 두 지침의 강도가 갈린다 (ACC/AHA 2a, ESC IIb).</li>
+      <li>고위험 해부(3혈관 ≥70% 또는 좌주간부 ≥50%) 등록 연구 9,016명: 재개통 시 사망·MI HR 0.62.</li>
+      <li>스텐트 선택은 뒤집혔다. 2014 ACC/AHA는 수술에 맞춰 BMS를 골랐고, 2022 ESC는 항상 DES를 쓰고 DAPT 기간을 줄였다.</li>
+     </ul>
+    </div>
+   </div>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 12</a> <span lang="en">Management of patients with acute or chronic coronary syndrome scheduled for non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3873.</li>
+  </ul>
+</div>
+   <p class="src">출처: ESC 2022 §4.5.3 (권고표 10), §6.1, Figure 12, 권고표 19, Table 4B; ACC/AHA 2024 §4.6, §6.1, §7.5; Livhits 자료는 ACC/AHA 2014 §6.1 경유.</p>
+   <div class="more"><b>더 보기</b><a href="medications.html">항혈소판제와 스텐트 후 수술 시기</a><a href="myocardial-injury.html">수술 후 트로포닌·MINS</a><a href="risk-assessment.html">단계별 위험평가</a></div>
+  </div>
+
+  <!-- ============ HF ============ -->
+  <div role="tabpanel" id="hf" aria-labelledby="t-hf" tabindex="0" hidden>
+   <div class="ph-h"><h3>심부전</h3><span class="small">위험지수가 과소평가하는 질환</span></div>
+   <p class="thesis">NCS 후 30일 사망은 심부전에서 약 9%로 안정 CAD(2.9%)의 약 3배인데, RCRI는 둘 다 1점으로 셉니다. <b>비대상성 심부전은 예정 수술을 하지 않을 이유이고, GDMT로 대상성인 심부전은 그렇지 않습니다.</b></p>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>수술 전 결정</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">비대상성 심부전이면 예정 NCS를 하지 않는다</th>
+      <td><p>비대상성 HF에서 예정 NCS는 권고되지 않는다 <span class="chip st">서술</span></p><p>중증 HF(NYHA IV)·심인성 쇼크에서는 고위험 NCS를 피하는 편이 낫다 <span class="chip st">서술</span></p></td>
+      <td><p>Figure 1 3단계: 비대상성 HF → 급성 질환 치료와 다학제 논의(연기, 비침습 치료, 완화).</p><p>NYHA III–IV 비대상성·불안정: 예정 수술 연기와 심장내과 협진을 고려 <span class="chip st">서술</span></p></td></tr>
+     <tr><th scope="row">고위험 NCS 전 LV 기능과 나트륨이뇨펩티드</th>
+      <td><span class="chip esc">I B</span> HF 의심·확진 + 고위험 NCS: 심초음파로 LV 기능 평가 + NT-proBNP/BNP (최근 검사가 없으면). TTE는 6개월 이내, 악화 시 재검.</td>
+      <td>HF 절에는 별도 권고가 없다. 일반 검사 권고는 <a href="preop-echo.html">수술 전 심초음파</a>·<a href="risk-assessment.html">위험평가</a> 페이지.</td></tr>
+     <tr><th scope="row">GDMT는 유지하고 SGLT2 억제제는 멈춘다</th>
+      <td><p><span class="chip esc">I A</span> ESC 지침에 따른 최적 약물치료. <span class="chip esc">IIb C</span> 안정 HF에서 RAAS 억제제 유지를 고려할 수 있다.</p><p><span class="chip esc">IIa C</span> SGLT2 억제제: 중등도·고위험 NCS 전 ≥3일 중단.</p></td>
+      <td><p><span class="chip aha">2a C-LD</span> 대상성 HF: SGLT2 억제제를 제외한 GDMT 유지.</p><p><span class="chip aha">1 C-LD</span> SGLT2 억제제 3–4일 전 중단 (canagliflozin·dapagliflozin·empagliflozin ≥3일, ertugliflozin ≥4일).</p></td></tr>
+     <tr><th scope="row">폐쇄성 HCM: 강심제·빈맥·전부하 감소를 피한다</th>
+      <td>수술 전 TTE(비대, 폐쇄, 이완기능). 심박수 60–65회/분, AF 회피, 혈관확장성 마취제 회피, 중립 수액 균형, LVOTO 약물 유지 <span class="chip st">서술</span></td>
+      <td><p><span class="chip aha harm">3: Harm C-LD</span> 양성 강심제, 빈맥, 전부하 감소.</p><p>저혈압: 수액 먼저, 그다음 β작용제보다 α작용제(phenylephrine, vasopressin). β차단제·non-DHP CCB는 중단 없이 유지.</p></td></tr>
+     <tr><th scope="row">VAD 환자는 VAD 팀과 함께</th>
+      <td><span class="chip esc">I C</span> VAD 전문가를 포함한 다학제 팀. Table 11: 항응고 중단·가교·역전은 VAD 팀 협의 후, 수술 중 체외 제세동 패드, PA 카테터는 중증 PH일 때만.</td>
+      <td><span class="chip aha">1 C-EO</span> 예정 NCS의 시기와 주술기 계획을 LVAD 팀과 조율. 이식 후 6개월 미만 예정 NCS에서 일부 MACE 오즈가 높았다 (구세대 자료).</td></tr>
+    </tbody>
+   </table></div>
+
+   <div class="cols" style="margin-top:22px">
+    <div>
+     <h4 class="sub" style="margin-top:0">30일 사망: 심부전이 CAD보다 무겁다</h4>
+     <div class="bars" role="img" aria-label="NCS 후 30일 사망률: 비허혈성 심부전 9.3%, 허혈성 심부전 9.2%, 심방세동 6.4%, 관상동맥질환 2.9%">
+      <div class="bar"><span>비허혈성 HF</span><i style="width:93%"></i><em>9.3%</em></div>
+      <div class="bar"><span>허혈성 HF</span><i style="width:92%"></i><em>9.2%</em></div>
+      <div class="bar"><span>심방세동</span><i class="mute" style="width:64%"></i><em>6.4%</em></div>
+      <div class="bar"><span>관상동맥질환</span><i class="mute" style="width:29%"></i><em>2.9%</em></div>
+     </div>
+     <p class="small">van Diepen, n = 38,047. ACC/AHA 2014·2024 경유.</p>
+    </div>
+    <div>
+     <h4 class="sub" style="margin-top:0">LVEF가 낮을수록 90일 사망이 오른다</h4>
+     <div class="bars" role="img" aria-label="90일 조사망률: 심부전 없음 1.22%, HFpEF 4.88%, LVEF 40–49% 5.11%, 30–39% 6.58%, 30% 미만 8.34%">
+      <div class="bar"><span>HF 없음</span><i class="mute" style="width:14%"></i><em>1.22%</em></div>
+      <div class="bar"><span>HFpEF ≥50%</span><i style="width:56%"></i><em>4.88%</em></div>
+      <div class="bar"><span>LVEF 40–49%</span><i style="width:59%"></i><em>5.11%</em></div>
+      <div class="bar"><span>LVEF 30–39%</span><i style="width:76%"></i><em>6.58%</em></div>
+      <div class="bar"><span>LVEF &lt;30%</span><i style="width:96%"></i><em>8.34%</em></div>
+     </div>
+     <p class="small">조사망률. 보정 OR: HFpEF 1.51, 40–49% 1.53, 30–39% 1.85, &lt;30% 2.35 (기준: HF 없음). <b>HFpEF도 저위험이 아니다.</b> 문헌마다 경계값이 달라(≤35%, &lt;30%, ≤29%) 연속적인 경사로 읽는 편이 맞다. ACC/AHA 2024 Table 8 (Lerman).</p>
+    </div>
+   </div>
+
+   <details>
+    <summary>심낭 질환 (ESC 2022 §6.6)</summary>
+    <ul class="plain">
+     <li><span class="chip esc">IIa C</span> 급성 심낭염: 완전히 해소될 때까지 예정 NCS 연기를 고려.</li>
+     <li><span class="chip esc">IIb C</span> 콜히친·면역억제 치료가 끝날 때까지 전신마취 하 예정 NCS를 피하는 것을 고려할 수 있다.</li>
+     <li><b>임박한 심장눌림증은 모든 수술의 절대 금기</b>, 특히 전신마취. 국소마취로 경피 배액을 먼저.</li>
+     <li>만성 삼출·교착: 유도 전 수액으로 전부하 확보, 양압환기는 가능하면 피하고(또는 저일회호흡량·빠른 호흡수), <b>ketamine이 첫 선택</b>. 성인 폐고혈압에서는 ketamine을 대개 피한다 (아래 <a href="#cross">질환 간 충돌</a>).</li>
+    </ul>
+   </details>
+   <p class="src">출처: ESC 2022 §3.4–3.5, §5.2, §6.2 (6.2.3 HOCM, 6.2.4 VAD, Table 11, 권고표 20), §6.6 (권고표 25); ACC/AHA 2024 Figure 1, §6.3 (Table 8, §6.3.1 Table 9, §6.3.4), §7.8; van Diepen·Lerman 자료는 ACC/AHA 2024 경유.</p>
+   <div class="more"><b>더 보기</b><a href="medications.html">SGLT2 억제제·GDMT 주술기 관리</a><a href="preop-echo.html">수술 전 심초음파</a></div>
+  </div>
+
+  <!-- ============ VHD ============ -->
+  <div role="tabpanel" id="vhd" aria-labelledby="t-vhd" tabindex="0" hidden>
+   <div class="ph-h"><h3>판막질환</h3><span class="small">위험은 폐쇄성 병변에 몰린다</span></div>
+   <p class="thesis">중증 대동맥판 협착(AS)과 승모판 협착(MS)처럼 심박출을 올리지 못하는 폐쇄성 병변에서 사망이 집중됩니다. 두 지침의 공통 규칙: <b>판막 병변이 표준 중재 적응증을 만족하면 예정 중등도·고위험 수술 전에 먼저 치료한다.</b> 병변 정의와 중재 기준은 판막 지침을 따릅니다.</p>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>수술 전 결정</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">알려지거나 의심되는 판막질환은 수술 전에 다시 본다</th>
+      <td><span class="chip esc">I C</span> 예정 중등도·고위험 NCS 전 임상·심초음파 평가 (최근 검사가 없으면). 경도–중등도 VHD 진단 후 1년이 넘었으면 재평가.</td>
+      <td><span class="chip aha">1 C-EO</span> 중등도 이상 AS 의심 + elevated-risk NCS, 중등도 이상 역류 의심: 수술 전 심초음파. 증상·기능이 그대로면 12개월 이내 검사 인정.</td></tr>
+     <tr><th scope="row">증상 있는 중증 AS는 판막 먼저</th>
+      <td><span class="chip esc">I C</span> 예정 중등도·고위험 NCS 전 AVR (SAVR 또는 TAVI).</td>
+      <td><span class="chip aha">1 C-LD</span> 중증 AS는 예정 NCS 전 판막 중재 필요성을 평가.</td></tr>
+     <tr><th scope="row">무증상 중증 AS: 두 지침이 갈리는 곳</th>
+      <td><p><span class="chip esc">IIa C</span> 예정 고위험 NCS: Heart Team 논의 후 AVR 고려.</p><p>정상 LVEF면 저·중등도 위험 NCS는 안전, 큰 체액 이동이 예상되면 예외 <span class="chip st">서술</span></p></td>
+      <td><p><span class="chip aha">2a C-LD</span> 무증상 중등도 이상 AS, 정상 LV 수축기능, 1년 내 심초음파: 예정 <b>저위험</b> NCS 진행이 합리적.</p><p>elevated-risk NCS는 “수술을 미룰 수 있는가”로 갈린다 (Figure 2).</p></td></tr>
+     <tr><th scope="row">중증 MS: 증상이나 폐동맥 수축기압 &gt;50 mm Hg면 먼저 중재</th>
+      <td><p><span class="chip esc">I C</span> 중등도–중증 <b>류마티스성</b> MS + 증상 또는 SPAP &gt;50 mm Hg: 예정 중등도·고위험 NCS 전 PMC 또는 수술.</p><p>저위험: 경도 MS(MVA &gt;1.5 cm²), 무증상 MVA ≤1.5 cm² + SPAP &lt;50 mm Hg.</p></td>
+      <td><p><span class="chip aha">1 B-NR</span> 중증 MS: 예정 NCS 전 승모판 중재 필요성 평가 (중재 기준: 증상 NYHA ≥II, 또는 무증상이라도 PASP &gt;50 mm Hg·새 AF).</p><p>중재 불가: <span class="chip aha">2a C-EO</span> 침습적 혈역학 감시, <span class="chip aha">2b C-LD</span> 심박수 조절.</p></td></tr>
+     <tr><th scope="row">역류 병변: 기준을 넘으면 중재, 아니면 진행</th>
+      <td><p><span class="chip esc">I C</span> AR: 증상 있는 중증, 또는 무증상 + LVESD &gt;50 mm·LVESDi &gt;25 mm/m²·LVEF ≤50% → 수술 먼저.</p><p><span class="chip esc">IIa C</span> 1차성 MR: 증상, 또는 LVESD ≥40 mm 및/또는 LVEF ≤60%. <span class="chip esc">IIa C</span> 2차성 MR: GDMT(CRT 포함)에도 증상 지속.</p></td>
+      <td><p><span class="chip aha">1 C-EO</span> 중재 적응증을 만족하면 예정 elevated-risk NCS 전 중재.</p><p><span class="chip aha">2a C-LD</span> 무증상 중등도 이상 AR, LVEF &gt;55% → NCS. <span class="chip aha">2a C-LD</span> 무증상 중등도 이상 MR, 정상 LV 기능, PASP &lt;50 mm Hg → NCS.</p></td></tr>
+    </tbody>
+   </table></div>
+
+   <h4 class="sub">도구: 중증 AS, 판막을 먼저 치료하는가</h4>
+   <div class="split">
+    <form class="tool" id="as-f" onsubmit="return false" aria-label="중증 AS 입력">
+     <p class="small">중증 AS: AVA &lt;1.0 cm², 평균 압력차 ≥40 mm Hg 또는 Vmax ≥4.0 m/s (ACC/AHA 2024 Figure 2).</p>
+     <p class="q" id="as-q1">증상</p>
+     <div class="seg" role="radiogroup" aria-labelledby="as-q1">
+      <input type="radio" name="as-sym" id="as-s1" value="y" checked><label for="as-s1">있음</label>
+      <input type="radio" name="as-sym" id="as-s0" value="n"><label for="as-s0">없음</label>
+     </div>
+     <p class="q" id="as-q2">LVEF</p>
+     <div class="seg" role="radiogroup" aria-labelledby="as-q2">
+      <input type="radio" name="as-ef" id="as-e1" value="ok" checked><label for="as-e1">≥50%</label>
+      <input type="radio" name="as-ef" id="as-e0" value="low"><label for="as-e0">&lt;50%</label>
+     </div>
+     <p class="q" id="as-q3">NCS 위험 (ESC 3단계)</p>
+     <div class="seg" role="radiogroup" aria-labelledby="as-q3">
+      <input type="radio" name="as-nr" id="as-n1" value="low"><label for="as-n1">저위험 &lt;1%</label>
+      <input type="radio" name="as-nr" id="as-n2" value="int"><label for="as-n2">중등도 1–5%</label>
+      <input type="radio" name="as-nr" id="as-n3" value="high" checked><label for="as-n3">고위험 &gt;5%</label>
+     </div>
+     <p class="small">ACC/AHA는 중등도와 고위험을 elevated-risk(≥1% MACE)로 묶고, 혈역학 불안정·큰 체액 이동·대량 출혈 위험도 elevated-risk로 본다.</p>
+     <p class="q" id="as-q4">판막 시술 위험</p>
+     <div class="seg" role="radiogroup" aria-labelledby="as-q4">
+      <input type="radio" name="as-vr" id="as-v1" value="low" checked><label for="as-v1">낮음 (AVR 후보)</label>
+      <input type="radio" name="as-vr" id="as-v2" value="high"><label for="as-v2">높음 또는 TAVI·SAVR 불가</label>
+     </div>
+     <p class="q" id="as-q5">수술 시급성</p>
+     <div class="seg" role="radiogroup" aria-labelledby="as-q5">
+      <input type="radio" name="as-tm" id="as-t1" value="el" checked><label for="as-t1">예정 (미룰 수 있음)</label>
+      <input type="radio" name="as-tm" id="as-t2" value="ts"><label for="as-t2">시간 민감 (미룰 수 없음)</label>
+     </div>
+     <p class="small">두 알고리즘 모두 예정 또는 시간 민감 NCS를 다룬다. 응급 수술은 대상이 아니다.</p>
+    </form>
+    <div class="rd">
+     <div class="out" id="as-out" aria-live="polite"></div>
+     <div class="pair"><div class="esc"><h4>ESC 2022 (Figure 13, 권고표 21)</h4><ul id="as-esc"></ul></div><div class="aha"><h4>ACC/AHA 2024 (Figure 2, §6.4.1)</h4><ul id="as-aha"></ul></div></div>
+    </div>
+   </div>
+
+   <div class="cols" style="margin-top:22px">
+    <div>
+     <h4 class="sub" style="margin-top:0">AS의 위험과 AVR의 효과</h4>
+     <ul class="plain">
+      <li>원래의 Cardiac Risk Index: 중증 AS 주술기 사망 <b>13% 대 1.6%</b> (ACC/AHA 2014).</li>
+      <li>현대 자료(Agarwal), 중등도 또는 중증 AS: 30일 사망 2.1% 대 1.0%, 수술 후 MI 3.0% 대 1.1%.</li>
+      <li>미리 AVR을 받은 환자 161명 중 사망 0명 대 치료하지 않은 중증 AS 187명의 30일 사망 <b>4.3%</b>; MACE 5.4% 대 20.5% (ACC/AHA 2024).</li>
+      <li>AS 자체를 치료하는 약물은 없다. 약물은 합병증(AF, HF)만 다룬다.</li>
+     </ul>
+    </div>
+    <div>
+     <h4 class="sub" style="margin-top:0">BAV는 가교일 뿐</h4>
+     <ul class="plain">
+      <li>풍선 대동맥판 성형술(BAV): 사망 2–3%, 뇌졸중 1–2%, <b>6개월에 재발과 사망이 50%에 가깝다</b> (ACC/AHA 2014).</li>
+      <li>ESC/EACTS 2025 판막 지침도 “긴급 고위험 NCS 전” BAV 고려를 유지한다 <span class="chip esc">IIb C</span></li>
+      <li>시간 민감 NCS에서 ESC 2022는 TAVI를 “합리적 선택”으로 본다. 2014 ACC/AHA는 NCS 전 TAVI 자료가 없다고 했다.</li>
+     </ul>
+    </div>
+   </div>
+
+   <details>
+    <summary>지침 사이·지침 안의 불일치</summary>
+    <ul class="plain">
+     <li><b>무증상 중증 AS, 고위험 수술의 변천:</b><ul><li>2014 ACC/AHA: 감시 하 elevated-risk 수술 진행을 허용 <span class="chip aha">IIa B</span></li><li>2024 ACC/AHA: 이를 저위험 수술로 좁힘 <span class="chip aha">2a C-LD</span></li><li>ESC: 2014부터 고위험 수술 전 AVR 고려를 유지 <span class="chip esc">IIa C</span></li></ul></li>
+     <li><b>ESC 2022 표와 그림:</b> 권고표 21은 무증상 중증 AS의 고위험 NCS 전 AVR(IIa C)에 LVEF 조건을 달지 않는다. Figure 13(PDF 확인)은 무증상 환자를 “LV 기능부전(LVEF &lt;50%)” 노드로 보내고, 그렇지 않으면 “추가 시술 없이 NCS”로 보낸다. 도구는 두 경로를 모두 보여 준다.</li>
+     <li><b>증상 있는 중증 AS → AVR의 근거 수준</b>은 ESC 2014 I B에서 2022 I C로 낮아졌다.</li>
+     <li><b>AR의 LVEF 경계가 맞물리지 않는다:</b> ESC는 LVEF ≤50%에서 수술, ACC/AHA는 LVEF &gt;55%일 때만 진행. LVEF 51–55%는 어느 쪽 “진행” 기준에도 들지 않는다.</li>
+     <li><b>MS 중재 등급:</b> ESC는 류마티스성 MS만 I C, ACC/AHA는 모든 중증 MS에 1 B-NR.</li>
+     <li><b>2차성 MR:</b> ESC 본문은 COAPT 기준의 “중등도–중증”에서 TEER를 말하고, 권고표·Figure 14는 “중증”이라고 쓴다.</li>
+    </ul>
+   </details>
+   <details>
+    <summary>판막 중재 이후의 NCS</summary>
+    <ul class="plain">
+     <li><span class="chip aha">2a B-NR</span> TAVI 성공 후 NCS는 임상적으로 필요하면 일찍 해도 된다. Bern 등록 300명 중 21%가 30일 이내 NCS를 받았고 위험이 늘지 않았다. 인공판-환자 불일치와 판막 주위 역류가 나쁜 결과를 예측했다. 주술기 aspirin 유지.</li>
+     <li><span class="chip aha">2a C-EO</span> MV TEER 성공 후 NCS. 잔여 MR이 중증이 아니면 30일 이내도 가능. DAPT 기간은 근거 기반 요법이 없다.</li>
+     <li>기능 이상 없는 인공판막은 추가 위험이 아니다(ESC). 문제는 항응고: <a href="medications.html">주술기 약물</a>.</li>
+    </ul>
+   </details>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 13</a> <span lang="en">Management of patients with severe aortic valve stenosis scheduled for non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3876. 위 '원문 안의 불일치'에서 말한 그림입니다.</li>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001285" target="_blank" rel="noopener">ACC/AHA 2024, Figure 2</a> <span lang="en">Management of Patients With Severe Aortic Stenosis Requiring Elective or Time-Sensitive Noncardiac Surgery.</span> <i>Circulation</i> 2024;150:e351–e442, p. e381.</li>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 14</a> <span lang="en">Management of patients with secondary mitral valve regurgitation scheduled for non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3877.</li>
+  </ul>
+</div>
+   <p class="src">출처: ESC 2022 §6.3, Figure 13–14, 권고표 21 (Figure 13은 PDF p.3876에서 확인); ACC/AHA 2024 §6.4.1–6.4.4, Figure 2; ESC/EACTS 2025 판막 지침 (BAV IIb C); BAV·Cardiac Risk Index·Agarwal 자료와 2014 IIa B는 ACC/AHA 2014 경유.</p>
+   <div class="more"><b>더 보기</b><a href="../vhd/index.html">판막질환 노트</a><a href="../vhd/aortic-stenosis.html">대동맥판 협착</a><a href="../vhd/mitral-regurgitation.html">승모판 역류</a><a href="preop-echo.html">수술 전 심초음파</a></div>
+  </div>
+
+  <!-- ============ ARR ============ -->
+  <div role="tabpanel" id="arr" aria-labelledby="t-arr" tabindex="0" hidden>
+   <div class="ph-h"><h3>부정맥과 심장 이식형 전자기기(CIED)</h3><span class="small">두 가지 다른 문제</span></div>
+   <p class="thesis">기존 부정맥은 대개 수술을 미룰 이유가 아닙니다. 항부정맥제를 유지하고, 유발 요인을 피하고, 불안정하면 전기적으로 치료합니다. 기기는 물류 문제입니다. <b>기기 종류 × 조율 의존 여부 × 전자기 간섭(EMI) 위치</b>가 대응을 정합니다.</p>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>수술 전 결정</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">항부정맥제를 유지하고, 생명을 위협하지 않으면 미루지 않는다</th>
+      <td><p><span class="chip esc">I C</span> 약물로 조절되는 SVT: 항부정맥제 유지.</p><p>부정맥은 생명을 위협하지 않는 한 응급 수술을 미룰 이유가 아니다 <span class="chip st">서술</span></p></td>
+      <td>안정 AF는 항응고 중단 계획만 필요. 수술 전 AF는 30일 사망·HF·뇌졸중 증가 <span class="chip st">서술</span></td></tr>
+     <tr><th scope="row">AF: 안정시 심박수 &lt;110회/분, 불안정하면 전기적 심율동전환</th>
+      <td><p>안정시 심박수 &lt;110회/분 조절은 필수 <span class="chip st">서술</span></p><p><span class="chip esc">I B</span> 혈역학 불안정 AF: 응급 전기적 심율동전환. <span class="chip esc">IIb B</span> 급성 심박수 조절에 amiodarone.</p></td>
+      <td><p><span class="chip aha">2a C-LD</span> 빠른 AF: 유발 요인(패혈증, 빈혈, 통증) 치료.</p><p>수술 후 AF 목표도 &lt;110회/분 <span class="chip st">서술</span></p></td></tr>
+     <tr><th scope="row">절제술이 필요한 빈맥은 예정 수술 전에</th>
+      <td><p><span class="chip esc">I B</span> 최적 치료에도 재발하는 증상성 단형 지속성 반흔 VT: 예정 NCS 전 절제술.</p><p><span class="chip esc">IIa B</span> 치료에도 재발·지속하는 증상성 SVT: 고위험 비응급 NCS 전 절제술.</p></td>
+      <td>직접 권고 없음.</td></tr>
+     <tr><th scope="row">서맥·전도장애와 무증상 PVC</th>
+      <td><p><span class="chip esc">IIa C</span> 조율 적응증이 있으면 예정 NCS를 미루고 영구 심박조율기 삽입을 고려.</p><p>무증상 이섬유속 차단에 예방적 임시 조율은 대개 불필요 <span class="chip st">서술</span> <span class="chip esc harm">III C</span> 수술 중 무증상 PVC 치료 시작.</p></td>
+      <td>직접 권고 없음.</td></tr>
+     <tr><th scope="row">CIED: 수술 전 점검과 관리 계획</th>
+      <td><p>점검: 심박조율기 12개월, ICD 6개월 이내 (원격 감시 인정).</p><p><span class="chip esc">IIa C</span> 고위험 기기(ICD 또는 조율 의존) + EMI 가능성 높음: 수술 직전 점검·재프로그래밍.</p></td>
+      <td><p><span class="chip aha">1 B-NR</span> EMI가 예상되는 예정 수술 전 기기 관리 계획 (종류, 제조사, 모델).</p><p>점검 주기: 심박조율기 12개월, ICD 6개월.</p></td></tr>
+    </tbody>
+   </table></div>
+
+   <h4 class="sub">도구: CIED, 수술 중 어떻게 할 것인가</h4>
+   <div class="split">
+    <form class="tool" id="dv-f" onsubmit="return false" aria-label="CIED 입력">
+     <p class="q" id="dv-q1">기기</p>
+     <div class="seg dev" role="radiogroup" aria-labelledby="dv-q1">
+      <input type="radio" name="dv-d" id="dv-d1" value="pm" checked><label for="dv-d1">경정맥 심박조율기</label>
+      <input type="radio" name="dv-d" id="dv-d3" value="lpm"><label for="dv-d3">무선(leadless) 심박조율기</label>
+      <input type="radio" name="dv-d" id="dv-d2" value="icd"><label for="dv-d2">경정맥 ICD</label>
+      <input type="radio" name="dv-d" id="dv-d4" value="sicd"><label for="dv-d4">피하 ICD (S-ICD)</label>
+     </div>
+     <p class="q" id="dv-q2">조율 의존</p>
+     <div class="seg" role="radiogroup" aria-labelledby="dv-q2">
+      <input type="radio" name="dv-p" id="dv-p1" value="y" checked><label for="dv-p1">예</label>
+      <input type="radio" name="dv-p" id="dv-p0" value="n"><label for="dv-p0">아니오</label>
+     </div>
+     <p class="small" id="dv-pnote" hidden>S-ICD는 조율 기능이 없다.</p>
+     <p class="q" id="dv-q3">EMI 위치 (단극 전기소작)</p>
+     <div class="seg" role="radiogroup" aria-labelledby="dv-q3">
+      <input type="radio" name="dv-e" id="dv-e1" value="y" checked><label for="dv-e1" id="dv-el1">배꼽 위</label>
+      <input type="radio" name="dv-e" id="dv-e0" value="n"><label for="dv-e0" id="dv-el0">배꼽 아래 또는 없음</label>
+     </div>
+     <p class="small">EMI는 발생원이 기기에서 15 cm 이내일 때 의미가 있다. 배꼽 아래 전기수술은 경정맥 기기에 EMI를 거의 일으키지 않는다. 양극 소작과 초음파 절삭기는 EMI가 적다 (ACC/AHA 2024 Figure 3).</p>
+    </form>
+    <div class="rd">
+     <div class="out" id="dv-out" aria-live="polite"></div>
+     <div class="pair"><div class="aha"><h4>ACC/AHA 2024 (Figure 3–4, §6.6)</h4><ul id="dv-aha"></ul></div><div class="esc"><h4>ESC 2022 (§6.4.6, 권고표 23)</h4><ul id="dv-esc"></ul></div></div>
+    </div>
+   </div>
+
+   <h4 class="sub">자석이 하는 일과 하지 못하는 일</h4>
+   <div class="scrollx"><table class="stack">
+    <thead><tr><th>기기</th><th>자석을 대면</th><th>출처</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">심박조율기</th><td>비동기 조율 85–100회/분 (배터리가 닳으면 느려짐). 일부는 10박 뒤 원래 설정으로 돌아간다. 자석 반응은 Medtronic, Sorin/LivaNova/MicroPort를 제외한 최신 기기에서 프로그램할 수 있어 <b>자석이 만능이 아니다</b>. 비동기 조율은 R-on-T → VT/VF 위험.</td><td>ACC/AHA 2024; ESC 2022</td></tr>
+     <tr><th scope="row">무선 심박조율기</th><td>Hall 센서·리드 스위치가 없어 <b>자석 반응 없음</b>.</td><td>ESC 2022; ACC/AHA 2024</td></tr>
+     <tr><th scope="row">ICD</th><td>빈맥 치료 억제, 서맥 조율은 그대로. <b>조율 의존 ICD를 비동기 조율로 바꾸지 못한다.</b></td><td>ESC 2022; ACC/AHA 2024</td></tr>
+     <tr><th scope="row">S-ICD</th><td>R파 동기 신호음. 신호음이 안 들리거나, 앙와위가 아니거나, 횡격막 위 EMI가 크면 재프로그래밍.</td><td>ACC/AHA 2024</td></tr>
+     <tr><th scope="row">공통</th><td>비만·복와위에서는 자석이 믿을 만하지 않다. 쇄석술·전기경련요법에는 rate-adaptive 기능을 끈다.</td><td>ACC/AHA 2024</td></tr>
+    </tbody>
+   </table></div>
+   <div class="callout" style="margin-top:14px"><b>ICD 비활성화: 자석인가 프로그래머인가.</b> ESC 2022는 ICD에 자석을 선호합니다. 프로그래머로 끄면 재활성화 전까지 원격측정과 심율동전환 장비가 필요하고, 다시 켜지 않은 채 퇴원할 위험이 있기 때문입니다. ACC/AHA 2024는 조율 의존이 아닌 ICD에는 둘 다 인정하고, 조율 의존 ICD에는 재프로그래밍을 요구합니다(자석으로는 비동기 조율이 안 된다). ICD를 다시 켜지 않아 사망한 사례가 적어도 3건 보고되었습니다 (ACC/AHA 2014).</div>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001285" target="_blank" rel="noopener">ACC/AHA 2024, Figure 3</a> <span lang="en">Patients With Transvenous CIEDs.</span> <i>Circulation</i> 2024;150:e351–e442, p. e387.</li>
+  </ul>
+</div>
+   <p class="src">출처: ESC 2022 §6.4 (6.4.1–6.4.6), Table 12, 권고표 22–23, Figure 15, Table 4B; ACC/AHA 2024 §6.5, §6.6, Figure 3–4 (Figure 4는 PDF p.e388에서 확인); ICD 재활성화 실패 사망은 ACC/AHA 2014.</p>
+   <div class="more"><b>더 보기</b><a href="medications.html">AF 항응고 중단과 가교</a></div>
+  </div>
+
+  <!-- ============ PH ============ -->
+  <div role="tabpanel" id="ph" aria-labelledby="t-ph" tabindex="0" hidden>
+   <div class="ph-h"><h3>폐고혈압</h3><span class="small">이 영역에서 가장 긴 위키 문서, 그러나 등급 있는 근거는 모두 Class I–II, level C</span></div>
+   <p class="thesis">Minai 2013의 두 원칙: <b>전신 저혈압을 막는다</b>(RV 관상동맥 관류가 끊긴다), <b>폐동맥압의 급상승을 막는다</b>(RV가 받아내지 못한다). 아래 권고는 모두 이 둘 중 하나의 변형입니다.</p>
+   <div class="figs" style="margin-top:6px;margin-bottom:18px">
+    <div class="fig"><b>aOR 1.43</b>PH와 주술기 사망·MI·뇌졸중 (MACE 8.3% 대 2.0%; 1군 진단 코드 하위군 aOR 2.51)</div>
+    <div class="fig"><b>3.5%</b>전향적 PAH 조사(Meyer 2013, 11개 센터)의 주술기 사망. 응급 15% 대 비응급 2%</div>
+    <div class="fig"><b>15–50%</b>PH 환자의 응급 비심장 수술 후 30일 사망 (Price 2021 리뷰, AHA 2023 인용)</div>
+    <div class="fig"><b>0</b>PH 비심장 수술에서 검증된 위험점수의 수</div>
+   </div>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>수술 전 결정</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">PAH 표적치료는 끊지 않는다</th>
+      <td><span class="chip esc">I C</span> 만성 PAH 치료를 주술기에 유지 (ERA, PDE5 억제제, prostacyclin 유사체; 반동 위험).</td>
+      <td><p><span class="chip aha">1 C-LD</span> 안정 용량의 PAH 표적치료 유지.</p><p>AHA 2023: 수술 당일까지, 금식 중에도 아침 경구약 복용 <span class="chip st">성명서</span></p></td></tr>
+     <tr><th scope="row">중증 PH + 위험 있는 수술은 PH 전문센터에서</th>
+      <td><p>PAH 경험 센터에서 다학제로 관리 <span class="chip st">서술</span></p><p>중증 PH에서는 고위험 NCS를 피하는 편이 낫다 <span class="chip st">서술</span></p></td>
+      <td><span class="chip aha">2a C-LD</span> 중증 PH + elevated-risk NCS: PH 전문센터 의뢰 또는 협진 (위험평가, 최적화, ICU를 포함한 수술 후 관리).</td></tr>
+     <tr><th scope="row">혈역학 감시</th>
+      <td><span class="chip esc">I C</span> 중증 PAH: 수술 후 최소 24시간 혈역학 감시.</td>
+      <td><p><span class="chip aha">2a C-LD</span> 중증 PH + elevated-risk NCS: 침습적 혈역학 감시.</p><p>AHA 2023: 모든 PH 환자에 동맥관, 유도 전 제세동 패드. PA 카테터의 이득은 입증되지 않았다 <span class="chip st">성명서</span></p></td></tr>
+     <tr><th scope="row">RV 후부하를 낮추고 RV를 돕는 약물</th>
+      <td><p><span class="chip esc">IIa C</span> 혈역학에 따라 inodilator(dobutamine, milrinone, levosimendan).</p><p><span class="chip esc">I C</span> 수술 후 우심부전 진행: 이뇨제 최적화, 필요하면 PAH 경험 의사가 IV prostacyclin 유사체 시작.</p></td>
+      <td><span class="chip aha">2b C-EO</span> 전모세혈관성 PH + elevated-risk NCS: 단시간 작용 흡입 폐혈관확장제(NO, 에어로졸 prostacyclin).</td></tr>
+    </tbody>
+   </table></div>
+
+   <h4 class="sub">도구: AHA 2023 성명서의 위험인자 판독</h4>
+   <p class="warn">이 도구는 <b>점수가 아닙니다.</b> AHA 2023은 권고 등급이 없는 과학적 성명서이고, 성명서 스스로 PH 비심장 수술에서 검증된 위험점수가 없다고 말합니다. 아래는 성명서가 나열한 위험인자와 다섯 단계 흐름(분류 → 위험평가 → 최적화 → 수술 중 → 수술 후)을 입력에 맞춰 모아 보여 줄 뿐입니다. ACC/AHA 2024의 중증 PH 정의만 명시적 기준값이 있는 규칙입니다.</p>
+   <div class="split">
+    <form class="tool" id="ph-f" onsubmit="return false" aria-label="폐고혈압 입력">
+     <p class="q" id="ph-q1">1단계: WHO 임상 분류</p>
+     <div class="seg" role="radiogroup" aria-labelledby="ph-q1">
+      <input type="radio" name="ph-g" id="ph-g1" value="1" checked><label for="ph-g1">1군 PAH</label>
+      <input type="radio" name="ph-g" id="ph-g2" value="2"><label for="ph-g2">2군</label>
+      <input type="radio" name="ph-g" id="ph-g3" value="3"><label for="ph-g3">3군</label>
+      <input type="radio" name="ph-g" id="ph-g4" value="4"><label for="ph-g4">4군</label>
+      <input type="radio" name="ph-g" id="ph-g5" value="5"><label for="ph-g5">5군</label>
+      <input type="radio" name="ph-g" id="ph-gu" value="u"><label for="ph-gu">미분류</label>
+     </div>
+     <fieldset>
+      <legend>중증도: ACC/AHA 2024 중증 PH 정의</legend>
+      <div class="fgrid">
+       <label>mPAP (mm Hg)<input type="number" inputmode="decimal" min="0" step="1" id="ph-mpap"></label>
+       <label>PVR (WU)<input type="number" inputmode="decimal" min="0" step="0.1" id="ph-pvr"></label>
+      </div>
+      <div class="checks">
+       <label><input type="checkbox" id="ph-rvlv"> 심초음파: RV/LV 이완기 직경비 &gt;0.8</label>
+       <label><input type="checkbox" id="ph-rvmod"> 심초음파: 중등도 이상 RV 기능부전</label>
+       <label><input type="checkbox" id="ph-pre"> 전모세혈관성 PH (mPAP &gt;20, PAWP ≤15 mm Hg, PVR &gt;2 WU)</label>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend>환자 상태</legend>
+      <div class="checks two">
+       <label><input type="checkbox" id="ph-rhf"> 급성 우심부전</label>
+       <label><input type="checkbox" id="ph-rx"> PAH 표적치료 중</label>
+       <label><input type="checkbox" id="ph-p-hr"> PAH 위험평가상 중간·고위험 소견 (FC ≥III, 6MWD &lt;440 m, NT-proBNP &gt;300 ng/L 등)</label>
+       <label><input type="checkbox" id="ph-p-ex"> 낮은 운동능력</label>
+       <label><input type="checkbox" id="ph-p-osa"> 폐쇄성 수면무호흡 (STOP-Bang)</label>
+       <label><input type="checkbox" id="ph-p-asa"> ASA 신체등급 ≥2</label>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend>TTE 고위험 소견 (AHA 2023)</legend>
+      <div class="checks two">
+       <label><input type="checkbox" id="ph-t-dil"> RV 확장</label>
+       <label><input type="checkbox" id="ph-t-dys"> RV 기능부전</label>
+       <label><input type="checkbox" id="ph-t-tr"> TR 최고속도 &gt;2.8 m/s</label>
+       <label><input type="checkbox" id="ph-t-sep"> 중격 편평화</label>
+       <label><input type="checkbox" id="ph-t-ra"> RA 확대</label>
+       <label><input type="checkbox" id="ph-t-eff"> 심낭 삼출</label>
+      </div>
+     </fieldset>
+     <p class="q" id="ph-q2">수술 위험</p>
+     <div class="seg" role="radiogroup" aria-labelledby="ph-q2">
+      <input type="radio" name="ph-nr" id="ph-n1" value="low"><label for="ph-n1">저위험 &lt;1%</label>
+      <input type="radio" name="ph-nr" id="ph-n2" value="int" checked><label for="ph-n2">중등도 1–5%</label>
+      <input type="radio" name="ph-nr" id="ph-n3" value="high"><label for="ph-n3">고위험 &gt;5%</label>
+     </div>
+     <p class="q" id="ph-q3">시급성</p>
+     <div class="seg" role="radiogroup" aria-labelledby="ph-q3">
+      <input type="radio" name="ph-tm" id="ph-t1" value="el" checked><label for="ph-t1">예정</label>
+      <input type="radio" name="ph-tm" id="ph-t2" value="em"><label for="ph-t2">응급</label>
+     </div>
+     <div class="checks"><label><input type="checkbox" id="ph-long"> 예상 수술·마취 시간 &gt;3시간</label></div>
+    </form>
+    <div class="rd">
+     <div class="out" id="ph-out" aria-live="polite"></div>
+     <p class="mini">수술 중 승압제 필요도 AHA 2023·ESC 2022·Meyer 2013의 위험인자지만 수술 전에 알 수 없어 판독에서 뺐다.</p>
+    </div>
+   </div>
+
+   <h4 class="sub">“중증 PH”의 정의는 문서마다 다르다</h4>
+   <div class="scrollx"><table class="stack">
+    <thead><tr><th>문서</th><th>정의</th><th>비고</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">ACC/AHA 2024</th><td>mPAP &gt;40 mm Hg, PVR &gt;5 WU, 또는 심초음파상 의미 있는 RV 기능부전 (RV/LV 이완기 직경비 &gt;0.8 또는 중등도·중증 RV 기능부전)</td><td>치료받지 않은 1·3·4군이 가장 위험. 위 도구가 쓰는 정의</td></tr>
+     <tr><th scope="row">ACC/AHA 2014</th><td>1군 PAH; 또는 다른 PH로 PASP &gt;70 mm Hg, 중등도 이상 RV 확장·기능부전, PVR &gt;3 WU; 또는 PH에 의한 WHO/NYHA III–IV</td><td>PVR 기준이 2024보다 낮다</td></tr>
+     <tr><th scope="row">Minai 2013 Fig 2</th><td>심초음파 RVSP &gt;70 mm Hg, RVSP/SBP ≥0.66, RV MPI &gt;0.75, RA 확장</td><td>2018 이전 정의(mPAP ≥25) 기준의 리뷰</td></tr>
+     <tr><th scope="row">ESC 2022 Table 14</th><td>환자: FC &gt;II, 6MWD 감소, 관상동맥질환, 이전 폐색전증, 만성 신부전, 중증 RV 기능부전. 수술: 응급, 마취 &gt;3시간, 수술 중 승압제 필요</td><td>정의가 아니라 위험인자 목록</td></tr>
+    </tbody>
+   </table></div>
+   <p class="small">어느 기준값도 주술기 기준으로 검증되지 않았고 모두 전문가가 정했다. Minai: “PA 압력보다 RA 압력 상승과 심박출 감소가 훨씬 중요하다. RV 부전이 있으면 소수술 이상은 피한다.”</p>
+
+   <details>
+    <summary>수술 중 목표: AHA 2023 대 Minai 2013</summary>
+    <div class="scrollx"><table class="stack">
+     <thead><tr><th>목표</th><th>AHA 2023 (성명서)</th><th>Minai 2013 (리뷰)</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">전신 혈압</th><td>MAP ≥60 mm Hg (더 높아야 할 수 있음, PVR:SVR을 낮게)</td><td>평균 혈압 &gt;60–65 mm Hg</td></tr>
+      <tr><th scope="row">전부하</th><td>RAP &lt;8 mm Hg</td><td>CVP 약 12–15 cm H2O (RV 부전 알고리즘)</td></tr>
+      <tr><th scope="row">PaCO2</th><td>30–35 mm Hg, pH &gt;7.4</td><td>35–40 mm Hg</td></tr>
+      <tr><th scope="row">SpO2 · 심박출</th><td>SpO2 &gt;92%; CI ≥2.2 L/min/m²</td><td>저산소혈증 교정</td></tr>
+      <tr><th scope="row">환기</th><td>Vt 6–8 mL/kg IBW, PEEP 5–10, 재개방 후 저산소면 PEEP 말고 FiO2를 올린다</td><td>Vt 6 mL/kg, plateau &lt;30 cm H2O</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">두 문헌은 다른 상황을 말한다. AHA는 보상된 RV의 일상 마취, Minai는 이미 부전에 빠져 전부하 의존인 RV. 둘 다 근거 기반이 아니다.</p>
+   </details>
+   <details>
+    <summary>마취·혈관작용제: 합의와 충돌</summary>
+    <ul class="plain">
+     <li><b>Norepinephrine</b>이 저혈압의 첫 선택이고 vasopressin이 함께 선호된다 (AHA 2023, Minai, Berger 2026). Vasopressin은 0.08–0.1 U/min을 넘기지 않는다.</li>
+     <li><b>Phenylephrine은 피한다</b>: 길항받지 않는 폐혈관 수축, PVR 상승, 반사성 서맥. 폐쇄성 HCM에서는 반대로 선호된다.</li>
+     <li><b>Ketamine:</b> AHA 2023은 성인에서 PVR을 올리므로 대개 피하라고 하고, Minai 2013은 소아 선천심질환 자료로 PVR을 낮춘다고 쓴다. 성인에는 더 최근인 AHA 입장을 따른다.</li>
+     <li><b>Propofol:</b> AHA는 주의해서 사용(TIVA 허용), Minai는 피하라고 한다.</li>
+     <li>아산화질소와 일회 척추마취는 두 문헌 모두 피한다. 경막외는 척추보다 낫다. 말초신경차단은 가능하면 적극 고려.</li>
+     <li>기계적 RV 지원: ACC/AHA 2024는 RVAD가 아닌 VA-ECMO를 선호, Minai는 RVAD를 권하지 않으며, AHA 2023은 PVR이 낮거나 폐 손상이 없을 때 경피적 RVAD를 인정한다.</li>
+    </ul>
+   </details>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001136" target="_blank" rel="noopener">AHA 2023 성명서, Figure 2</a> <span lang="en">Overview of management of PH in noncardiac surgery.</span> <i>Circulation</i> 2023;147:1317–1343, p. 1324.</li>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001136" target="_blank" rel="noopener">AHA 2023 성명서, Figure 3</a> <span lang="en">Algorithm for the perioperative assessment of the patient with PH.</span> <i>Circulation</i> 2023;147:1317–1343, p. 1327.</li>
+  </ul>
+</div>
+   <p class="src">출처: AHA 2023 성명서 (Rajagopal; 다섯 단계, 위험인자 본문, Table 2–3, Figure 2–3; 등급 없음); ACC/AHA 2024 Figure 1, §6.3.2; ESC 2022 §3.4–3.5, §6.7, Table 14, 권고표 26; Minai 2013 Figure 2·4, Table 3; Smilowitz 2019·Meyer 2013·Price 2021은 AHA 2023 경유.</p>
+   <div class="more"><b>더 보기</b><a href="../ph/index.html">폐고혈압 노트</a><a href="../ph/ckd-ph.html">CKD와 폐고혈압 (5군)</a><a href="#ild" data-tab="ild">간질성 폐질환 탭 (3군)</a></div>
+  </div>
+
+  <!-- ============ ILD ============ -->
+  <div role="tabpanel" id="ild" aria-labelledby="t-ild" tabindex="0" hidden>
+   <div class="ph-h"><h3>간질성 폐질환</h3><span class="small">서술적 리뷰 1편(Berger 2026)에 기댄 탭</span></div>
+   <p class="thesis">위험의 축은 심장이 아니라 폐입니다. 문제는 수술 후 폐합병증(PPC), 그중에서도 <b>수술 후 ILD 급성 악화</b>입니다. ILD에 특화된 근거 기반 주술기 지침이나 위험모형은 없습니다.</p>
+   <div class="figs" style="margin-top:6px;margin-bottom:18px">
+    <div class="fig"><b>6.3% · 80%</b>비폐 수술 후 ILD 급성 악화 발생과 그 사망률 (Takao 2019, 후향)</div>
+    <div class="fig"><b>19.5% · 0.5%</b>일반 수술 환자의 30일 사망, PPC 있음 대 없음 (Canet 2010, ARISCAT)</div>
+    <div class="fig"><b>11%</b>전신마취 하 ILD 환자의 PPC (Choi 2014, 넓은 정의). 다른 인구의 4%와 직접 비교할 수 없다</div>
+    <div class="fig"><b>76.4%</b>IPF의 OSA 유병률 (메타분석)</div>
+   </div>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>수술 전 결정</th><th>Berger 2026 (리뷰)</th><th>지침·성명서</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">진행된 ILD는 폐기능·6MWT·TTE를 본다</th>
+      <td>계획된 시술 전 폐활량, DLCO, 6분 보행, TTE (최근 검사가 있고 변화가 없으면 생략). 추세가 위험–이득 판단에 들어간다. 심장내과 평가 문턱을 낮춘다: 호흡곤란이 심장 증상을 가린다.</td>
+      <td>심혈관 지침에는 ILD 절이 없다.</td></tr>
+     <tr><th scope="row">OSA를 선별한다</th>
+      <td>IPF·비IPF ILD 모두. 체중·증상·동반질환이 그대로면 12개월 내 수면검사 인정.</td>
+      <td><span class="chip aha">2a B-NR</span> 모든 예정 NCS에서 STOP-Bang 등 검증된 설문으로 OSA 선별.</td></tr>
+     <tr><th scope="row">금연은 ≥2개월 전, 호흡기 감염은 완전히 낫고 나서</th>
+      <td>수술 직전 흡연량을 줄이는 것은 PPC를 줄이지 않고 늘릴 수도 있다. 감염이 완전히 해소될 때까지 예정 수술 연기. 예방적 항생제는 수술 후 폐렴을 막지 않는다.</td>
+      <td>ESC 2022 (COPD 절): 수술 2개월 전 금연, 활동성 감염은 항생제 ≥10일 후 예정 NCS <span class="chip st">서술</span></td></tr>
+     <tr><th scope="row">위험점수를 낮게 읽지 않는다</th>
+      <td>ARISCAT은 FVC, DLCO, 산소 요구량, PH를 포함하지 않아 ILD 위험을 과소평가할 가능성이 크다.</td>
+      <td>AHA 2023: 3군 PH는 ARISCAT·Arozullah·Gupta로 평가하고 중등도 이상이면 호흡기내과로 <span class="chip st">성명서</span></td></tr>
+     <tr><th scope="row">수술 중에는 폐를 보호하고 짧게</th>
+      <td>가능하면 신경축·부위마취. 폐보호환기 Vt 6–8 mL/kg IBW + PEEP, plateau ≤30 cm H2O. SpO2 88–92%가 되는 최저 FiO2. 수액은 정상 용적(수액 균형이 클수록 IPF 급성 악화와 연관). IPF에서 수술 시간 60분마다 급성 호흡 악화 RR 1.03.</td>
+      <td>PH가 동반되면 SpO2 &gt;92% (AHA 2023). 아래 긴장 관계 참조.</td></tr>
+    </tbody>
+   </table></div>
+
+   <div class="callout" style="margin-top:16px"><b>산소 목표가 충돌한다.</b> ILD 진료는 흡수성 무기폐와 산화 스트레스를 줄이려고 <b>SpO2 88–92%</b>를 목표로 하고(Berger 2026), PH 진료는 저산소가 PVR을 올리므로 <b>SpO2 &gt;92%</b>를 목표로 합니다(AHA 2023). 의미 있는 PH가 동반된 ILD에서는 PH 목표를 따르는 편이 맞아 보이지만, 이 문제를 해결한 자료는 없습니다. <b>PEEP</b>도 이유는 다르지만 둘 다 조심하라고 합니다: 섬유화 폐는 재개방되지 않고 기흉 위험이 있으며, PH에서는 과팽창이 PVR을 올리고 저혈압을 일으킵니다. SARD-ILD(전신경화증, MCTD)는 3군 PH뿐 아니라 1군 PAH 위험도 있습니다 — <a href="#ph" data-tab="ph">폐고혈압 탭</a>.</div>
+
+   <h4 class="sub">Berger 2026 체크리스트 (Figure 2)</h4>
+   <div class="chk3">
+    <div><h4>수술 전</h4><ul><li>금연</li><li>폐기능검사, 6MWT, TTE</li><li>OSA 선별</li><li>위험 계층화, 위험–이득 공유 의사결정</li><li>약물 계획</li></ul></div>
+    <div><h4>수술 중</h4><ul><li>가능하면 신경축·부위마취</li><li>폐보호환기</li><li>수술 시간과 FiO2 최소화</li><li>신중한 수액</li></ul></div>
+    <div><h4>수술 후</h4><ul><li>HFNC 또는 비침습 환기로 발관</li><li>유인 폐활량계</li><li>다중 진통 (아편유사제 최소화)</li><li>가능한 한 빨리 혈전 예방</li></ul></div>
+   </div>
+
+   <details>
+    <summary>항류마티스제와 항섬유화제</summary>
+    <div class="scrollx"><table class="stack">
+     <thead><tr><th>약물</th><th>예정 수술 전</th><th>근거</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Mycophenolate, azathioprine, tacrolimus</th><td>가능하면 1주 중단</td><td>낮음</td></tr>
+      <tr><th scope="row">JAK 억제제</th><td>가능하면 3일 중단</td><td>낮음</td></tr>
+      <tr><th scope="row">Rituximab</th><td>투여 주기 끝에 수술 일정</td><td>낮음</td></tr>
+      <tr><th scope="row">Tocilizumab</th><td>투여 주기 끝 (대개 SC 1주, IV 1개월)</td><td>낮음</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">ACR/AAHKS 2022를 Berger가 재수록한 것. <b>원 지침은 고관절·슬관절 치환술만 다루며 ILD 특이적이지 않다.</b> 약물 중단이 ILD 악화를 일으키는지는 모른다. 스테로이드는 “stress dosing”보다 평소 일일 용량 유지. Nintedanib·pirfenidone은 소규모 연구에서 주술기 안전성이 보고되었고 IPF 급성 악화를 줄일 가능성이 있으나, 용량에 관한 지침은 없다.</p>
+   </details>
+<figure class="ofig" style="--w:860px;--mw:560px">
+  <a class="ofig-img" href="img/Berger2026_ILD_Fig2.webp" target="_blank" rel="noopener" title="원본 크기로 열기"><img src="img/Berger2026_ILD_Fig2.webp" alt="Berger 2026 Fig. 2 원본: ILD 환자의 수술 전·중·후 고려사항" width="1524" height="1121" loading="lazy"></a>
+  <figcaption><span class="ofig-tag">원본 그림</span> <b>Berger 2026, Fig. 2.</b> <span lang="en">Considerations for preoperative, intraoperative and postoperative care of patients with ILD undergoing surgery [62].</span> 위 체크리스트의 원본입니다.
+  <span class="ofig-cr">Berger K, Braverman G, Siltumens A, Gordon J, Kaner R. Care of the Patient with Interstitial Lung Disease Perioperatively. <i>Curr Rheumatol Rep</i> 2026;28:14, Fig. 2 (<a href="https://doi.org/10.1007/s11926-026-01223-1" target="_blank" rel="noopener">doi:10.1007/s11926-026-01223-1</a>). © The Author(s) 2026, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. 원 논문은 이 그림을 BioRender로 만들었다고 밝힙니다 (ref. 62).</span></figcaption>
+</figure>
+   <p class="src">출처: Berger 2026 (Curr Rheumatol Rep; Figure 2, 위험인자·약물 표); 교차 참조: AHA 2023 성명서 (3군 경로, SpO2 목표), ACC/AHA 2024 §6.8 (OSA), ESC 2022 §6.7 (COPD). Takao 2019, Canet 2010, Choi 2014, McDowell 2021은 Berger 경유.</p>
+   <div class="more"><b>더 보기</b><a href="#ph" data-tab="ph">폐고혈압 탭</a><a href="../ph/index.html">폐고혈압 노트</a></div>
+  </div>
+
+  <!-- ============ COMORBIDITIES ============ -->
+  <div role="tabpanel" id="com" aria-labelledby="t-com" tabindex="0" hidden>
+   <div class="ph-h"><h3>동반질환</h3><span class="small">심장병은 아니지만 심혈관 위험을 정하는 질환</span></div>
+   <p class="thesis">질문은 셋입니다: 위험을 바꾸는가, 수술을 미뤄야 하는가, 기준값은 무엇인가. 2014 ACC/AHA는 고혈압·신질환·경동맥질환·혈당을 다루지 않았고, ESC는 2014부터 모두 다룹니다.</p>
+   <div class="scrollx"><table class="stack dec">
+    <thead><tr><th>질환과 기준</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+    <tbody>
+     <tr><th scope="row">고혈압: 180/110 mm Hg에서 미루는가</th>
+      <td><p>SBP ≥180 및/또는 DBP ≥110: 조절될 때까지 연기, 응급 제외 <span class="chip st">서술</span></p><p><span class="chip esc harm">III C</span> 1–2기 고혈압으로 연기.</p></td>
+      <td><span class="chip aha">2b C-LD</span> 연기를 고려할 수 있음: elevated-risk 예정 수술 + RCRI 요소 ≥1개 + 수술 전날까지 조절 불량(SBP ≥180 또는 DBP ≥110)일 때만.</td></tr>
+     <tr><th scope="row">당뇨: HbA1c 기준</th>
+      <td><span class="chip esc">I B</span> 3개월 내 측정이 없으면 HbA1c 측정. <b>≥8.5% (69 mmol/mol)</b>면 안전하고 현실적일 때 예정 NCS 연기.</td>
+      <td><p><span class="chip aha">2a B-NR</span> 3개월 내 측정이 없으면 HbA1c.</p><p><b>&gt;8%</b>면 연기가 합리적일 수 있다 <span class="chip st">서술</span> 검증된 기준값 없음.</p></td></tr>
+     <tr><th scope="row">뇌졸중·TIA: ≥3개월 기다린다</th>
+      <td><p>가능하면 뇌졸중 후 3개월 넘어 연기 (항응고 알고리즘) <span class="chip st">서술</span></p><p><span class="chip esc">I C</span> 6개월 내 TIA·뇌졸중: 경동맥·뇌 영상. <span class="chip esc harm">III C</span> 일상적 경동맥 영상.</p></td>
+      <td><span class="chip aha">2a B-NR</span> 마지막 사건 후 ≥3개월 연기. 6개월 넘게 미뤄도 추가 보호는 없어 보인다.</td></tr>
+     <tr><th scope="row">빈혈: 수술 전에 찾고 고친다</th>
+      <td><p><span class="chip esc">I B</span> 중등도·고위험 NCS 전 Hb 측정. <span class="chip esc">I A</span> 수혈을 줄이려 수술 전 빈혈 치료. <span class="chip esc">IIa A</span> 대량 출혈에 tranexamic acid.</p><p>절대적 철결핍: ferritin &lt;30 ng/mL.</p></td>
+      <td><p><span class="chip aha">2a B-R</span> 철결핍 빈혈: 수술 전 경구·IV 철. <span class="chip aha">2a A</span> 출혈 예상 시 tranexamic acid.</p><p>철결핍: ferritin &lt;100 ng/mL.</p></td></tr>
+     <tr><th scope="row">만성 콩팥병</th>
+      <td><span class="chip esc">I C</span> 위험인자(나이 &gt;65, BMI &gt;30, 당뇨, 고혈압, 이상지질혈증, CVD, 흡연) + 중등도·고위험 NCS: 크레아티닌·GFR 선별. <span class="chip esc">IIa C</span> eGFR 45–59면 cystatin C. GFR &lt;60은 MACE와 연관.</td>
+      <td>크레아티닌 &gt;2 mg/dL은 RCRI 요소. 신장·간 이식 후보는 표적 CAD 선별이 일상 선별과 결과가 비슷.</td></tr>
+     <tr><th scope="row">비만·OSA·비만저환기</th>
+      <td><span class="chip esc">I B</span> BMI가 아니라 심폐체력으로 위험 평가. <span class="chip esc">IIa C</span> 비만저환기 위험이 높으면 주요 예정 NCS 전 전문 평가 (OHS의 30–88%에 PH).</td>
+      <td><span class="chip aha">2a B-NR</span> 예정 NCS 전 STOP-Bang 등으로 OSA 선별. 수술 후 PAP 재개.</td></tr>
+     <tr><th scope="row">성인 선천심질환(ACHD)</th>
+      <td><span class="chip esc">I C</span> 중등도·고위험 수술 전 ACHD 전문의 협진. <span class="chip esc">I C</span> 중등도·고위험 예정 수술은 ACHD 경험 센터에서. NCS 사망 &gt;4%, PH·Eisenmenger에서 더 높다.</td>
+      <td><span class="chip aha">1 B-NR</span> 중간·elevated-risk 병변의 예정 NCS 전 ACHD 전문의 협진. ACHD 프로그램이 있는 센터 <span class="chip st">서술</span></td></tr>
+     <tr><th scope="row">말초동맥질환·AAA</th>
+      <td><span class="chip esc">I C</span> 운동능력 저하 또는 의미 있는 증상이 있을 때만 심장 평가. <span class="chip esc harm">III C</span> 예정 PAD·AAA 수술 전 일상적 심장 평가·조영·CPET. 큰 AAA(여성 &gt;5 cm, 남성 &gt;5.5 cm)는 비혈관 NCS 전 복구 평가.</td>
+      <td>혈관 수술 전 예방적 관상동맥 재개통은 CARP가 반대 근거 (관상동맥질환 탭).</td></tr>
+     <tr><th scope="row">COVID-19</th>
+      <td>완전히 회복할 때까지 예정 NCS 연기. 위험은 감염 후 7주(한 등록 연구) 또는 8주(다른 연구)까지 지속 <span class="chip st">서술</span> 권고표 없음.</td>
+      <td>—</td></tr>
+    </tbody>
+   </table></div>
+   <p class="small" style="margin-top:12px"><b>수술 중 저혈압 하한.</b> ESC 2022: 기저치보다 MAP 20% 넘는 하락 또는 MAP &lt;60–70 mm Hg가 10분 이상 지속되는 것을 피한다 <span class="chip esc">I B</span><br>ACC/AHA 2024: MAP ≥60–65 또는 SBP ≥90 mm Hg 유지 <span class="chip aha">1 B-NR</span></p>
+   <p class="src">출처: ESC 2022 §5.5 (권고표 16–18), §6.5 (권고표 24), §6.7, §6.8–6.15 (권고표 27–32), Table 4B; ACC/AHA 2024 §6.2, §6.3.3, §6.7–6.8, §7.8, §8.</p>
+   <div class="more"><b>더 보기</b><a href="medications.html">항고혈압제·혈당강하제 주술기 관리</a><a href="risk-assessment.html">단계별 위험평가</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="cross">
+ <div class="wrap">
+  <h2>질환 간 충돌</h2>
+  <p>한 질환에서 옳은 선택이 다른 질환에서는 틀립니다. 질환이 겹친 환자에게 하나의 마취·혈관작용제 프로토콜을 쓰기 전에 확인하십시오.</p>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>쟁점</th><th>한쪽</th><th>다른 쪽</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Phenylephrine</th><td>폐쇄성 HCM: 수액 후 β작용제보다 α작용제(phenylephrine, vasopressin) (ACC/AHA 2024)</td><td>PH: 피한다, 폐혈관 수축과 PVR 상승 (AHA 2023; Berger 2026은 “고용량”). 둘 다 있으면 vasopressin 또는 norepinephrine과 명시적 계획</td></tr>
+    <tr><th scope="row">Ketamine</th><td>만성 심낭삼출·교착: 첫 선택 (ESC 2022)</td><td>성인 PH: 대개 피한다, PVR 상승 (AHA 2023). Minai 2013은 소아 선천심질환 자료로 “PVR 감소”</td></tr>
+    <tr><th scope="row">SpO2 목표</th><td>ILD: 88–92% (Berger 2026)</td><td>PH: &gt;92% (AHA 2023). ILD-PH에서는 해결되지 않았다</td></tr>
+    <tr><th scope="row">SGLT2 억제제 중단</th><td>≥3일, <span class="chip esc">IIa C</span> (ESC 2022)</td><td>3–4일, <span class="chip aha">1 C-LD</span> (ACC/AHA 2024)</td></tr>
+    <tr><th scope="row">무증상 중증 AS, 위험 높은 수술</th><td>AVR 고려, <span class="chip esc">IIa C</span> (ESC 2014·2022)</td><td>저위험 수술만 진행, <span class="chip aha">2a C-LD</span> (ACC/AHA 2024); 2014 ACC/AHA는 감시 하 elevated-risk 수술 <span class="chip aha">IIa B</span></td></tr>
+   </tbody>
+  </table></div>
+  <p class="src">출처: 각 탭의 출처와 같음. 위키 「Specific Conditions」 색인의 알려진 충돌 목록.</p>
+ </div>
+</section>
+
+<section class="band" id="gaps">
+ <div class="wrap">
+  <h2>근거 공백</h2>
+  <ul class="plain">
+   <li><b>PH:</b> AHA 성명서와 Berger가 모두 기대는 ISHLT 2022 합의문(주술기 PH·우심부전)과 Price 2021 BJA 합의문이 위키에 없다. 2군·3군 PH의 수술 자료는 AHA 스스로 부족하다고 인정한다. AHA가 PH 분류별로 짝지은 위험 도구(REVEAL 2.0, RCRI, ARISCAT 등)는 PH 비심장 수술에서 검증되지 않았다.</li>
+   <li><b>ILD:</b> 서술적 리뷰 한 편에 기대며, 일차 코호트(Takao 2019, Choi 2014)는 위키에 없다. 자료 대부분이 폐암 절제·폐생검 코호트에서 나왔다.</li>
+   <li><b>지침이 넘겨준 문서:</b> ESC 2022의 심장종양학, ACHD, HCM 지침이 위키에 없다. 심낭 질환은 ESC의 IIa·IIb 두 줄 외에 등급 있는 근거가 없다.</li>
+   <li><b>원문 안의 불일치:</b> ESC 2022 Figure 13과 권고표 21은 무증상 중증 AS에서 다르게 읽히고, ACC/AHA 2024 Figure 4는 S-ICD의 빈맥 치료 중단을 Class 1 색으로, 권고표는 2a C-LD로 적는다. 이 페이지는 둘 다 보여 준다.</li>
+   <li><b>일차 임상시험</b>(CARP 등)은 지침과 리뷰를 통해서만 알려져 있다.</li>
+   <li><b>한국 자료:</b> 한국심초음파학회의 2026 수술 전 심초음파 지침이 나왔다. 판막질환, 심근병증, LVEF &lt;50%, 국소 벽운동 이상, PASP &gt;50 mmHg, 심낭삼출에 대한 KSE 권고는 <a href="preop-echo.html#find">수술 전 심초음파</a> 페이지에 있다. 주술기 관리 전반을 다루는 한국 지침과 수술 전 검사의 급여 자료는 위키에 없고, PREOP-ECHO 결과도 아직 없다.</li>
+  </ul>
+ </div>
+</section>
+
+<footer class="band" id="refs">
+ <div class="wrap">
+  <h3>출처</h3>
+  <ol>
+   <li>Halvorsen S, Mehilli J, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <i>Eur Heart J</i> 2022;43:3826-924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
+   <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. <i>Circulation</i> 2024;150:e351-e442. <a href="https://doi.org/10.1161/CIR.0000000000001285">doi:10.1161/CIR.0000000000001285</a></li>
+   <li>Rajagopal S, Ruetzler K, Ghadimi K, et al. Evaluation and Management of Pulmonary Hypertension in Noncardiac Surgery: A Scientific Statement From the American Heart Association. <i>Circulation</i> 2023;147:1317-1343. <a href="https://doi.org/10.1161/CIR.0000000000001136">doi:10.1161/CIR.0000000000001136</a> (과학적 성명서, 권고 등급 없음)</li>
+   <li>Minai OA, Yared J-P, Kaw R, Subramaniam K, Hill NS. Perioperative Risk and Management in Patients With Pulmonary Hypertension. <i>Chest</i> 2013;144:329-340. <a href="https://doi.org/10.1378/chest.12-1752">doi:10.1378/chest.12-1752</a></li>
+   <li>Berger K, Braverman G, Siltumens A, Gordon J, Kaner R. Care of the Patient with Interstitial Lung Disease Perioperatively. <i>Curr Rheumatol Rep</i> 2026;28:14. <a href="https://doi.org/10.1007/s11926-026-01223-1">doi:10.1007/s11926-026-01223-1</a></li>
+   <li>Praz F, Borger MA, et al. 2025 ESC/EACTS Guidelines for the management of valvular heart disease. <i>Eur Heart J</i> 2025;00:1-102. <a href="https://doi.org/10.1093/eurheartj/ehaf194">doi:10.1093/eurheartj/ehaf194</a></li>
+   <li>Kristensen SD, Knuuti J, Saraste A, et al. 2014 ESC/ESA Guidelines on non-cardiac surgery: cardiovascular assessment and management. <i>Eur Heart J</i> 2014;35:2383-2431. <a href="https://doi.org/10.1093/eurheartj/ehu282">doi:10.1093/eurheartj/ehu282</a></li>
+   <li>Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA Guideline on Perioperative Cardiovascular Evaluation and Management of Patients Undergoing Noncardiac Surgery. <i>J Am Coll Cardiol</i> 2014;64:e77-137. <a href="https://doi.org/10.1016/j.jacc.2014.07.944">doi:10.1016/j.jacc.2014.07.944</a></li>
+  </ol>
+  <p class="small">CARP, van Diepen, Lerman, Livhits, Smilowitz 2019, Meyer 2013, Price 2021, Takao 2019 등의 수치는 위 지침·성명서·리뷰에서 재인용했다.</p>
+  <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
+ </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rv=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+const ch=(k,t,h)=>'<span class="chip '+k+(h?' harm':'')+'">'+t+'</span>';
+const ST='<span class="chip st">성명서</span>';
+const li=a=>a.map(x=>'<li>'+x+'</li>').join('');
+
+/* ---------- tabs ---------- */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function selTab(t,focus){
+ tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on});
+ if(focus)t.focus();
+}
+tabs.forEach((b,i)=>{
+ b.addEventListener('click',()=>{selTab(b);history.replaceState(null,'','#'+b.getAttribute('aria-controls'))});
+ b.addEventListener('keydown',e=>{
+  let j=null;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')j=(i+1)%tabs.length;
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')j=(i-1+tabs.length)%tabs.length;
+  else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+  if(j!==null){e.preventDefault();selTab(tabs[j],true);history.replaceState(null,'','#'+tabs[j].getAttribute('aria-controls'))}
+ });
+});
+function fromHash(){
+ const id=location.hash.slice(1);const t=tabs.find(b=>b.getAttribute('aria-controls')===id);
+ if(t){selTab(t);$('cond').scrollIntoView()}
+}
+document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',e=>{
+ const t=tabs.find(b=>b.getAttribute('aria-controls')===a.dataset.tab);
+ if(t){e.preventDefault();selTab(t,true);history.replaceState(null,'','#'+a.dataset.tab);$('cond').scrollIntoView()}
+}));
+window.addEventListener('hashchange',fromHash);
+
+/* ---------- AS tool ---------- */
+function asRun(){
+ const sym=rv('as-sym')==='y',low=rv('as-ef')==='low',nr=rv('as-nr'),vr=rv('as-vr'),tm=rv('as-tm');
+ const elev=nr!=='low';
+ const E={k:'',v:'',l:[]},A={k:'',v:'',l:[]};
+ /* ESC 2022: Figure 13 + Recommendation Table 21 */
+ if(sym){
+  if(nr==='low'){
+   if(vr==='low'){E.k='other';E.v='개별 결정';E.l.push('증상 있음 + 저위험 NCS + 판막 시술 위험 낮음: NCS 전 판막 시술이 필요한지 개별 결정 (Figure 13)')}
+   else{E.k='go';E.v='추가 시술 없이 NCS';E.l.push('증상 있음 + 저위험 NCS + 판막 시술 위험 높음: 추가 시술 없이 NCS (Figure 13)')}
+  }else if(vr==='low'){
+   E.k='first';E.v='AVR 먼저';
+   E.l.push('증상 있는 중증 AS + 예정 중등도·고위험 NCS: AVR (SAVR 또는 TAVI), Heart Team 결정 '+ch('esc','I C'));
+   if(tm==='ts')E.l.push('시간 민감 NCS: TAVI가 합리적 선택 (서술). TAVI·SAVR가 불가능하면 확정 치료로 가는 가교로 BAV '+ch('esc','IIb C'));
+  }else{
+   E.k='other';E.v='BAV 가교 또는 엄격한 감시';
+   E.l.push('판막 시술 위험 높음: 가능하면 NCS 전 BAV, 아니면 엄격한 감시 하 NCS '+ch('esc','IIb C'));
+  }
+ }else{
+  if(nr!=='high'){
+   E.k='go';E.v='추가 시술 없이 NCS';
+   E.l.push('무증상 + 저·중등도 위험 NCS: 추가 시술 없이 NCS (Figure 13)');
+   if(!low)E.l.push('정상 LVEF의 무증상 중증 AS는 저·중등도 위험 NCS를 안전하게 받을 수 있다. 큰 체액 이동이 예상되면 예외 (서술)');
+  }else if(low){
+   if(vr==='low'){E.k='first';E.v='AVR 고려';E.l.push('무증상 + LVEF &lt;50% + 고위험 NCS: Heart Team 논의 후 AVR (SAVR 또는 TAVI) '+ch('esc','IIa C'))}
+   else{E.k='other';E.v='BAV 가교 또는 엄격한 감시';E.l.push('판막 시술 위험 높음: 가능하면 NCS 전 BAV, 아니면 엄격한 감시 하 NCS, Figure 13 '+ch('esc','IIb'))}
+  }else{
+   E.k='conflict';E.v='권고표와 그림이 다르다';
+   E.l.push('권고표 21: 무증상 중증 AS + 예정 고위험 NCS → Heart Team 논의 후 AVR 고려, LVEF 조건 없음 '+ch('esc','IIa C'));
+   E.l.push('Figure 13: 무증상 환자는 LVEF &lt;50%일 때만 AVR 상자(IIa)로 가고, LVEF ≥50%면 “추가 시술 없이 NCS”로 간다');
+   if(vr==='high')E.l.push('판막 시술 위험이 높으면 Figure 13의 고위험 경로는 BAV 또는 엄격한 감시 '+ch('esc','IIb'));
+  }
+  if(nr==='high'&&tm==='ts')E.l.push('권고표 21의 IIa C는 “예정(elective)” 고위험 NCS를 대상으로 한다');
+ }
+ /* ACC/AHA 2024: Figure 2 + Section 6.4.1 */
+ if(sym||low){
+  const why=sym?'증상 있는 중증 AS':'무증상이지만 LVEF &lt;50% (증상 있는 경우와 같은 경로)';
+  if(vr==='low'){
+   if(elev){
+    A.k='first';A.v='AVR 평가 먼저';
+    A.l.push(why+' → AVR 후보: 예정 elevated-risk NCS 전 AVR 평가, TAVI와 SAVR는 팀이 고른다 (Figure 2) '+ch('aha','1 C-LD'));
+    if(tm==='ts')A.l.push('급한 elevated-risk NCS라면 BAV 가교를 고려할 수 있다 (서술, 결과 자료가 상충)');
+   }else{
+    A.k='other';A.v='중재 필요성 평가 후 결정';
+    A.l.push('중증 AS는 예정 NCS 전 판막 중재 필요성을 평가 '+ch('aha','1 C-LD'));A.l.push('Figure 2의 AVR 상자는 “예정 elevated-risk NCS 전”으로 적혀 있다');
+    A.l.push('무증상·정상 LV 수축기능 환자에게만 해당하는 저위험 NCS 진행 권고는 이 경로에 적용되지 않는다');
+   }
+  }else{
+   A.k='other';A.v='대안 또는 공유 의사결정';
+   A.l.push(why+' → AVR 후보 아님: 비수술적 관리, 최소침습 대안, NCS 전 BAV, 완화의료, 또는 공유 의사결정 후 진행 (Figure 2)');
+  }
+ }else if(!elev){
+  A.k='go';A.v='저위험 NCS 진행';
+  A.l.push('무증상 + LVEF ≥50% + 1년 내 심초음파: 예정 저위험 NCS 진행이 합리적 '+ch('aha','2a C-LD'));
+ }else if(tm==='el'){
+  if(vr==='low'){A.k='first';A.v='AVR 평가 먼저';A.l.push('무증상 + LVEF ≥50% + elevated-risk NCS, 미룰 수 있음 → AVR 후보: AVR 평가 (Figure 2) '+ch('aha','1 C-LD'))}
+  else{A.k='other';A.v='대안 또는 공유 의사결정';A.l.push('미룰 수 있으나 AVR 후보 아님: 비수술적 관리, NCS 전 BAV, 완화의료, 또는 공유 의사결정 후 진행 (Figure 2)')}
+ }else{
+  A.k='other';A.v='팀 기반 결정';
+  A.l.push('무증상 + LVEF ≥50% + elevated-risk NCS를 미룰 수 없음: 진행 방법을 팀 기반·환자 중심으로 결정 (Figure 2)');
+ }
+ let cls='',g;
+ if(E.k==='conflict')g='ESC 안에서 권고표와 그림이 갈린다';
+ else if(E.k===A.k){if(E.k==='first'){cls='hi';g='두 지침 모두: 판막 먼저'}else if(E.k==='go'){cls='ok';g='두 지침 모두: 판막 시술 없이 진행'}else g='두 지침 모두: 사례별 판단 (가교·대안 포함)'}
+ else g='두 지침이 갈린다';
+ const o=$('as-out');o.className='out'+(cls?' '+cls:'');
+ o.innerHTML='<div class="g">'+g+'</div><p class="sum"><b>ESC 2022:</b> '+E.v+'<br><b>ACC/AHA 2024:</b> '+A.v+'</p><p class="mini" style="margin:0">근거는 아래 두 칸. 최종 결정은 Heart Team.</p>';
+ $('as-esc').innerHTML=li(E.l);$('as-aha').innerHTML=li(A.l);
+}
+$('as-f').addEventListener('change',asRun);
+
+/* ---------- CIED tool ---------- */
+function dvRun(){
+ const d=rv('dv-d'),emi=rv('dv-e')==='y';
+ const s=d==='sicd';
+ document.querySelectorAll('input[name="dv-p"]').forEach(x=>x.disabled=s);
+ $('dv-pnote').hidden=!s;
+ $('dv-el1').textContent=s?'서혜부 위':'배꼽 위';
+ $('dv-el0').textContent=s?'서혜부 아래 또는 없음':'배꼽 아래 또는 없음';
+ const dep=!s&&rv('dv-p')==='y';
+ const A=[],E=[];let lv='ok',g='',act='';let reprog=false,tachyOff=false;
+ if(d==='pm'){
+  if(!emi){g='재프로그래밍 불필요, 자석 비치';act='재프로그래밍 불필요, 자석을 준비 '+ch('aha','1')}
+  else if(dep){lv='act';g='자석 또는 비동기 모드로 재프로그래밍';act='조율 의존 + 배꼽 위 EMI: 자석 또는 비동기 모드로 재프로그래밍 '+ch('aha','1 B-NR');reprog=true}
+  else{g='재프로그래밍 불필요, 자석 비치';act='조율 의존 아님 + 배꼽 위 EMI: 재프로그래밍 불필요, 자석 준비, rate response 비활성화 고려 '+ch('aha','1')}
+ }else if(d==='icd'){
+  if(!emi){g='재프로그래밍 불필요, 자석 비치';act='재프로그래밍 불필요, 자석을 준비 '+ch('aha','1')}
+  else if(dep){lv='hi';g='재프로그래밍: 비동기 조율 + 빈맥 치료 끄기';act='조율 의존 ICD + 배꼽 위 EMI: 비동기 조율로 재프로그래밍하고 빈맥 치료를 끈다 '+ch('aha','1 B-NR');A.push('자석으로는 ICD를 비동기 조율로 바꿀 수 없다');reprog=true;tachyOff=true}
+  else{lv='act';g='자석 또는 재프로그래밍으로 빈맥 치료 억제';act='조율 의존 아님 + 배꼽 위 EMI: 자석 또는 재프로그래밍으로 빈맥 치료 억제 '+ch('aha','1 B-NR');reprog=true;tachyOff=true}
+ }else if(d==='lpm'){
+  if(emi&&dep){lv='hi';g='비동기 모드로 재프로그래밍';act='무선 심박조율기, 조율 의존 + 배꼽 위 EMI: 비동기 모드로 재프로그래밍 '+ch('aha','1 C-LD');A.push('무선 심박조율기는 자석 반응이 없다');reprog=true}
+  else{g='중재 불필요';act='중재 불필요 (Figure 4). 자석으로는 비동기 조율이 되지 않는다'}
+ }else{
+  if(emi){lv='act';g='빈맥 치료 일시 중단: 재프로그래밍 또는 자석';act='S-ICD + 서혜부 위 EMI: 재프로그래밍 또는 자석으로 빈맥 치료를 일시 중단하는 것이 합리적 (권고표) '+ch('aha','2a C-LD');A.push('Figure 4는 같은 상황(“program therapies off”)을 Class 1 색으로 표시한다. 권고표와 그림의 등급이 다르다');reprog=true;tachyOff=true;
+   A.push('자석을 대면 R파 동기 신호음. 신호음이 안 들리거나, 앙와위가 아니거나, 횡격막 위 EMI가 크면 재프로그래밍')}
+  else{g='중재 불필요, 자석 비치';act='중재 불필요, 자석을 준비 (Figure 4) '+ch('aha','1')}
+ }
+ A.unshift(act);
+ A.push('EMI가 예상되는 예정 수술: 기기 종류·제조사·모델을 담은 관리 계획 '+ch('aha','1 B-NR'));
+ if(reprog)A.push('재프로그래밍했거나 빈맥 치료를 껐다면 수술 후 퇴원 전 기능 복구 '+ch('aha','1 B-NR'));
+ if(tachyOff)A.push('빈맥 치료가 꺼져 있는 동안 체외 조율·제세동 패드 부착');
+ A.push('점검 주기: 심박조율기 12개월, ICD 6개월');
+ /* ESC */
+ const hiRisk=(d==='icd'||d==='sicd'||dep);
+ E.push('점검: 심박조율기 12개월, ICD 6개월 이내 (원격 감시 인정)');
+ if(hiRisk&&emi)E.push('고위험 기기(ICD 또는 조율 의존) + EMI 가능성 높음: 수술 직전 점검·재프로그래밍 '+ch('esc','IIa C'));
+ if(hiRisk)E.push('고위험(조율 의존 또는 ICD)이거나 흉부 접근이 어려우면 수술 전 경피 조율·제세동 패드 부착 '+ch('esc','I C'));
+ if(tachyOff)E.push('ICD를 일시 비활성화하면 연속 ECG 감시와 부정맥 치료에 숙련된 인력 '+ch('esc','I C'));
+ if(d==='icd'||d==='sicd')E.push('ICD 비활성화는 자석을 선호: 프로그래머 방식은 재활성화 누락 위험 (서술)');
+ if(d==='pm'&&dep&&emi)E.push('자석 반응은 Medtronic, Sorin/LivaNova/MicroPort를 제외한 최신 기기에서 프로그램 가능 → 자석이 만능이 아니다. 비동기 조율은 R-on-T → VT/VF 위험 (서술)');
+ if(d==='lpm')E.push('Hall 센서·리드 스위치가 없어 자석으로 비동기 조율 불가 → 조율 의존이면 비감지 모드로 재프로그래밍 (서술)');
+ if(d==='sicd')E.push('흉부 수술·흉골절개: 외과의가 전극 경로를 알아야 한다 (서술)');
+ if(reprog)E.push('재프로그래밍한 모든 CIED: 수술 후 가능한 한 빨리 재점검 '+ch('esc','I C'));
+ if(emi)E.push('EMI 최소화: 양극 소작, 5초 미만 짧은 사용, 최저 유효 에너지, 펜을 기기에서 15 cm 넘게; 단극이면 수술 부위가 기기와 귀환 패드 사이에 오도록');
+ const o=$('dv-out');o.className='out'+(lv==='hi'?' hi':lv==='ok'?' ok':'');
+ o.innerHTML='<div class="g">'+g+'</div><p class="sum"><b>ACC/AHA 2024:</b> '+act+'</p>';
+ $('dv-aha').innerHTML=li(A);$('dv-esc').innerHTML=li(E);
+}
+$('dv-f').addEventListener('change',dvRun);
+
+/* ---------- PH tool ---------- */
+function num(id){const v=parseFloat($(id).value);return isFinite(v)&&v>=0?v:NaN}
+function phRun(){
+ const g=rv('ph-g'),nr=rv('ph-nr'),tm=rv('ph-tm');const elev=nr!=='low';
+ const mp=num('ph-mpap'),pv=num('ph-pvr');
+ const rvlv=$('ph-rvlv').checked,rvmod=$('ph-rvmod').checked,pre=$('ph-pre').checked;
+ const rhf=$('ph-rhf').checked,rx=$('ph-rx').checked,hr=$('ph-p-hr').checked,osa=$('ph-p-osa').checked;
+ const crit=[];
+ if(mp>40)crit.push('mPAP '+mp+' &gt; 40 mm Hg');
+ if(pv>5)crit.push('PVR '+pv+' &gt; 5 WU');
+ if(rvlv)crit.push('RV/LV 이완기 직경비 &gt;0.8');
+ if(rvmod)crit.push('중등도 이상 RV 기능부전');
+ const sev=crit.length>0;
+ const rvd=$('ph-t-dys').checked||rvmod;
+ const tteL=[['ph-t-dil','RV 확장'],['ph-t-tr','TR &gt;2.8 m/s'],['ph-t-sep','중격 편평화'],['ph-t-ra','RA 확대'],['ph-t-eff','심낭 삼출']].filter(x=>$(x[0]).checked).map(x=>x[1]);
+ if(rvd)tteL.splice(1,0,'RV 기능부전');
+ const pat=[];
+ if(g==='1')pat.push('PAH(1군)');
+ if(hr)pat.push('PAH 위험평가상 중간·고위험 소견');
+ if(rvd)pat.push('RV 기능부전');
+ if(osa)pat.push('OSA');
+ if($('ph-p-ex').checked)pat.push('낮은 운동능력');
+ if($('ph-p-asa').checked)pat.push('ASA ≥2');
+ const proc=[];
+ if(tm==='em')proc.push('응급 수술');
+ if(elev)proc.push('중등도·고위험 수술');
+ if($('ph-long').checked)proc.push('수술 &gt;3시간');
+ let cls='',hd,sub;
+ if(rhf){cls='hi';hd='급성 우심부전: 수술보다 혈역학 최적화가 먼저';sub='AHA 2023 성명서: 급성 우심부전이면 어떤 비심장 수술이든 그 전에 내과적 혈역학 최적화. Minai 2013: RV 부전이 있으면 소수술 이상은 피한다.'}
+ else if(tm==='em'){cls='hi';hd='응급 수술: PH에서 가장 위험한 상황';sub='30일 사망 15–50% (Price 2021 리뷰, AHA 2023 인용). 전향적 PAH 조사(Meyer 2013)에서 사망 15% 대 비응급 2%. 응급에서는 PH 경험이 있는 마취과 의사가 주도한다 '+ST}
+ else if(sev&&nr==='high'){cls='hi';hd='중증 PH + 고위험 수술';sub='ESC 2022: 중증 PH에서는 고위험 NCS를 피하는 편이 낫다 (서술, 등급 없음). 진행한다면 ACC/AHA 2024의 2a 권고 두 가지가 적용된다.'}
+ else if(sev&&elev){hd='중증 PH + elevated-risk 수술: 전문센터와 침습적 감시';sub='ACC/AHA 2024의 2a C-LD 권고 두 가지가 적용된다.'}
+ else if(sev){hd='중증 PH: 위험 수정인자, 팀 기반 협진';sub='저위험 수술이라도 ACC/AHA 2024 Figure 1에서 위험 수정인자는 팀 기반 협진으로 이어진다.'}
+ else{hd='중증 기준 미충족: 위험이 낮다는 뜻은 아니다';sub='AHA 2023 성명서: PH에서는 저위험 수술도 MACE 위험이 늘어난다. 중간·고위험 PH는 경증보다 위험하다.'}
+ const L=[];
+ if(sev)L.push('<b>ACC/AHA 2024 중증 PH</b>: '+crit.join(', ')+'. Figure 1의 위험 수정인자 → 계산된 위험과 무관하게 수술 시기·검사를 팀 기반 협진으로 결정');
+ else L.push('ACC/AHA 2024 중증 PH 기준(mPAP &gt;40 mm Hg, PVR &gt;5 WU, 의미 있는 RV 기능부전) 미충족'+(isNaN(mp)&&isNaN(pv)?' (혈역학 값 미입력)':''));
+ if(sev&&elev){L.push('PH 전문센터 의뢰 또는 협진 '+ch('aha','2a C-LD'));L.push('침습적 혈역학 감시 '+ch('aha','2a C-LD'))}
+ if(pre&&elev)L.push('전모세혈관성 PH + elevated-risk NCS: 단시간 작용 흡입 폐혈관확장제(NO, 에어로졸 prostacyclin) '+ch('aha','2b C-EO'));
+ if(g==='1'&&sev)L.push('중증 PAH: 수술 후 최소 24시간 혈역학 감시 '+ch('esc','I C'));
+ if(rx){L.push('PAH 표적치료 유지 '+ch('esc','I C')+' '+ch('aha','1 C-LD'));L.push('수술 당일까지, 금식 중에도 아침 경구약 복용; IV prostacyclin 라인은 세척(flush)하지 않는다 '+ST)}
+ L.push('AHA 2023 위험인자 해당: 환자 '+pat.length+'/6'+(pat.length?' ('+pat.join(', ')+')':'')+', 수술 '+proc.length+'/3'+(proc.length?' ('+proc.join(', ')+')':'')+'. 개수에 기준값은 없다 '+ST);
+ if(g==='4')L.push('만성 폐혈전색전증은 비심장 수술의 고위험 소견이다 '+ST);
+ if(tteL.length)L.push('TTE 고위험 소견 '+tteL.length+'개 ('+tteL.join(', ')+') → 다학제 심폐 평가 '+ST);
+ if((sev||hr)&&tm==='el')L.push('중간·고위험 PH 환자의 예정 수술은 가능하면 PH 전문센터에서 '+ST);
+ if(osa)L.push('비만 + PH + OSA + 아편유사제는 수술 후 특히 위험한 조합 '+ST);
+ const route={
+  '1':'1군: PH 전문의 평가 → PAH 위험도구(REVEAL 2.0, ESC/ERS, COMPERA)로 계층화. 1군에는 PAH 표적치료로 폐부종이 생길 수 있는 PVOD/PCH가 포함된다',
+  '2':'2군: 심장 위험도구(2014 ACC/AHA, RCRI, VQI) → 중등도 이상이면 심장내과. PAH 표적치료의 역할이 없다 (SIOVAC: 판막 수술 후 PDE5 억제제가 해로웠다)',
+  '3':'3군: 폐 위험도구(ARISCAT, Arozullah, Gupta) → 중등도 이상이면 호흡기내과. <a href="#ild" data-tab="ild">간질성 폐질환 탭</a>',
+  '4':'4군: PH 전문의 평가와 PAH 위험도구, 그리고 <b>항응고 계획</b>. CTEPH는 가교가 필요할 수 있다',
+  '5':'5군: 혈액내과(림프증식성, 용혈) 또는 신장내과(CKD) 평가 → PH 전문의. 겸상적혈구 PH에서 PDE5 억제제는 통증 위기를 늘린다. <a href="../ph/ckd-ph.html">CKD와 폐고혈압</a>',
+  'u':'분류 미정: 1단계는 분류다. 분류가 병리, 위험도구, 협진과를 정한다'};
+ L.push(route[g]+' (AHA 2023 Figure 3) '+ST);
+ L.push('모든 PH 환자: 유도 전 제세동 패드, 침습적 동맥압 감시 '+ST);
+ const o=$('ph-out');o.className='out'+(cls?' '+cls:'');
+ o.innerHTML='<div class="g">'+hd+'</div><p class="sum">'+sub+'</p><ul>'+li(L)+'</ul><p class="mini" style="margin-bottom:0">'+ST+' 표시는 AHA 2023 과학적 성명서: 권고 등급 없음. 점수가 아니다.</p>';
+ o.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',e=>{const t=tabs.find(b=>b.getAttribute('aria-controls')===a.dataset.tab);if(t){e.preventDefault();selTab(t,true);history.replaceState(null,'','#'+a.dataset.tab);$('cond').scrollIntoView()}}));
+}
+$('ph-f').addEventListener('change',phRun);
+$('ph-f').addEventListener('input',phRun);
+
+asRun();dvRun();phRun();
+if(location.hash)fromHash();
+</script>
+<script>
+/* sticky section menu: sits under the site bar (when the bar is sticky) and marks the section in view */
+{
+ const nv=document.querySelector('nav.scroll'),sb=document.querySelector('.sitebar'),root=document.documentElement;
+ if(nv){
+  const sbh=()=>sb&&getComputedStyle(sb).position==='sticky'?sb.offsetHeight:0;
+  const bars=()=>{const a=sbh();root.style.setProperty('--sbh',a+'px');root.style.setProperty('--navh',nv.offsetHeight+'px');root.style.scrollPaddingTop=(a+nv.offsetHeight+8)+'px'};
+  const navRO=new ResizeObserver(bars);if(sb)navRO.observe(sb);navRO.observe(nv);addEventListener('resize',bars);bars();
+  const secs=[...nv.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);
+  let tick=0,last=null;
+  const spy=()=>{tick=0;const y=sbh()+nv.offsetHeight+24;let cur=null;for(const[a,sec]of secs)if(sec.getBoundingClientRect().top<=y)cur=a;
+   if(cur===last)return;last=cur;secs.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   if(cur)nv.scrollTo({left:cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});spy();
+ }
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle'), stored = null;
+  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ph-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

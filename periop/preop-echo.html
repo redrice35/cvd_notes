@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비심혈관 수술 전 심초음파 진료지침 (2026, KSE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
+ --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
+ --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
+ --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
+ --kse:light-dark(#0b6b61,#4cc4b3);--ksef:light-dark(#d5ece8,#14312d);
+ --red:light-dark(#b3192f,#ff6b7d);--redf:light-dark(#fbe0e4,#3d1820);
+ --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+h4{font-size:16px;font-weight:700}
+p,li{word-break:keep-all}
+p{margin:0 0 .8em}
+a{color:var(--esc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero)}
+.kicker{font:700 14px/1.2 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--acc);letter-spacing:.02em;margin-bottom:8px}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px;margin-top:20px}
+.fig{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.fig b{display:block;font:800 36px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:6px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;position:sticky;top:var(--sbh,0px);z-index:15;background:var(--bg)}
+nav.scroll::-webkit-scrollbar{display:none}
+@media(max-width:700px){header.sitebar{position:static}}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:2px 0;border-bottom:2px solid transparent}
+nav.scroll a[aria-current]{color:var(--acc);border-bottom-color:var(--acc)}
+nav.scroll a:hover{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,44px)}
+.tool{background:var(--card);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#0b6b6114,#00000060)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;width:max-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--esc);outline-offset:-3px}
+.q{font-weight:700;margin:14px 0 6px}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
+form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.checks{display:grid;gap:2px;margin:0 0 12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
+.tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* readouts */
+.out{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out.hi{border-color:var(--red);background:var(--redf)}
+.out.ok{border-color:var(--ok);background:var(--okf)}
+.out .g{font:800 22px/1.2 Archivo,"Noto Sans KR",sans-serif;margin-bottom:6px}
+.out ul{margin:0;padding-left:1.2em;font-size:16px}
+.out li{margin-bottom:.35em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pair>div{border-radius:12px;padding:12px 14px;border-top:4px solid}
+.pair .esc{border-color:var(--esc);background:var(--escf)}
+.pair .aha{border-color:var(--aha);background:var(--ahaf)}
+.pair .kse{border-color:var(--kse);background:var(--ksef)}
+.pair h4{margin-bottom:6px}
+/* chips */
+.chip{display:inline-block;font:700 12.5px/1.25 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.chip.esc{background:var(--escf);color:var(--esc)}
+.chip.aha{background:var(--ahaf);color:var(--aha)}
+.chip.kse{background:var(--ksef);color:var(--kse)}
+.chip.harm{background:var(--redf);color:var(--red)}
+.lg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-right:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);word-break:keep-all}
+thead th{font-size:14px;color:var(--mute);font-weight:700;vertical-align:bottom}
+th.esc{color:var(--esc)}th.aha{color:var(--aha)}th.kse{color:var(--kse)}
+.scrollx{overflow-x:auto}
+/* simple bars */
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bar i.esc{background:var(--esc)}.bar i.aha{background:var(--aha)}.bar i.mute{background:var(--mute)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+/* notes */
+.warn{background:var(--escf);border-radius:10px;padding:12px 16px;font-size:15px}
+.warn.kse{background:var(--ksef)}
+.callout{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+ul.plain,ol.plain{padding-left:1.25em;margin:.2em 0 .6em}
+ul.plain li,ol.plain li{margin-bottom:.35em}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{border-top:1px solid var(--line)}
+footer ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+footer li{margin-bottom:.4em}
+@media(max-width:600px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute);font-size:13px}
+ .stack th[scope=row]{padding-inline-start:0;font-size:15px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* page: preoperative echocardiography (KSE 2026, PREOP-ECHO) */
+[hidden]{display:none!important}
+.flow{list-style:none;margin:0;padding:0;counter-reset:none}
+.flow>li{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);transition:opacity .15s}
+.flow>li+li{margin-top:22px}
+.flow>li+li::before{content:"";position:absolute;left:26px;top:-23px;height:22px;border-left:2px solid var(--line)}
+.flow>li.on{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.flow>li.on+li.on::before{border-left-color:var(--acc)}
+.flow>li.off{opacity:.42}
+.flow>li.cur{outline:3px dashed var(--acc);outline-offset:3px}
+.flow .st{display:inline-block;min-width:1.7em;font:800 15px/1 Archivo,sans-serif;color:var(--acc)}
+.flow .fq{font-weight:700}
+.flow .fq small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.flow ul.gate{margin:6px 0 4px;padding-left:1.2em;font-size:15px}
+.fb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.ch{font:700 14.5px "Source Sans 3","Noto Sans KR",sans-serif;min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.ch:hover{background:var(--panel)}
+.ch[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flow>li.off .ch{pointer-events:none}
+.fx{margin-top:8px}
+.fx[hidden]{display:none}
+.end{display:inline-block;font:700 15px/1.3 "Source Sans 3","Noto Sans KR",sans-serif;border-radius:8px;padding:4px 10px}
+.end.go{background:var(--okf);color:var(--ok)}
+.end.tte{background:var(--escf);color:var(--esc)}
+.end.stop{background:var(--redf);color:var(--red)}
+.end.team{background:var(--accf);color:var(--acc)}
+.end.none{border:1px dashed var(--mute);color:var(--mute)}
+.anno{font-size:14px;color:var(--mute);border-left:3px dashed var(--aha);padding:2px 0 2px 10px;margin:8px 0 0}
+.anno b{color:var(--aha)}
+.fn-foot{font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.recs{list-style:none;margin:0;padding:0}
+.recs li{padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
+.recs li:first-child{border-top:0;padding-top:0}
+.recs .no{display:inline-block;min-width:2.6em;font-weight:700;color:var(--mute);font-size:13.5px}
+.out .recs li{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.resetrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.filt{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}
+.filt button{font:700 14px "Source Sans 3","Noto Sans KR",sans-serif;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#indT thead th:first-child{width:3.4em}
+#indT tbody th{color:var(--mute);font-weight:700;white-space:nowrap}
+.out ul.recs{padding-left:0}
+#indT tr[hidden]{display:none}
+.diff{font-weight:700;color:var(--aha)}
+.twoway{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:6px}
+.twoway>div{border-radius:12px;padding:12px 14px;border-top:4px solid;background:var(--card)}
+.twoway .fix{border-color:var(--red)}
+.twoway .go{border-color:var(--ok)}
+.twoway h4{margin-bottom:6px}
+.twoway ul{margin:0;padding-left:1.15em;font-size:15.5px}
+.twoway li{margin-bottom:.4em}
+[role=tabpanel][hidden]{display:none}
+.thr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:12px 0}
+.thr>div{background:var(--panel);border-radius:10px;padding:8px 12px;font-size:14.5px}
+.thr b{display:block;font:800 20px/1.2 Archivo,"Noto Sans KR",sans-serif;color:var(--ink)}
+.bars .bar{grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em}
+@media(max-width:600px){.bars .bar{grid-template-columns:minmax(0,1fr) 3.6em}.bars .bar i{grid-column:1/-1;grid-row:2}.bars .bar span{grid-row:1}.bars .bar em{grid-row:1}}
+.mt{margin-top:14px}
+#peOut .g{font-size:20px}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.pe-table td:nth-child(n+2){font-variant-numeric:tabular-nums}
+@media(min-width:901px){.flowside{position:sticky;top:calc(var(--sbh,0px) + var(--navh,0px) + 12px)}}
+</style>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">주술기 평가</span>
+  <nav class="sitetabs" aria-label="주술기 페이지">
+    <a href="index.html">개요</a>
+    <a href="risk-assessment.html">위험평가</a>
+    <a href="ai-ecg.html">AI 심전도</a>
+    <a href="preop-echo.html" aria-current="page">수술 전 심초음파</a>
+    <a href="conditions.html">질환별</a>
+    <a href="medications.html">약제</a>
+    <a href="myocardial-injury.html">심근손상</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">주술기 노트 · 한국 지침 · 심초음파</div>
+  <h1>비심혈관 수술 전 심초음파 진료지침 (2026, KSE)</h1>
+  <p class="lead">한국심초음파학회(KSE)가 2026년 9월 30일 발행한 「비심혈관 수술 전 심초음파 진료지침」은 두 질문에 답한다. 누구에게 수술 전 경흉부 심초음파(TTE)를 하는가, 그리고 TTE에서 이상이 나오면 무엇을 하는가. 권고 대부분은 ESC 2022와 ACC/AHA 2024에서 옮겨 왔고, 정형외과 수술, 심낭삼출, PASP 기준, 실혈량에 대한 내용은 KSE에만 있다. 이 페이지는 지침의 그림 2를 한 단계씩 따라가게 하고, 같은 질문을 무작위 배정으로 시험하는 국내 다기관 연구 PREOP-ECHO의 설계를 함께 보여 준다. PREOP-ECHO의 결과는 아직 발표되지 않았다.</p>
+  <div class="figs">
+   <div class="fig"><b>79</b>권고 — <span class="chip kse">I</span> 35 · <span class="chip kse">IIa</span> 31 · <span class="chip kse">IIb</span> 8 · <span class="chip kse harm">III</span> 5. 근거 수준 A는 하나도 없다 (B 28, C 51)</div>
+   <div class="fig"><b>6</b>TTE 소견별 처치 — 중증 판막증, 심근병증, LVEF &lt;50%, 국소 벽운동 이상, PASP &gt;50 mmHg, 중등도 이상 심낭삼출</div>
+   <div class="fig"><b>없음</b>NP 수치 기준 — KSE에는 BNP·NT-proBNP의 "상승" 기준값이 없다. ESC 2022는 NT-proBNP ≥125, ACC/AHA 2024는 ≥300 pg/mL</div>
+   <div class="fig"><b>4,514</b>PREOP-ECHO 계획 표본 — 22개 대학병원, RCT 2,330 + 전향 코호트 2,184. 결과 미발표</div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#flow">그림 2 따라가기</a><a href="#ind">TTE 적응증</a><a href="#recent">유효 기간</a><a href="#ortho">정형외과</a><a href="#find">소견별 처치</a><a href="#ch6">실혈·노쇠·설문</a><a href="#cmp">세 지침 비교</a><a href="#issues">원문의 문제</a><a href="#preop">PREOP-ECHO</a><a href="#refs">출처</a></nav>
+
+<section class="band" id="flow">
+ <div class="wrap">
+  <h2>그림 2 따라가기 — 안정시 TTE를 할 것인가</h2>
+  <p>KSE 그림 2(p. 38)를 상자 그대로 옮겨 그렸다. 위에서부터 각 상자의 답을 누르면 경로가 밝아지고, 끝에 닿으면 그 끝과 연결된 권고가 나온다(넓은 화면에서는 오른쪽, 좁은 화면에서는 그림 아래). 판정은 그림이 정한 끝을 그대로 보여 줄 뿐이며, 그림과 본문이 서로 다른 곳에는 주석을 달았다.</p>
+  <div class="resetrow"><button type="button" class="btn" id="flowReset">처음부터</button></div>
+  <div class="split">
+   <ol class="flow" id="flowList" aria-label="KSE 2026 그림 2, 안정시 경흉부 심초음파 검사 시행에 대한 지침 도식도">
+    <li id="n0" class="on"><span class="fq">비심혈관 수술 예정 환자</span></li>
+    <li data-q="d1"><div class="fq"><span class="st">①</span>응급 수술?</div>
+     <div class="fb" role="group" aria-label="응급 수술?"><button type="button" class="ch" data-v="y" aria-pressed="false">예</button><button type="button" class="ch" data-v="n" aria-pressed="false">아니오</button></div>
+     <div class="fx" data-x="y" hidden><span class="end go">→ 수술 진행</span></div>
+    </li>
+    <li data-q="d2"><div class="fq"><span class="st">②</span>급성/불안정 심장 상태?<small>급성 관상동맥 증후군, 비보상성 심부전 등</small></div>
+     <div class="fb" role="group" aria-label="급성/불안정 심장 상태?"><button type="button" class="ch" data-v="y" aria-pressed="false">예</button><button type="button" class="ch" data-v="n" aria-pressed="false">아니오</button></div>
+     <div class="fx" data-x="y" hidden><span class="end stop">→ 수술 연기 및 치료</span></div>
+    </li>
+    <li data-q="d3"><div class="fq"><span class="st">③</span>다음 중 하나라도 해당하는가?</div>
+     <ul class="gate"><li>새로운 호흡곤란, 새로운/악화된 심실 기능 장애 의심</li><li>중등도~중증 판막질환 의심 (또는 유의미한 새로운 심잡음)</li><li>이미 알려진 심부전/판막질환이 있으나 임상 변화가 있거나, 최근 평가되지 않음</li></ul>
+     <div class="fb" role="group" aria-label="세 항목 중 하나라도 해당?"><button type="button" class="ch" data-v="y" aria-pressed="false">예</button><button type="button" class="ch" data-v="n" aria-pressed="false">아니오</button></div>
+     <div class="fx" data-x="y" hidden><span class="end tte">→ TTE 시행</span></div>
+    </li>
+    <li data-q="d4"><div class="fq"><span class="st">④</span>심혈관 사건 수술 위험도 계산<small>계산 도구는 Ch 1의 RCRI 또는 NSQIP <span class="chip kse">IIa B</span> (#2)</small></div>
+     <div class="fb" role="group" aria-label="수술 위험도 계산 결과"><button type="button" class="ch" data-v="mod" aria-pressed="false">Risk modifier* 존재</button><button type="button" class="ch" data-v="hi" aria-pressed="false">Risk modifier 없음 · 계산된 수술 위험도 상승</button><button type="button" class="ch" data-v="lo" aria-pressed="false">Risk modifier 없음 · 계산된 수술 위험도 낮음</button></div>
+     <p class="fn-foot">*심한 폐동맥 고혈압, 고위험 선천성 심질환, 관상동맥 스텐트, CABG, 최근 뇌졸중, 심박동기, 노쇠 등 (그림 2 각주). 본문의 같은 목록에는 CABG와 "심한"이 없다.</p>
+     <div class="fx" data-x="mod" hidden><span class="end team">→ 수술 전후 집중 관리 (다학제 협진 트랙)</span></div>
+     <div class="fx" data-x="lo" hidden><span class="end go">→ 수술 진행</span><p class="anno"><b>본문은 다르다 (p. 37).</b> 본문은 위험 인자가 없는 환자를 "계산된 수술 위험도와 무관하게" 기능적 능력 평가로 보낸다. 본문을 따르면 다음 단계는 ⑤이다.</p></div>
+    </li>
+    <li data-q="d5"><div class="fq"><span class="st">⑤</span>기능적 능력 평가 (METs, DASI) — 불량/알 수 없음?<small>그림의 기준: DASI ≤ 3, METs &lt; 4</small></div>
+     <div class="fb" role="group" aria-label="기능적 능력 불량 또는 알 수 없음?"><button type="button" class="ch" data-v="y" aria-pressed="false">예 — 불량 또는 알 수 없음</button><button type="button" class="ch" data-v="n" aria-pressed="false">아니오 — 양호</button></div>
+     <p class="anno"><b>"DASI ≤ 3"은 오식으로 보인다.</b> DASI 점수 범위는 0–58.2이고 ESC 2022는 &lt;34, ACC/AHA 2024는 ≤34를 쓴다.</p>
+     <div class="fx" data-x="n" hidden><span class="end go">→ 수술 진행</span></div>
+    </li>
+    <li data-q="d6"><div class="fq"><span class="st">⑥</span>추가 검사가 수술 전후 관리에 영향을 미치는가?</div>
+     <div class="fb" role="group" aria-label="추가 검사가 관리에 영향?"><button type="button" class="ch" data-v="y" aria-pressed="false">예</button><button type="button" class="ch" data-v="n" aria-pressed="false">아니오</button></div>
+     <div class="fx" data-x="n" hidden><span class="end none">그림에 "아니오" 화살표가 없다</span></div>
+    </li>
+    <li data-q="d7"><div class="fq"><span class="st">⑦</span>생체표지자 검사 (BNP/NT-proBNP)</div>
+     <div class="fb" role="group" aria-label="생체표지자 결과"><button type="button" class="ch" data-v="norm" aria-pressed="false">정상</button><button type="button" class="ch" data-v="up" aria-pressed="false">상승</button></div>
+     <div class="fx" data-x="norm" hidden><span class="end go">→ 수술 진행</span></div>
+     <div class="fx" data-x="up" hidden><span class="end tte">→ TTE 시행</span></div>
+    </li>
+   </ol>
+   <div class="flowside">
+    <div class="out" id="flowOut" aria-live="polite"></div>
+    <div class="warn kse mt">
+     <b>ACC/AHA 2024 Figure 1과 다른 점.</b> 그림 2는 ACC/AHA의 골격을 따르지만 네 곳이 다르다.
+     <ul class="plain" style="margin-top:6px">
+      <li>TTE 적응증(③)을 위험 계산보다 <b>앞의 별도 관문</b>으로 뺐다. ACC/AHA에서는 같은 적응증이 risk-modifier 단계 안에 있다.</li>
+      <li>modifier 목록에서 <b>중증 판막질환이 빠졌다.</b> ③의 판막 관문이 그 역할을 한다.</li>
+      <li>바이오마커가 상승한 뒤의 출구가 <b>TTE 하나뿐이다.</b></li>
+      <li><b>NP 기준값이 없다.</b> ESC 2022는 NT-proBNP ≥125 / BNP ≥35 pg/mL, ACC/AHA 2024는 NT-proBNP ≥300 / BNP &gt;92 pg/mL를 쓴다.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <p class="src">출처: KSE 2026 Ch 3 §3, 그림 2 (p. 38)와 본문 (p. 37). ACC/AHA 2024 Figure 1과의 비교는 위키 기사 「KSE 2026 비심혈관 수술 전 심초음파 진료지침」.</p>
+ </div>
+</section>
+
+<section class="band alt" id="ind">
+ <div class="wrap">
+  <h2>수술 전 TTE 적응증 (Ch 3, 권고 #17–38)</h2>
+  <p>KSE의 안정시 TTE 권고 18개와 부하 심초음파 권고 4개다. 오른쪽 열은 각 권고가 옮겨 온 해외 지침의 등급이다. <span class="diff">주황 글씨</span>는 같은 문장인데 등급이 다른 곳이다. 권고 번호(#)는 원문에 없고, 문서 순서대로 붙인 번호다.</p>
+  <div class="filt" role="group" aria-label="적응증 거르기">
+   <button type="button" data-f="all" aria-pressed="true">전체</button>
+   <button type="button" data-f="hf" aria-pressed="false">증상 · 심부전 · 심근병증</button>
+   <button type="button" data-f="vhd" aria-pressed="false">판막 · 심잡음</button>
+   <button type="button" data-f="np" aria-pressed="false">기능적 능력 · NP</button>
+   <button type="button" data-f="stress" aria-pressed="false">부하 심초음파</button>
+   <button type="button" data-f="no" aria-pressed="false">하지 않는 것</button>
+  </div>
+  <div class="scrollx"><table class="stack" id="indT">
+   <thead><tr><th>#</th><th>상황</th><th class="kse">KSE 2026</th><th>출처 지침의 등급</th></tr></thead>
+   <tbody>
+    <tr data-g="hf"><th scope="row">#17</th><td>새로운 호흡곤란, 심부전 진찰 소견, 새로운·악화된 심실 기능 장애 의심</td><td><span class="chip kse">I B</span></td><td><span class="chip aha">1 B-NR</span> ACC/AHA</td></tr>
+    <tr data-g="hf"><th scope="row">#18</th><td>&lt;65세, 무증상이라도 유전성 심근병증 가족력</td><td><span class="chip kse">I C</span></td><td><span class="chip esc">I C</span> ESC</td></tr>
+    <tr data-g="vhd"><th scope="row">#19</th><td>새 심잡음 + CVD 증상·징후</td><td><span class="chip kse">I C</span></td><td><span class="chip esc">I C</span> ESC</td></tr>
+    <tr data-g="vhd"><th scope="row">#20</th><td>유의 병변을 시사하는 새 심잡음 + 고위험 NCS</td><td><span class="chip kse">I C</span></td><td><span class="chip esc">I C</span> ESC</td></tr>
+    <tr data-g="np"><th scope="row">#21</th><td>호흡곤란·말초 부종 + NT-proBNP/BNP 상승</td><td><span class="chip kse">I B</span></td><td><span class="chip esc">I C</span> ESC <span class="diff">— 등급이 다르다 (ESC Recommendation Table 4)</span></td></tr>
+    <tr data-g="np"><th scope="row">#22</th><td>기능적 능력 불량, 높은 NP, 또는 심잡음 + 고위험 수술</td><td><span class="chip kse">I B</span></td><td><span class="chip esc">I B</span> ESC. ESC에는 NT-proBNP ≥125 / BNP ≥35가 명시되어 있고 KSE에서는 빠졌다</td></tr>
+    <tr data-g="hf"><th scope="row">#23</th><td>기존 심부전 + 호흡곤란 악화·임상 변화</td><td><span class="chip kse">IIa C</span></td><td><span class="chip aha">2a C-LD</span> ACC/AHA</td></tr>
+    <tr data-g="vhd"><th scope="row">#24</th><td>새 심잡음, 다른 CVD 징후 없음 + 중등도·고위험 수술</td><td><span class="chip kse">IIa C</span></td><td><span class="chip esc">IIa C</span> ESC (ESC 권고표는 중등도 위험 수술만)</td></tr>
+    <tr data-g="hf"><th scope="row">#25</th><td>새로운 CVD 의심, 설명되지 않는 증상·징후 + 고위험 수술</td><td><span class="chip kse">IIa B</span></td><td><span class="chip esc">IIa B</span> ESC</td></tr>
+    <tr data-g="np"><th scope="row">#26</th><td>기능적 능력 불량, 비정상 ECG, 높은 NP 또는 임상 위험인자 ≥1 + <b>중등도 위험</b> 수술</td><td><span class="chip kse">IIb B</span></td><td><span class="chip esc">IIb B</span> ESC</td></tr>
+    <tr data-g="np"><th scope="row">#27</th><td>수술 지연을 피해야 할 때, 훈련된 전문가의 FOCUS로 정식 TTE를 대신</td><td><span class="chip kse">IIb B</span></td><td><span class="chip esc">IIb B</span> ESC. ACC/AHA는 "comprehensive TTE가 표준"</td></tr>
+    <tr data-g="no"><th scope="row">#28</th><td><b>무증상·임상적으로 안정된 환자의 일상적 LV 평가</b></td><td><span class="chip kse harm">III B</span></td><td><span class="chip esc harm">III C</span> ESC · <span class="chip aha harm">3: No Benefit B-NR</span> ACC/AHA <span class="diff">— 근거 수준이 다르다</span></td></tr>
+    <tr data-g="hf"><th scope="row">#29</th><td>심부전 의심·확인 + 고위험 NCS: 최근 검사가 없으면 TTE, 악화되면 수술 직전 재검, 수술 후 급성 악화 시 TTE</td><td><span class="chip kse">I B</span></td><td><span class="chip esc">I B</span> ESC</td></tr>
+    <tr data-g="hf"><th scope="row">#30</th><td>폐색성 HCM: 비대·폐색·이완기능 평가</td><td><span class="chip kse">I C</span></td><td>ESC 2022 §6.2.3</td></tr>
+    <tr data-g="vhd"><th scope="row">#31</th><td>판막질환 확인·의심 + 정규 중등도·고위험 NCS, 최근 평가 없음</td><td><span class="chip kse">I C</span></td><td><span class="chip esc">I C</span> ESC</td></tr>
+    <tr data-g="vhd"><th scope="row">#32</th><td>중등도·중증 AS 의심 + 위험도가 상승한(elevated-risk) 수술</td><td><span class="chip kse">I C</span></td><td><span class="chip aha">1 C-EO</span> ACC/AHA</td></tr>
+    <tr data-g="vhd"><th scope="row">#33</th><td>중등도·중증 판막 역류(만성 AR, MR) 의심 + 정규 NCS</td><td><span class="chip kse">I C</span></td><td><span class="chip aha">1 C-EO</span> ACC/AHA</td></tr>
+    <tr data-g="vhd"><th scope="row">#34</th><td>무증상 중등도·중증 AS, <b>1년 이내 TTE에서 LV 기능 정상</b> → 재검 없이 정규 저위험 NCS</td><td><span class="chip kse">IIa C</span></td><td><span class="chip aha">2a C-LD</span> ACC/AHA</td></tr>
+    <tr data-g="stress"><th scope="row">#35</th><td>CAD 가능성이나 임상 위험이 높음 + 고위험 NCS + &lt;4 METs → 부하 심초음파</td><td><span class="chip kse">I B</span></td><td><span class="chip esc">I B</span> ESC · <span class="chip aha">2b</span> ACC/AHA</td></tr>
+    <tr data-g="stress"><th scope="row">#36</th><td>PCI·CABG 후 무증상 + 고위험 NCS + &lt;4 METs</td><td><span class="chip kse">IIa C</span></td><td>ESC</td></tr>
+    <tr data-g="stress"><th scope="row">#37</th><td>임상 위험 ≥1 + 중등도 위험 NCS + &lt;4 METs, 관리가 바뀔 수 있을 때</td><td><span class="chip kse">IIb B</span></td><td>ESC</td></tr>
+    <tr data-g="stress no"><th scope="row">#38</th><td><b>일상적 부하 심초음파</b></td><td><span class="chip kse harm">III B</span></td><td><span class="chip esc harm">III C</span> ESC · <span class="chip aha harm">3: No Benefit B-R</span> ACC/AHA <span class="diff">— 근거 수준이 다르다</span></td></tr>
+   </tbody>
+  </table></div>
+  <p class="small mt">부하 심초음파의 근거로 든 DSE 예측인자: 4분절 이상의 허혈, 최대 예측 심박수 60%에서의 허혈 역치, 울혈성 심부전 병력. 응급 수술과 임상적으로 불안정한 환자에는 권고되지 않는다.</p>
+  <p class="src">출처: KSE 2026 Ch 3 §1–2 (pp. 31–36). 해외 등급은 ESC 2022 Recommendation Table 4, §4.5.1, §6.2.3과 ACC/AHA 2024 권고표.</p>
+ </div>
+</section>
+
+<section class="band" id="recent">
+ <div class="wrap">
+  <h2>이전 심초음파는 얼마나 오래 유효한가</h2>
+  <p>세 지침 모두 "최근 평가가 없으면"이라는 조건을 쓰지만, 기간을 숫자로 적은 곳은 몇 군데뿐이다. 빈칸은 해당 지침에서 그 상황의 기간을 찾지 못한 칸이다.</p>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>상황</th><th class="kse">KSE 2026</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">새 CVD 의심</th><td>"최근 <b>90일</b> 이내 추적 평가가 이루어지지 않은" 경우가 적절한 적응증 (본문)</td><td>같은 문장 (§4.5.1 본문)</td><td></td></tr>
+    <tr><th scope="row">심부전</th><td>"최근"에 시행되지 않았다면 TTE, 악화되면 수술 직전 재검 (#29). 기간 숫자는 없다</td><td>TTE <b>≤6개월</b>, 악화되면 재검</td><td></td></tr>
+    <tr><th scope="row">무증상 중등도·중증 AS</th><td><b>1년</b> 이내 TTE에서 LV 기능 정상 → 재검 없이 정규 저위험 NCS <span class="chip kse">IIa C</span> (#34)</td><td></td><td>KSE #34가 옮겨 온 권고 <span class="chip aha">2a C-LD</span></td></tr>
+    <tr><th scope="row">경도–중등도 판막질환</th><td>검사 후 <b>1년 이상</b> 지났으면 재평가 (Ch 5)</td><td>진단 후 <b>&gt;1년</b>이면 재평가</td><td>증상과 기능이 그대로면 <b>12개월</b> 이내 TTE 인정</td></tr>
+   </tbody>
+  </table></div>
+  <h3 class="mt">설문: 증상 변화가 없는 심부전·판막질환에서 이전 TTE를 인정할 최대 기간 (Q19, n = 400)</h3>
+  <div class="bars" role="img" aria-label="3개월 16.0%, 6개월 41.8%, 1년 35.5%, 수술 전 재평가 필요 6.8%">
+   <div class="bar"><span>3개월 이내</span><i style="width:16.0%"></i><em>16.0%</em></div>
+   <div class="bar"><span>6개월 이내</span><i style="width:41.8%"></i><em>41.8%</em></div>
+   <div class="bar"><span>1년 이내</span><i style="width:35.5%"></i><em>35.5%</em></div>
+   <div class="bar"><span>수술 전 재평가 필요</span><i class="mute" style="width:6.8%"></i><em>6.8%</em></div>
+  </div>
+  <p>PREOP-ECHO는 등록 전 <b>3개월</b> 이내에 TTE를 한 환자를 제외했다.</p>
+  <p class="src">출처: KSE 2026 Ch 3 본문, #29, #34, Ch 5 §1, 부록 설문 Q19; ESC 2022 §4.5.1; ACC/AHA 2024; PREOP-ECHO 프로토콜 Table 2.</p>
+ </div>
+</section>
+
+<section class="band alt" id="ortho">
+ <div class="wrap">
+  <h2>정형외과 수술 (Ch 4) — KSE에만 있는 장</h2>
+  <p>정형외과 수술 대부분은 30일 MACE 1–5%인 중등도 위험군이다. 이 장의 질문은 어떤 정형외과 수술을 <b>"고위험군에 준하여"</b> 평가할 것인가이다. #40–43에는 참고문헌 번호가 붙어 있지 않다.</p>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>수술</th><th>수치</th><th class="kse">KSE 권고</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">고관절 골절</th><td>1개월 내 심혈관 합병증 약 8%, 사망 약 4%, 1년 사망 16%. 골절 후 <b>24–48시간 이내 수술</b>이 권고되지만, 심초음파 등 평가 대기로 <b>18–35%가 지연</b>된다</td><td>심초음파 대기로 수술을 늦추지 않는다. 응급이면 훈련된 전문가의 <b>FOCUS로 신속 선별</b>(중증 판막질환, LV 기능 저하, 심낭삼출)을 고려 <span class="chip kse">IIb C</span> (#39)</td></tr>
+    <tr><th scope="row">인공관절 치환술</th><td>1개월 내 심장 합병증: 고관절 1.6%, 슬관절 1.0%. 수술 후 MI 0.8%, HF 3.1%</td><td><b>재치환술, 양측 동시 수술, 과다 실혈 예상</b> → 고위험군에 준하는 평가와 수술 중 모니터링 <span class="chip kse">IIa C</span> (#40)</td></tr>
+    <tr><th scope="row">광범위 척추 수술</th><td>심장 합병증 0.13–1.6% (수술 범위에 따라)</td><td>고령 + <b>장분절 유합, 전후방 동시 접근, 척추 변형 교정</b> → 고위험군에 준하는 평가 <span class="chip kse">IIa C</span> (#41). 본문은 LV 기능, 폐동맥압, 판막을 심초음파로 보는 것이 합리적이라고 쓴다</td></tr>
+    <tr><th scope="row">당뇨족 수술</th><td>무증상 CAD와 PAD가 흔하다. <b>하지 절단술은 고위험</b></td><td>무증상이라도 고위험군에 준하는 평가 <span class="chip kse">IIa C</span> (#42). 하지 절단술 등 고위험 당뇨족 수술 → <b>심초음파를 포함한</b> 포괄적 평가 <span class="chip kse">IIa C</span> (#43)</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small mt">고관절 골절의 FOCUS는 ESC 2022의 FoCUS <span class="chip esc">IIb B</span>(수술 지연을 피할 때 TTE 대안)와 같은 축이다. ACC/AHA 2024는 수술 전 분류에 FoCUS를 권하지 않고 comprehensive TTE를 표준으로 둔다.</p>
+  <p class="src">출처: KSE 2026 Ch 4 (pp. 41–47); ESC 2022 §4.5.1; ACC/AHA 2024.</p>
+ </div>
+</section>
+
+<section class="band" id="find">
+ <div class="wrap">
+  <h2>TTE에서 이상이 나왔을 때 (Ch 5, 권고 #44–79)</h2>
+  <p>KSE의 두 번째 질문이다. 여섯 소견별로 권고와 기준값을 모았다.</p>
+  <div class="tabs" role="tablist" aria-label="심초음파 소견">
+   <button type="button" role="tab" id="t-vhd" aria-controls="p-vhd" aria-selected="true">중증 판막증</button>
+   <button type="button" role="tab" id="t-cm" aria-controls="p-cm" aria-selected="false" tabindex="-1">심근병증</button>
+   <button type="button" role="tab" id="t-ef" aria-controls="p-ef" aria-selected="false" tabindex="-1">LVEF &lt;50%</button>
+   <button type="button" role="tab" id="t-rwma" aria-controls="p-rwma" aria-selected="false" tabindex="-1">국소 벽운동 이상</button>
+   <button type="button" role="tab" id="t-ph" aria-controls="p-ph" aria-selected="false" tabindex="-1">PASP &gt;50 mmHg</button>
+   <button type="button" role="tab" id="t-peri" aria-controls="p-peri" aria-selected="false" tabindex="-1">심낭삼출</button>
+  </div>
+
+  <div role="tabpanel" id="p-vhd" aria-labelledby="t-vhd">
+   <p>공통: 판막질환이 확인됐거나 의심되면 중등도·고위험 NCS 전에 임상 평가와 TTE <span class="chip kse">I C</span> (#44). 새로 발견된 유의 판막증은 Heart Team이 논의한다.</p>
+   <div class="seg" role="radiogroup" aria-label="판막 병변">
+    <input type="radio" name="les" id="les-as" value="as" checked><label for="les-as">AS</label>
+    <input type="radio" name="les" id="les-mr" value="mr"><label for="les-mr">MR</label>
+    <input type="radio" name="les" id="les-ar" value="ar"><label for="les-ar">AR</label>
+    <input type="radio" name="les" id="les-ms" value="ms"><label for="les-ms">MS</label>
+   </div>
+   <div class="twoway" data-les="as">
+    <div class="fix"><h4>판막을 먼저 치료</h4><ul>
+     <li>증상 있는 중증 AS + 중등도·고위험 계획 NCS → <b>AVR(SAVR 또는 TAVI) 선행</b> <span class="chip kse">I C</span> (#45)</li>
+     <li>무증상 중증 AS + 고위험 NCS → 다학제 논의 후 AVR 고려 <span class="chip kse">IIa C</span> (#46)</li>
+     <li>긴급 NCS이면 TAVI가 타당한 선택지다. BAV는 본문에서만 가교로 언급하고("국내 임상적 상황을 감안") 권고 행은 없다</li>
+    </ul></div>
+    <div class="go"><h4>그대로 수술 진행</h4><ul>
+     <li>무증상, LV 기능 정상, 저·중등도 위험, 체액 과부하 위험 없음 → 비교적 안전하다</li>
+     <li>1년 이내 TTE에서 LV 기능 정상 → 재검 없이 정규 저위험 NCS <span class="chip kse">IIa C</span> (#34)</li>
+    </ul></div>
+   </div>
+   <div class="twoway" data-les="mr" hidden>
+    <div class="fix"><h4>판막을 먼저 치료</h4><ul>
+     <li>중재가 필요한 역류 → NCS 전 판막 중재 <span class="chip kse">I C</span> (#48). 문구는 "고려해야 한다"(IIa 표현)인데 I로 인쇄되었다</li>
+     <li>중증 1차성 MR + 증상, 또는 <b>LVESD ≥40 mm</b>, 또는 <b>LVEF ≤60%</b> → 중재 고려 <span class="chip kse">IIa C</span> (#49)</li>
+     <li>중증 2차성 MR + GDMT(±CRT)에도 증상 → 선택적 중재 <span class="chip kse">IIa C</span> (#50). 수술이 어려우면 TEER</li>
+    </ul></div>
+    <div class="go"><h4>그대로 수술 진행</h4><ul>
+     <li>무증상 중등도·중증 MR + LV 기능 정상 + <b>PA압 &lt;50 mmHg</b> → 중재 없이 NCS <span class="chip kse">IIa C</span> (#51)</li>
+     <li>후부하 증가와 서맥을 피하고 전부하를 유지한다</li>
+    </ul></div>
+   </div>
+   <div class="twoway" data-les="ar" hidden>
+    <div class="fix"><h4>판막을 먼저 치료</h4><ul>
+     <li>증상 있는 중증 AR, 또는 <b>LVESD &gt;50 mm</b>, <b>LVESDi &gt;25 mm/m²</b>, <b>LVEF ≤50%</b> → NCS 전 판막 수술 <span class="chip kse">I C</span> (#52)</li>
+    </ul></div>
+    <div class="go"><h4>그대로 수술 진행</h4><ul>
+     <li>무증상 중등도·중증 AR + <b>LVEF &gt;55%</b> → 계획 NCS 진행 <span class="chip kse">IIa C</span> (#53)</li>
+     <li>서맥을 피한다</li>
+    </ul></div>
+    <p class="small" style="grid-column:1/-1;margin:0">LVEF 51–55%는 두 권고 어디에도 들지 않는다. 이 빈칸은 해외 지침에서 그대로 넘어온 것이다.</p>
+   </div>
+   <div class="twoway" data-les="ms" hidden>
+    <div class="fix"><h4>판막을 먼저 치료</h4><ul>
+     <li>중증 MS → 승모판 중재 필요성 평가 <span class="chip kse">I B</span> (#54)</li>
+     <li>중등도–중증 류마티스 MS + 증상 또는 <b>SPAP &gt;50 mmHg</b> → PMV 또는 수술 선행 <span class="chip kse">I C</span> (#55). 본문은 "고위험 NCS에 앞서", 권고는 "중등도 또는 고위험"이라 범위가 다르다</li>
+    </ul></div>
+    <div class="go"><h4>그대로 수술 진행</h4><ul>
+     <li>경도(MVA &gt;1.5 cm²), 또는 무증상 중등도–중증(MVA ≤1.5 cm²)이면서 SPAP &lt;50 mmHg → 비교적 안전하다</li>
+     <li>중재가 불가능하면 침습적 혈역학 모니터링 <span class="chip kse">IIa C</span> (#56)과 심박수 조절(β차단제, CCB, ivabradine, digoxin) <span class="chip kse">IIb C</span> (#57)</li>
+    </ul></div>
+   </div>
+   <p class="small mt">해외 지침과의 비교: <a href="conditions.html">질환별 고려사항</a>, 판막 자체의 중증도 기준: <a href="../vhd/aortic-stenosis.html">대동맥판 협착</a> · <a href="../vhd/mitral-regurgitation.html">승모판 역류</a>.</p>
+   <p class="src">출처: KSE 2026 Ch 5 §1, 권고표 pp. 49–56.</p>
+  </div>
+
+  <div role="tabpanel" id="p-cm" aria-labelledby="t-cm" hidden>
+   <ul class="recs">
+    <li><span class="no">#58</span>심근병증 + 심부전 의심·진단 + 중등도·고위험 NCS → 최근 평가가 없으면 TTE로 LV 기능 재평가(HCM은 LVOT 폐색 포함), NT-proBNP/BNP 측정 <span class="chip kse">I B</span></li>
+    <li><span class="no">#59</span>고위험 유전형, 부정맥·심부전 위험인자, 중증 LVOTO → 심근병증 전문팀이 있는 기관으로 의뢰 <span class="chip kse">I C</span></li>
+    <li><span class="no">#60</span>HCM에서 LVOTO를 악화시키는 요인(강심제, 빈맥, 전부하 감소)은 피한다 <span class="chip kse harm">III C</span></li>
+   </ul>
+   <div class="thr">
+    <div><b>60–65회/분</b>목표 심박수 (ESC 2022와 같다)</div>
+    <div><b>α-agonist</b>저혈압: 수액이 먼저, 승압제는 phenylephrine·vasopressin. β-agonist는 피한다</div>
+    <div><b>중립 체액 균형</b>장시간 금식과 탈수를 피하고 LVOTO 약물을 유지한다</div>
+    <div><b>약 36명/10만</b>국내 HCM 유병률(2017년 연령 보정), 증가 추세. 서구 추정치는 1/200–1/500</div>
+   </div>
+   <p class="src">출처: KSE 2026 Ch 5 §2, 권고표 p. 61. 국내 유병률은 KSE가 인용한 Moon 2020, Jang 2025.</p>
+  </div>
+
+  <div role="tabpanel" id="p-ef" aria-labelledby="t-ef" hidden>
+   <ul class="recs">
+    <li><span class="no">#61</span>새 호흡곤란, 심부전 진찰 소견, 새로운·악화된 심실 기능 장애 의심 → LV 기능 평가 <span class="chip kse">I B</span></li>
+    <li><span class="no">#62</span>LVEF &lt;50%이면 증상, 보상 상태, 동반 CVD, 수술 위험을 종합해 평가 <span class="chip kse">IIa C</span></li>
+    <li><span class="no">#63</span>보상된 심부전은 <b>SGLT2 억제제를 제외한</b> GDMT를 유지 <span class="chip kse">IIa C</span></li>
+    <li><span class="no">#64</span>비보상 심부전·혈역학 불안정 → 계획 수술 연기, 심부전 치료 최적화 <span class="chip kse">IIa C</span></li>
+    <li><span class="no">#65</span><b>SGLT2 억제제는 수술 3–4일 전 중단</b> <span class="chip kse">I C</span>. ACC/AHA 2024(3일, ertugliflozin 4일, Class 1)와 같고 ESC 2022(≥3일, <span class="chip esc">IIa C</span>)보다 강하다 → <a href="medications.html">주술기 약제</a></li>
+    <li><span class="no">#66</span>과다 수액과 과도한 체액 제한을 둘 다 피한다 <span class="chip kse">IIa C</span></li>
+   </ul>
+   <h3 class="mt">LVEF가 낮을수록 90일 사망 위험이 오른다</h3>
+   <p>KSE는 Lerman 연구의 수치를 "LVEF ≥50%에서 51%, … &lt;30%에서 135% 더 높은 사망률"로 쓰지만, 원자료(ACC/AHA 2024 Table 8)는 심부전이 없는 군과 비교한 <b>보정 교차비</b>다. 사망률이 그만큼 높다는 뜻이 아니라 odds가 그만큼 높다는 뜻이다.</p>
+   <div class="bars" role="img" aria-label="보정 교차비: LVEF 50% 이상 1.51, 40–49% 1.53, 30–39% 1.85, 30% 미만 2.35">
+    <div class="bar"><span>LVEF ≥50%</span><i style="width:64.3%"></i><em>1.51</em></div>
+    <div class="bar"><span>LVEF 40–49%</span><i style="width:65.1%"></i><em>1.53</em></div>
+    <div class="bar"><span>LVEF 30–39%</span><i style="width:78.7%"></i><em>1.85</em></div>
+    <div class="bar"><span>LVEF &lt;30%</span><i style="width:100%"></i><em>2.35</em></div>
+   </div>
+   <p class="small">막대 길이는 교차비 값에 비례한다(최댓값 2.35 = 100%). 기준(심부전 없음)은 1.0이다.</p>
+   <p class="warn"><b>확인되지 않은 인용.</b> 본문은 "ESC 2026 심부전 진료지침"이 LVEF 50%를 기준으로 HFrEF와 HFpEF 두 표현형만 둔다고 쓴다. 이 지침은 원문으로 확인하지 못했다. 인용 전에 확인하십시오.</p>
+   <p class="src">출처: KSE 2026 Ch 5 §3, 권고표 p. 67; ACC/AHA 2024 Table 8 (Lerman).</p>
+  </div>
+
+  <div role="tabpanel" id="p-rwma" aria-labelledby="t-rwma" hidden>
+   <p>순서가 중요하다. KSE는 국소 벽운동 이상(RWMA)에 대한 대처 순서를 해외 지침보다 구체적으로 적었다.</p>
+   <ol class="plain">
+    <li><b>먼저 ACS인지</b> 증상, ECG, 심근 바이오마커로 확인한다. ACS가 시사되면 NCS를 미루고 재관류를 포함한 ACS 치료를 먼저 한다 <span class="chip kse">I C</span> (#69)</li>
+    <li>ACS 가능성이 낮고 수술 전후 위험이 높다고 판단되면 → 부하 검사로 유발성 허혈을 평가 <span class="chip kse">IIb B</span> (#67)</li>
+    <li>기능적 능력이 낮거나 평가하기 어렵고 위험이 높으면 → <b>CCTA로 고위험 관상동맥 해부를 평가</b> <span class="chip kse">IIb B</span> (#68). 국내 연구(Hwang JW 등, <i>Circ Cardiovasc Imaging</i> 2015)를 인용한다</li>
+    <li>ACS가 아니면 재관류를 목적으로 <b>일률적인 침습적 관상동맥조영술은 하지 않는다</b> <span class="chip kse harm">III C</span> (#70). 근거: CARP, ISCHEMIA</li>
+   </ol>
+   <p>RWMA는 관상동맥 협착 없이도 생긴다: 심근염, 침윤성 질환, 스트레스 심근병증, 전도 이상. 고정된 RWMA도 정상 벽운동보다 위험이 높다.</p>
+   <p class="src">출처: KSE 2026 Ch 5 §4, 권고표 p. 73.</p>
+  </div>
+
+  <div role="tabpanel" id="p-ph" aria-labelledby="t-ph" hidden>
+   <ul class="recs">
+    <li><span class="no">#71</span>수술 전 TTE에서 <b>PASP &gt;50 mmHg</b> → 폐고혈압 평가 <span class="chip kse">I B</span></li>
+    <li><span class="no">#72</span>우심부전 증상이나 혈역학 불안정 → 계획 수술을 연기하고 PH와 RV를 먼저 안정화 <span class="chip kse">IIa C</span></li>
+    <li><span class="no">#73</span>중증 PH + 중등도 이상 위험 NCS → PH 전문 센터 의뢰 또는 협진 <span class="chip kse">IIa C</span></li>
+    <li><span class="no">#74</span>Group 1 PAH의 표적치료는 주술기 내내 유지 <span class="chip kse">I C</span>. prostanoid를 끊으면 반동성 PH 위기가 온다</li>
+    <li><span class="no">#75</span>중증 PH + 중등도 이상 위험 NCS → 침습적 혈역학 모니터링 <span class="chip kse">IIa C</span></li>
+   </ul>
+   <div class="thr">
+    <div><b>mPAP &gt;40 · PVR &gt;5 WU</b>중증 PH의 정의. 또는 RV/LV 이완기 직경비 &gt;0.8, 또는 중등도 이상 RV 기능 저하 (ACC/AHA 2024와 같다)</div>
+    <div><b>2–4주 전</b>평가 시작 시점</div>
+   </div>
+   <div class="warn kse"><b>PASP 50의 출처.</b> 기준값의 근거는 <b>2009년</b> ESC/ERS PH 지침(TR 최고 속도 &gt;3.4 m/s 또는 PASP &gt;50 mmHg면 PH 가능성 높음)과 2009 ACCF/AHA 합의문이다. #71의 "I B"는 원래 PH 진단 지침의 확률 판정 문장에 붙은 등급이지, 수술 전 관리에 대한 등급이 아니다. 같은 장이 인용하는 2022 ESC/ERS 지침은 추정 PASP가 아니라 <b>TR 속도(&gt;2.8 m/s)와 우심 소견</b>을 쓴다. PASP 50은 "경고 소견"으로 읽고, PH 진단 기준(mPAP &gt;20 mmHg)과 섞지 않는다.</div>
+   <p class="small mt">폐고혈압 환자의 비심장 수술: <a href="conditions.html">질환별 고려사항</a> · <a href="../ph/index.html">폐고혈압 노트</a>.</p>
+   <p class="src">출처: KSE 2026 Ch 5 §5, 권고표 p. 81.</p>
+  </div>
+
+  <div role="tabpanel" id="p-peri" aria-labelledby="t-peri" hidden>
+   <div class="thr">
+    <div><b>&lt;10 mm</b>경도 (확장기 삼출 직경)</div>
+    <div><b>10–20 mm</b>중등도</div>
+    <div><b>&gt;20 mm</b>중증</div>
+   </div>
+   <ul class="recs">
+    <li><span class="no">#76</span>중등도 이상 삼출 → 압전 소견 확인: 우심방 압박, RV 이완기 허탈, 호흡에 따른 심실 크기 변화, 판막 유입 혈류의 호흡 변동, IVC 확장(plethora) <span class="chip kse">I C</span></li>
+    <li><span class="no">#77</span>원인(감염, 악성, 요독성, 자가면역, 수술 후)을 평가하고 급성·만성을 구분 <span class="chip kse">IIa C</span>. 문구는 "권장된다"(I 표현)인데 IIa로 인쇄되었다</li>
+    <li><span class="no">#78</span>압전이 시사되면 심낭 배액(경피 또는 수술)을 먼저 하고 수술 여부를 결정 <span class="chip kse">IIa C</span>. 압전은 대부분 수술의 절대 금기다</li>
+    <li><span class="no">#79</span>급성 심낭염은 염증이 가라앉을 때까지 계획 NCS를 미룬다 <span class="chip kse">IIa C</span></li>
+   </ul>
+   <p class="mt">경도 특발성 삼출(&lt;10 mm)은 계획대로 수술한다. 압전이 아니어도 침습적 동맥압 모니터링을 고려한다.</p>
+   <p class="src">출처: KSE 2026 Ch 5 §6, 권고표 p. 87.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="ch6">
+ <div class="wrap">
+  <h2>실혈량과 노쇠 — 가장 한국적인 확장 (Ch 6, 등급 없음)</h2>
+  <div class="cols">
+   <div>
+    <p>마취통증의학과 장(Ch 6)은 의사 1인당 환자 수가 많은 국내 환경에서 "미국 및 유럽의 진료지침을 국내 임상 현장에 기계적으로 적용하는 데에는 한계가 있다"고 쓴다. 그리고 등급 없이 두 가지를 제안한다.</p>
+    <ul class="plain">
+     <li><b>실혈량.</b> 무증상이라도 고위험 수술이거나 <b>1,000 mL 이상의 실혈이 예상되면</b> 수술 전 심초음파를 "적극 검토"한다. 근거는 수술 중 실혈과 심근손상을 본 국내 연구(Park J 등, <i>PLoS One</i> 2021)다.</li>
+     <li><b>고령과 노쇠.</b> 무증상이어도 수술 침습도와 예상 실혈량을 함께 보고 수술 전 심초음파를 적극 고려한다. 노쇠한 고령 환자는 침습도가 낮아 보이는 수술에도 침습적 동맥압 모니터링을 선제적으로 쓸 수 있다.</li>
+     <li><b>수술 중 TEE</b>는 대량 실혈이나 혈역학 불안정이 예상되는 수술에서 급성 저혈압의 원인 감별에 쓴다.</li>
+     <li><b>제도.</b> 마취 전 평가 외래를 활성화하고, 침습적 모니터링과 TEE에 "적정 수가 보상 체계"를 마련하자고 제언한다.</li>
+    </ul>
+    <div class="warn"><b>#28과 충돌한다.</b> 실혈·노쇠 기준은 등급 권고가 아니고, 같은 지침의 #28(무증상·안정 환자의 일상적 LV 평가 <span class="chip kse harm">III B</span>)과 맞서는데 지침은 둘을 조정하지 않는다. ESC 2022와 ACC/AHA 2024에는 실혈이나 노쇠를 TTE의 적응증으로 쓰는 문장이 없다.</div>
+   </div>
+   <div>
+    <h3>다학제 전문가 설문 (부록, n = 400)</h3>
+    <p class="small">"그렇다" 이상의 응답 비율. 표본은 KSE와 대한심폐혈관마취학회 회원 5,764명에게 이메일을 보내 선착순 400명에서 마감했다(응답률 계산 불가). 심장내과 63.0%, 마취통증의학과 18.8%, 외과 계열은 12명(3.0%)이다.</p>
+    <div class="bars" role="img" aria-label="설문 동의율">
+     <div class="bar"><span>국내 지침이 따로 필요하다</span><i style="width:87.8%"></i><em>87.8%</em></div>
+     <div class="bar"><span>예외적 시행 기준을 넣어야 한다</span><i style="width:86.8%"></i><em>86.8%</em></div>
+     <div class="bar"><span>노쇠 고령이면 적응증 없어도 TTE 고려</span><i style="width:72.0%"></i><em>72.0%</em></div>
+     <div class="bar"><span>실혈 ≥1,000 mL 예상 시 TTE 고려</span><i style="width:66.0%"></i><em>66.0%</em></div>
+     <div class="bar"><span>해외 지침만으로 충분하다</span><i class="mute" style="width:17.8%"></i><em>17.8%</em></div>
+    </div>
+    <p>최근 1년 사이 수술 전 TTE로 치료 계획을 바꾼 적이 있다는 응답은 <b>90.5%</b>였다. 마취통증의학과 응답자(n = 75)에서 계획을 바꾸게 한 소견은 LV 수축기능 저하 31.5%, 중증 판막질환 26.3%, 폐고혈압 15.5% 순이었다(복수응답, 213건 기준).</p>
+    <p class="small">보고서 스스로 밝힌 한계: 횡단조사라 "전문가 합의"로 해석하기 어렵고, 선착순 표본의 선택 편향과 전문분야별 응답자 수 불균형이 있으며, 도구가 검증되지 않았고 자기보고 자료다.</p>
+   </div>
+  </div>
+  <p class="src">출처: KSE 2026 Ch 6 (마취통증의학과의 역할), 부록 1–2 (설문 Q1, Q4–Q7, Q8, Q13, Q16).</p>
+ </div>
+</section>
+
+<section class="band" id="cmp">
+ <div class="wrap">
+  <h2>KSE 2026, ESC 2022, ACC/AHA 2024</h2>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>질문</th><th class="kse">KSE 2026</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">수술 위험 분류</th><td>세 단계 (&lt;1 / 1–5 / &gt;5%)</td><td>세 단계</td><td>두 단계 (&lt;1% 대 elevated)</td></tr>
+    <tr><th scope="row">위험 점수</th><td>RCRI·NSQIP <span class="chip kse">IIa B</span></td><td>특정 점수 권고 없음</td><td><span class="chip aha">2a</span></td></tr>
+    <tr><th scope="row">NP 기준값</th><td><b>없음</b></td><td>NT-proBNP ≥125 / BNP ≥35</td><td>NT-proBNP ≥300 / BNP &gt;92</td></tr>
+    <tr><th scope="row">수술 후 hs-cTn 감시</th><td><span class="chip kse">I B</span></td><td><span class="chip esc">I B</span></td><td><span class="chip aha">2b</span></td></tr>
+    <tr><th scope="row">노쇠 선별</th><td>≥70세 <span class="chip kse">IIa B</span></td><td>≥70세 <span class="chip esc">IIa B</span></td><td>≥65세 <span class="chip aha">2a B-NR</span></td></tr>
+    <tr><th scope="row">TTE 적응증의 위치</th><td>위험 계산 <b>앞의</b> 별도 관문</td><td>환자군 × 수술 위험 흐름도 안</td><td>risk-modifier 단계 안</td></tr>
+    <tr><th scope="row">일상적 LV 평가</th><td><span class="chip kse harm">III B</span></td><td><span class="chip esc harm">III C</span></td><td><span class="chip aha harm">3: No Benefit B-NR</span></td></tr>
+    <tr><th scope="row">고위험 NCS + &lt;4 METs, 부하 영상</th><td><span class="chip kse">I B</span></td><td><span class="chip esc">I B</span></td><td><span class="chip aha">2b B-NR</span></td></tr>
+    <tr><th scope="row">SGLT2 억제제 중단</th><td>3–4일 전 <span class="chip kse">I C</span></td><td>≥3일 <span class="chip esc">IIa C</span></td><td>3일 (ertugliflozin 4일) Class 1</td></tr>
+    <tr><th scope="row">PH 경고 소견</th><td>PASP &gt;50 mmHg (2009 ESC/ERS 기준)</td><td></td><td>중증 PH = mPAP &gt;40, PVR &gt;5, RV 소견</td></tr>
+    <tr><th scope="row">실혈·노쇠를 TTE 근거로</th><td>Ch 6 서술 (등급 없음)</td><td>없음</td><td>없음</td></tr>
+    <tr><th scope="row">정형외과 특화 권고</th><td>있음 (Ch 4)</td><td>없음</td><td>없음</td></tr>
+    <tr><th scope="row">심낭삼출 특화 권고</th><td>있음 (Ch 5 §6)</td><td>심낭질환 서술</td><td>심낭질환 서술</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small mt">위험 분류와 흐름도의 차이는 <a href="risk-assessment.html">위험평가</a> 페이지에서 같은 환자로 비교할 수 있다.</p>
+  <p class="src">출처: KSE 2026 전체; ESC 2022; ACC/AHA 2024. ESC와 ACC/AHA 열은 위키 기사 「Perioperative Cardiovascular Guidelines」, 「Preoperative Echocardiography」, 「Perioperative Medication Management」에서 가져왔다.</p>
+ </div>
+</section>
+
+<section class="band alt" id="issues">
+ <div class="wrap">
+  <h2>인용 전에 확인할 원문의 문제</h2>
+  <ol class="plain">
+   <li><b>그림 2와 본문이 다르다.</b> 계산된 위험이 낮은 환자의 경로(위 ④)와 modifier 목록(CABG, "심한")이 다르다. "DASI ≤ 3"은 오식으로 보인다.</li>
+   <li><b>#21</b>은 KSE <span class="chip kse">I B</span>, ESC 원문 <span class="chip esc">I C</span>.</li>
+   <li><b>#71</b>의 PASP 50은 2009년 PH 지침에 근거한다. 같은 장이 인용한 2022 ESC/ERS 지침은 기준이 다르다.</li>
+   <li><b>문구와 등급이 KSE 스스로의 정의와 맞지 않는 권고가 9개 있다.</b> "고려할 수 있다"(IIb 표현)인데 IIa로 인쇄: #11, #36, #51, #53. "수행할 수 있다"인데 IIa: #5. "권고한다·권장된다·필요하다"(I 표현)인데 IIa: #2, #66, #77. "고려해야 한다"(IIa 표현)인데 I: #48.</li>
+   <li><b>#40–43(정형외과)과 #7에는 참고문헌 번호가 없다.</b></li>
+   <li><b>인용 오류.</b> Ch 2 참고문헌 일부가 본문에서 인용되지 않고, VISION 2012 논문의 저자가 잘못 적혀 있으며, #51의 참고문헌은 2021 흉통 지침을 가리킨다.</li>
+   <li><b>방법론이 보고되지 않았다.</b> 검색 기간, 근거 평가 방법, 권고 합의·투표 방식, 이해상충, 외부 검토, 개정 계획.</li>
+   <li><b>"ESC 2026 심부전 지침"</b>의 LVEF 두 표현형 분류는 확인하지 못했다.</li>
+   <li><b>재원기관의 명칭</b>이 본문(한국보건산업진흥원)과 판권면(한국보건의료연구원)에서 다르다.</li>
+  </ol>
+  <p>또 하나: 지침은 "법제화 및 의료보험 보장성 확대"를 목표로 적었지만, <b>현행 수술 전 TTE 급여기준이나 고시는 본문 어디에도 인용하지 않는다.</b></p>
+  <p class="src">출처: KSE 2026 원문과 vault 추출본의 확인 메모 (79개 권고를 PDF 렌더와 대조).</p>
+ </div>
+</section>
+
+<section class="band" id="preop">
+ <div class="wrap">
+  <h2>PREOP-ECHO — 같은 질문을 무작위로</h2>
+  <p>KSE가 주도한 국내 22개 대학병원 연구다. 중등도 위험 수술을 앞두고 증상이 없고 기능적 능력이 양호한 환자를 수술 전 TTE 군과 비TTE 군으로 무작위 배정하고, 고위험군은 전향 코호트로 따라간다. 프로토콜은 2022년 <i>Trials</i>에 실렸고 <b>결과는 아직 발표되지 않았다.</b> KSE 2026 서문은 "비심혈관 수술 전 심초음파 국내 다기관 연구"를 언급하지만 연구 이름과 결과는 본문과 참고문헌 어디에도 없다. 그래서 KSE 2026의 권고는 PREOP-ECHO의 결과에 기대지 않는다.</p>
+
+  <div class="split mt">
+   <div class="tool">
+    <h3>이 환자는 PREOP-ECHO의 어느 군인가</h3>
+    <p class="small">프로토콜(Table 1–2)의 정의를 그대로 적용한다. 등록 판정이 아니라 연구가 어떤 환자에 대해 답하려 하는지 보는 도구다.</p>
+    <form class="calc" onsubmit="return false"><label>나이 (세)<input type="number" inputmode="numeric" id="peAge" value="68" min="0" max="120"></label></form>
+    <p class="q">수술의 시급성</p>
+    <div class="seg" role="radiogroup" aria-label="수술의 시급성">
+     <input type="radio" name="peU" id="peU1" value="el" checked><label for="peU1">정규</label>
+     <input type="radio" name="peU" id="peU2" value="em"><label for="peU2">응급</label>
+    </div>
+    <p class="q">수술 위험 (ESC 2014 분류, 프로토콜 Table 3)</p>
+    <div class="seg" role="radiogroup" aria-label="수술 위험">
+     <input type="radio" name="peS" id="peS1" value="low"><label for="peS1">저위험</label>
+     <input type="radio" name="peS" id="peS2" value="int" checked><label for="peS2">중등도 위험</label>
+     <input type="radio" name="peS" id="peS3" value="high"><label for="peS3">고위험</label>
+    </div>
+    <p class="q">임상 위험인자 (RCRI에서 온 5개)</p>
+    <div class="checks" id="peRF">
+     <label><input type="checkbox" value="ihd"> 허혈성 심질환</label>
+     <label><input type="checkbox" value="hf"> 심부전</label>
+     <label><input type="checkbox" value="cva"> 뇌졸중 또는 TIA</label>
+     <label><input type="checkbox" value="renal"> 신기능 장애: 크레아티닌 &gt;2 mg/dL 또는 CrCl &lt;60 mL/min/1.73 m²</label>
+     <label><input type="checkbox" value="dm"> 인슐린 치료 당뇨병</label>
+    </div>
+    <p class="q">제외 기준</p>
+    <div class="checks" id="peEx">
+     <label><input type="checkbox" value="sx"> 현재 TTE가 필요한 증상이나 징후</label>
+     <label><input type="checkbox" value="mets"> 기능적 능력 불량 (&lt;4 METs)</label>
+     <label><input type="checkbox" value="le"> 기대여명 &lt;6개월</label>
+     <label><input type="checkbox" value="tte"> 3개월 이내 TTE</label>
+    </div>
+   </div>
+   <div>
+    <div class="out" id="peOut" aria-live="polite"></div>
+    <div class="callout mt"><b>KSE 그림 2에 넣으면.</b> PREOP-ECHO의 두 군은 모두 증상·징후가 없고 기능적 능력이 양호하다(제외 기준). 그래서 risk modifier가 없는 한 그림 2에서는 "수술 진행"에서 끝난다. 계산된 위험이 낮으면 ④에서, 상승이면 ⑤에서다. 지침이 일상적 TTE를 권하지 않는 바로 그 환자(#28 <span class="chip kse harm">III B</span>)에서, TTE 전략이 30일 심혈관 사건을 줄이는지 무작위로 묻는 설계다.</div>
+   </div>
+  </div>
+
+  <h3 class="mt">설계</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>항목</th><th>내용</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">형태</th><td>다기관 전향 "low-interventional, mixed-cohort" 연구: <b>RCT + 전향 코호트</b></td></tr>
+    <tr><th scope="row">주관·재원</th><td>한국심초음파학회 연구자 주도. 보건복지부·한국보건산업진흥원 과제 (HI19C0481, HC20C0082)</td></tr>
+    <tr><th scope="row">기관</th><td>국내 22개 대학병원. 주관 기관 강남세브란스병원</td></tr>
+    <tr><th scope="row">등록</th><td>CRIS KCT0006279 (RCT), KCT0006280 (코호트), 2021-06-21 등록. 첫 등록은 2021년 5월로 임상시험 등록보다 앞선다. 모집 종료 예정 2023년 6월</td></tr>
+    <tr><th scope="row">RCT 군</th><td>중등도 위험 수술 + 위험인자 <b>&lt;3개</b> → 기관별 블록 무작위, TTE 대 비TTE. 눈가림 언급 없음</td></tr>
+    <tr><th scope="row">코호트 군</th><td>중등도 위험 수술 + 위험인자 <b>≥3개</b>, 또는 고위험 수술 → 연속 등록. TTE는 담당의 재량. <b>65세 기준 층화</b></td></tr>
+    <tr><th scope="row">TTE 군의 경로</th><td>NT-proBNP·troponin → 심장내과 의사의 평가를 거친 TTE → 개입 없음, 또는 약제 추가, 심장 중재, 수술 연기·취소, 숨은 CVD 진단 → 수술</td></tr>
+    <tr><th scope="row">TTE 프로토콜</th><td>LVEF는 modified Simpson, LAVI는 biplane area-length, 벽운동은 AHA 17분절, 이완기능(E, A, E/A, DT, septal e′, E/e′, TR Vmax, IVC), 네 판막 Doppler. <b>GLS</b>는 심첨 3단면 DICOM을 core lab에서 판독</td></tr>
+    <tr><th scope="row">모든 참여자</th><td>수술 전과 수술 후 1–3일에 NT-proBNP, troponin, 흉부 X선, ECG. RCRI, NSQIP MICA, ACS NSQIP 계산기를 비교용으로 기록</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3 class="mt">평가변수 (30일)</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>단계</th><th>구성</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">1차 복합</th><td>전체 사망, 소생된 급성 심정지, <b>제1형 MI</b> (4th UDMI), 임상 진단 불안정형 협심증, <b>스트레스 심근병증</b> (수정 Mayo 기준: 새 ST-T 변화 + troponin &gt;3× URL + 새 RWMA + 설명되는 CAD 없음 또는 RWMA 회복), <b>지속성 VT/VF</b>, <b>새로 진단되거나 급성 악화한 심부전</b></td></tr>
+    <tr><th scope="row">2차</th><td>증상성 부정맥(NSVT, 새 AF, 치료가 필요한 빠른 심실 반응), 뇌졸중, TIA, 전신 색전, 폐색전, <b>제2형 MI·심근손상</b>(troponin &gt;3× URL), <b>NT-proBNP &gt;300 pg/mL</b></td></tr>
+    <tr><th scope="row">3차</th><td>수술 전 <b>새로운 유의 심혈관 이상의 발견</b>(중등도 이상 판막질환, 선천성 심질환, 새 RWMA, 심근병증)과 TTE가 없었다면 없었을 <b>추가 개입</b>(약제, 관상동맥·판막 중재, 추가 검사, 수술 연기·취소)</td></tr>
+   </tbody>
+  </table></div>
+
+  <h3 class="mt">표본 크기</h3>
+  <div class="scrollx"><table class="stack pe-table">
+   <thead><tr><th>가정</th><th>RCT</th><th>코호트 &lt;65세</th><th>코호트 ≥65세</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">TTE 없을 때 사건율</th><td>4%</td><td>7%</td><td>10%</td></tr>
+    <tr><th scope="row">TTE의 상대위험 감소</th><td>50%</td><td>50%</td><td>50%</td></tr>
+    <tr><th scope="row">검정력 / α (양측) / 추적 소실</th><td>80% / 5% / 2%</td><td>같음</td><td>같음</td></tr>
+    <tr><th scope="row">N</th><td><b>2,330</b> (1,165 + 1,165)</td><td><b>1,298</b> (649 + 649)</td><td><b>886</b> (443 + 443)</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small mt">합계 4,514명. 본문은 코호트를 "TTE 1,298명, 비TTE 886명"처럼 썼지만, 프로토콜 Figure 2와 사건율 가정에 맞는 읽기는 <b>&lt;65세 1,298명과 ≥65세 886명, 각각 1:1</b>이다. 4·7·10% 사건율 자체에는 근거 자료가 인용되어 있지 않다.</p>
+
+  <div class="cols mt">
+   <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div class="kse"><h4>답할 수 있는 것</h4><ul class="plain">
+    <li>증상이 없고 ≥4 METs이며 위험인자 ≤2개인 환자에서, 중등도 위험 수술 전 TTE 전략이 30일 심혈관 사건을 줄이는가 (무작위 비교)</li>
+    <li>적응증 없는 환자에서 TTE가 새 질환을 얼마나 찾고 관리를 얼마나 바꾸는가 (3차 평가변수)</li>
+    <li>같은 환자에서 RCRI, MICA, NSQIP, 수술 전 NT-proBNP·troponin 위에 심초음파 지표가 더하는 예측력</li>
+    <li>GLS(core lab)와 이완기 지표의 예측력 (탐색적)</li>
+   </ul></div></div>
+   <div class="pair" style="grid-template-columns:minmax(0,1fr)"><div class="aha"><h4>답할 수 없는 것</h4><ul class="plain">
+    <li>지침이 이미 검사하라는 환자(&lt;4 METs, 증상·징후): 제외되었다</li>
+    <li>저위험 수술과 응급 수술</li>
+    <li>고위험군에서의 인과 효과: 관찰 코호트이고 TTE를 담당의가 골랐으므로 성향점수 매칭 뒤에도 적응증 교란이 남는다</li>
+    <li>작은 효과: 상대위험 50% 감소를 검출하도록 설계되었다. 실제 효과가 더 작으면 음성 결과는 "효과 없음"이 아니라 "판단 불가"다</li>
+    <li>30일 이후 결과와 비용효과</li>
+   </ul></div></div>
+  </div>
+  <p class="src">출처: PREOP-ECHO 프로토콜 (<i>Trials</i> 2022;23:776), Table 1–3, Figure 1–3, 표본 크기와 분석 절. 사건율 가정의 재계산은 vault 추출본의 확인 메모.</p>
+ </div>
+</section>
+
+<footer class="band" id="refs">
+ <div class="wrap">
+  <h3>출처</h3>
+  <ol>
+   <li>한국심초음파학회. 비심혈관 수술 전 심초음파 진료지침. 서울: 한국심초음파학회; 2026 (2026년 9월 30일 발행). ISBN 979-11-5590-337-7. DOI 없음.</li>
+   <li>Kim EK, Choi HM, Choi EY, Lee HS, Park G, Han DW, et al. PRE-OPerative ECHOcardiograhy for prevention of cardiovascular events after non-cardiac surgery in intermediate- and high-risk patients: protocol for a low-interventional, mixed-cohort prospective study design (PREOP-ECHO). <i>Trials</i> 2022;23:776. <a href="https://doi.org/10.1186/s13063-022-06701-2">doi:10.1186/s13063-022-06701-2</a> (제목의 "ECHOcardiograhy"는 원문 표기 그대로)</li>
+   <li>Halvorsen S, Mehilli J, Cassese S, Hall TS, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <i>Eur Heart J</i> 2022;43(39):3826-3924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
+   <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. <i>Circulation</i> 2024;150:e351-e442. <a href="https://doi.org/10.1161/CIR.0000000000001285">doi:10.1161/CIR.0000000000001285</a></li>
+  </ol>
+  <p class="small">관련 페이지: <a href="index.html">주술기 노트</a> · <a href="risk-assessment.html">위험평가</a> · <a href="ai-ecg.html">AI 심전도</a> · <a href="medications.html">주술기 약제</a> · <a href="myocardial-injury.html">수술 후 심근손상</a> · <a href="conditions.html">질환별</a></p>
+  <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
+ </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=(t,h)=>`<span class="chip kse${h?' harm':''}">${t}</span>`;
+const E=t=>`<span class="chip esc">${t}</span>`;
+
+/* ---------- Figure 2 walk-through ---------- */
+const Q=['d1','d2','d3','d4','d5','d6','d7'];
+const GO={d1:'n',d2:'n',d3:'n',d4:'hi',d5:'y',d6:'y'};
+const ASK={d1:'① 응급 수술인가?',d2:'② 급성/불안정 심장 상태가 있는가?',d3:'③ 세 항목 중 하나라도 해당하는가?',d4:'④ 계산된 수술 위험도와 risk modifier는?',d5:'⑤ 기능적 능력이 불량하거나 알 수 없는가?',d6:'⑥ 추가 검사가 수술 전후 관리를 바꾸는가?',d7:'⑦ BNP/NT-proBNP 결과는?'};
+const END={
+ 'd1=y':{c:'ok',g:'수술 진행 (응급 수술)',li:[
+  '그림 2는 응급 수술을 평가 없이 수술로 보낸다.',
+  `<span class="no">#27</span>수술 지연을 피해야 할 때 훈련된 전문가의 FOCUS로 정식 TTE를 대신할 수 있다 ${K('IIb B')}`,
+  `<span class="no">#39</span>고관절 골절: 심초음파 대기로 수술을 늦추지 않는다. 응급이면 FOCUS 신속 선별을 고려 ${K('IIb C')} → <a href="#ortho">정형외과</a>`]},
+ 'd2=y':{c:'hi',g:'수술 연기 및 치료',li:[
+  `<span class="no">#69</span>ACS가 시사되면 NCS를 미루고 재관류를 포함한 ACS 치료를 먼저 ${K('I C')}`,
+  `<span class="no">#64</span>비보상 심부전·혈역학 불안정이면 계획 수술을 연기하고 심부전 치료를 최적화 ${K('IIa C')}`]},
+ 'd3=y':{c:'',g:'TTE 시행',li:[
+  `<span class="no">#17</span>새로운 호흡곤란, 심부전 진찰 소견, 새로운·악화된 심실 기능 장애 의심 ${K('I B')}`,
+  `<span class="no">#19</span>새 심잡음 + CVD 증상·징후 ${K('I C')} · <span class="no">#20</span>유의 병변 시사 새 심잡음 + 고위험 NCS ${K('I C')}`,
+  `<span class="no">#23</span>기존 심부전 + 호흡곤란 악화·임상 변화 ${K('IIa C')} · <span class="no">#29</span>심부전 + 고위험 NCS, 최근 검사 없음 ${K('I B')}`,
+  `<span class="no">#31</span>판막질환 확인·의심 + 정규 중등도·고위험 NCS, 최근 평가 없음 ${K('I C')}`,
+  '"최근"의 기준은 <a href="#recent">유효 기간</a>, 결과가 나온 뒤는 <a href="#find">소견별 처치</a>.']},
+ 'd4=mod':{c:'',g:'수술 전후 집중 관리 (다학제 협진 트랙)',li:[
+  '그림은 이 트랙에서 할 검사를 따로 정하지 않는다.',
+  'modifier(그림 각주): 심한 폐동맥 고혈압, 고위험 선천성 심질환, 관상동맥 스텐트, CABG, 최근 뇌졸중, 심박동기, 노쇠 등. 본문 목록에는 CABG와 "심한"이 없다.',
+  `<span class="no">#7</span>노쇠가 확인되면 수술 위험과 이득을 함께 따지는 공동 의사결정 ${K('I C')}`,
+  'TTE에서 PASP &gt;50 mmHg가 나오면 → <a href="#find" data-tab="t-ph">PASP 탭</a>.']},
+ 'd4=lo':{c:'ok',g:'수술 진행 (그림 2)',li:[
+  '<b>본문은 다르다.</b> 본문(p. 37)은 위험 인자가 없으면 "계산된 수술 위험도와 무관하게" 기능적 능력을 평가하라고 쓴다. 본문을 따르면 다음 단계는 ⑤이다.',
+  `<span class="no">#28</span>무증상·임상적으로 안정된 환자의 일상적 LV 평가는 권고되지 않는다 ${K('III B',1)}`,
+  `<span class="no">#16</span>저위험 환자 + 저·중등도 위험 NCS의 routine ECG, hs-cTn, NP는 권고되지 않는다 ${K('III B',1)}`]},
+ 'd5=n':{c:'ok',g:'수술 진행 (기능적 능력 양호)',li:[
+  '본문의 "양호" 기준: DASI &gt;3(오식으로 보임) 또는 METs ≥4.',
+  `<span class="no">#28</span>무증상·임상적으로 안정된 환자의 일상적 LV 평가는 권고되지 않는다 ${K('III B',1)}`]},
+ 'd6=n':{c:'',g:'그림과 본문 모두 이 경우를 적지 않았다',li:[
+  '그림 2의 ⑥ 상자에는 "예" 화살표만 있다. 본문도 "영향을 줄 수 있다고 판단되는 경우"만 다룬다.',
+  'ACC/AHA 2024 Figure 1의 같은 단계와 비교해 읽으십시오: <a href="risk-assessment.html">위험평가</a>.']},
+ 'd7=norm':{c:'ok',g:'수술 진행 (NP 정상)',li:[
+  'KSE는 "정상"의 수치 기준을 주지 않는다. ESC 2022는 NT-proBNP ≥125 / BNP ≥35 pg/mL, ACC/AHA 2024는 NT-proBNP ≥300 / BNP &gt;92 pg/mL를 이상으로 본다.']},
+ 'd7=up':{c:'',g:'TTE 시행 (NP 상승)',li:[
+  `<span class="no">#21</span>호흡곤란·말초 부종 + NP 상승 → TTE ${K('I B')}. ESC 원문은 ${E('I C')}다`,
+  `<span class="no">#22</span>기능적 능력 불량, 높은 NP, 또는 심잡음 + 고위험 수술 → TTE ${K('I B')}`,
+  `<span class="no">#26</span>같은 조건 + 중등도 위험 수술 → TTE 고려 ${K('IIb B')}`,
+  '"상승"의 기준값은 KSE에 없다. ESC 2022 NT-proBNP ≥125 / BNP ≥35, ACC/AHA 2024 NT-proBNP ≥300 / BNP &gt;92 pg/mL.']}
+};
+const S={};
+const items=[...document.querySelectorAll('#flowList>li[data-q]')];
+function drawFlow(){
+ let reach=true,end=null,next=null;
+ for(const li of items){
+  const q=li.dataset.q,v=S[q];
+  li.classList.toggle('on',reach&&!!v);
+  li.classList.toggle('off',!reach);
+  li.classList.toggle('cur',reach&&!v);
+  for(const b of li.querySelectorAll('.ch'))b.setAttribute('aria-pressed',reach&&v===b.dataset.v?'true':'false');
+  for(const x of li.querySelectorAll('.fx'))x.hidden=!(reach&&v===x.dataset.x);
+  for(const b of li.querySelectorAll('.ch'))b.disabled=!reach;
+  if(reach){
+   if(!v){next=q;reach=false}
+   else if(GO[q]!==v){end=q+'='+v;reach=false}
+  }
+ }
+ const o=$('flowOut');
+ if(end){const e=END[end];o.className='out'+(e.c?' '+e.c:'');
+  o.innerHTML=`<div class="g">${e.g}</div><ul class="recs">${e.li.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+ else{o.className='out';o.innerHTML=`<div class="g">다음 질문</div><p style="margin:0">${esc(ASK[next])}</p><p class="small" style="margin:.4em 0 0">왼쪽 상자의 답을 누르십시오.</p>`}
+}
+for(const li of items)li.addEventListener('click',e=>{const b=e.target.closest('.ch');if(!b||b.disabled)return;S[li.dataset.q]=b.dataset.v;drawFlow()});
+$('flowReset').addEventListener('click',()=>{for(const k in S)delete S[k];drawFlow()});
+drawFlow();
+
+/* ---------- indication filter ---------- */
+const fb=[...document.querySelectorAll('.filt button')];
+for(const b of fb)b.addEventListener('click',()=>{
+ for(const x of fb)x.setAttribute('aria-pressed',x===b?'true':'false');
+ const f=b.dataset.f;
+ for(const tr of document.querySelectorAll('#indT tbody tr'))tr.hidden=!(f==='all'||tr.dataset.g.split(' ').includes(f));
+});
+
+/* ---------- finding tabs ---------- */
+const tabs=[...document.querySelectorAll('#find [role=tab]')];
+function showTab(t,focus){
+ for(const x of tabs){const on=x===t;x.setAttribute('aria-selected',on?'true':'false');x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on}
+ if(focus)t.focus();
+}
+for(const t of tabs){
+ t.addEventListener('click',()=>showTab(t));
+ t.addEventListener('keydown',e=>{const i=tabs.indexOf(t);let j=null;
+  if(e.key==='ArrowRight')j=(i+1)%tabs.length;else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabs.length-1;
+  if(j!==null){e.preventDefault();showTab(tabs[j],true)}});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(a)showTab($(a.dataset.tab))});
+for(const r of document.querySelectorAll('input[name=les]'))r.addEventListener('change',()=>{
+ for(const d of document.querySelectorAll('[data-les]'))d.hidden=d.dataset.les!==r.value});
+
+/* ---------- PREOP-ECHO group ---------- */
+const EXN={sx:'현재 TTE가 필요한 증상이나 징후',mets:'기능적 능력 불량 (<4 METs)',le:'기대여명 <6개월',tte:'3개월 이내 TTE'};
+function drawPE(){
+ const age=parseFloat($('peAge').value);
+ const urg=document.querySelector('input[name=peU]:checked').value;
+ const sr=document.querySelector('input[name=peS]:checked').value;
+ const rf=[...document.querySelectorAll('#peRF input:checked')].length;
+ const o=$('peOut');
+ if(isNaN(age)){o.className='out';o.innerHTML='<div class="g">나이를 넣으십시오</div>';return}
+ const why=[];
+ if(!(age>=18&&age<=90))why.push('나이 18–90세 밖');
+ if(urg==='em')why.push('응급 수술');
+ if(sr==='low')why.push('저위험 수술');
+ for(const i of document.querySelectorAll('#peEx input:checked'))why.push(EXN[i.value]);
+ if(why.length){o.className='out hi';
+  o.innerHTML=`<div class="g">연구 대상 아님</div><ul>${why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;return}
+ o.className='out';
+ if(sr==='int'&&rf<3){
+  o.innerHTML=`<div class="g">RCT 군 (중등도 위험군)</div><ul><li>중등도 위험 수술 + 임상 위험인자 ${rf}개 (&lt;3)</li><li>기관별 블록 무작위로 <b>TTE 군 또는 비TTE 군</b>에 배정. 계획 표본 2,330명 (1,165 + 1,165)</li><li>가정한 30일 사건율: 비TTE 4%, TTE가 이를 50% 줄인다고 가정</li></ul>`;
+ }else{
+  const old=age>=65;
+  o.innerHTML=`<div class="g">전향 코호트 군 (고위험군), ${old?'≥65세':'&lt;65세'} 층</div><ul><li>${sr==='high'?'고위험 수술 (위험인자 수와 무관)':'중등도 위험 수술 + 임상 위험인자 '+rf+'개 (≥3)'}</li><li>TTE 시행 여부는 <b>담당의 재량</b>. 무작위 배정이 아니다</li><li>계획 표본: ${old?'886명 (443 + 443), 가정 사건율 10%':'1,298명 (649 + 649), 가정 사건율 7%'}</li></ul>`;
+ }
+}
+for(const el of document.querySelectorAll('#peAge,input[name=peU],input[name=peS],#peRF input,#peEx input')){el.addEventListener('input',drawPE);el.addEventListener('change',drawPE)}
+drawPE();
+</script>
+<script>
+/* sticky section menu: sits under the site bar (when the bar is sticky) and marks the section in view */
+{
+ const nv=document.querySelector('nav.scroll'),sb=document.querySelector('.sitebar'),root=document.documentElement;
+ if(nv){
+  const sbh=()=>sb&&getComputedStyle(sb).position==='sticky'?sb.offsetHeight:0;
+  const bars=()=>{const a=sbh();root.style.setProperty('--sbh',a+'px');root.style.setProperty('--navh',nv.offsetHeight+'px');root.style.scrollPaddingTop=(a+nv.offsetHeight+8)+'px'};
+  const navRO=new ResizeObserver(bars);if(sb)navRO.observe(sb);navRO.observe(nv);addEventListener('resize',bars);bars();
+  const secs=[...nv.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);
+  let tick=0,last=null;
+  const spy=()=>{tick=0;const y=sbh()+nv.offsetHeight+24;let cur=null;for(const[a,sec]of secs)if(sec.getBoundingClientRect().top<=y)cur=a;
+   if(cur===last)return;last=cur;secs.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   if(cur)nv.scrollTo({left:cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});spy();
+ }
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle'), stored = null;
+  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ph-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>비심장 수술 전 심혈관 위험평가</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
+ --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
+ --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
+ --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
+ --kse:light-dark(#0b6b61,#4cc4b3);--ksef:light-dark(#d5ece8,#14312d);
+ --red:light-dark(#b3192f,#ff6b7d);--redf:light-dark(#fbe0e4,#3d1820);
+ --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+h4{font-size:16px;font-weight:700}
+p,li{word-break:keep-all}
+p{margin:0 0 .8em}
+a{color:var(--esc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero)}
+.kicker{font:700 14px/1.2 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--acc);letter-spacing:.02em;margin-bottom:8px}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px;margin-top:20px}
+.fig{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.fig b{display:block;font:800 36px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:6px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;position:sticky;top:var(--sbh,0px);z-index:15;background:var(--bg)}
+nav.scroll::-webkit-scrollbar{display:none}
+@media(max-width:700px){header.sitebar{position:static}}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:2px 0;border-bottom:2px solid transparent}
+nav.scroll a[aria-current]{color:var(--acc);border-bottom-color:var(--acc)}
+nav.scroll a:hover{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,44px)}
+.tool{background:var(--card);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#0b6b6114,#00000060)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;width:max-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--esc);outline-offset:-3px}
+.q{font-weight:700;margin:14px 0 6px}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
+form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.checks{display:grid;gap:2px;margin:0 0 12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
+.tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* readouts */
+.out{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out.hi{border-color:var(--red);background:var(--redf)}
+.out.ok{border-color:var(--ok);background:var(--okf)}
+.out .g{font:800 22px/1.2 Archivo,"Noto Sans KR",sans-serif;margin-bottom:6px}
+.out ul{margin:0;padding-left:1.2em;font-size:16px}
+.out li{margin-bottom:.35em}
+#wOut{word-break:keep-all}
+#wOut .g{font-size:19px;font-weight:600;line-height:1.35;margin-bottom:4px}
+#wOut .g .nx{font-weight:800;color:var(--acc)}
+#wOut.hi .g .nx{color:var(--red)}
+#wOut .wr+.wr{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+#wOut .tl{margin:3px 0 0;font-size:15.5px;line-height:1.45}
+#wOut .tl .vt{min-width:3.2em;text-align:center}
+#wOut ul.small{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:14px}
+.lbl{display:inline-block;font:800 13px/1.5 "Source Sans 3","Noto Sans KR",sans-serif;padding:0 8px;border-radius:6px;margin-right:6px;vertical-align:3px}
+.lbl.esc{background:var(--escf);color:var(--esc)}
+.lbl.aha{background:var(--ahaf);color:var(--aha)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pair>div{border-radius:12px;padding:12px 14px;border-top:4px solid}
+.pair .esc{border-color:var(--esc);background:var(--escf)}
+.pair .aha{border-color:var(--aha);background:var(--ahaf)}
+.pair .kse{border-color:var(--kse);background:var(--ksef)}
+.pair h4{margin-bottom:6px}
+/* chips */
+.chip{display:inline-block;font:700 12.5px/1.25 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.chip.esc{background:var(--escf);color:var(--esc)}
+.chip.aha{background:var(--ahaf);color:var(--aha)}
+.chip.kse{background:var(--ksef);color:var(--kse)}
+.chip.harm{background:var(--redf);color:var(--red)}
+.lg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-right:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);word-break:keep-all}
+thead th{font-size:14px;color:var(--mute);font-weight:700;vertical-align:bottom}
+th.esc{color:var(--esc)}th.aha{color:var(--aha)}th.kse{color:var(--kse)}
+.scrollx{overflow-x:auto}
+/* simple bars */
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bar i.esc{background:var(--esc)}.bar i.aha{background:var(--aha)}.bar i.mute{background:var(--mute)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+/* notes */
+.warn{background:var(--escf);border-radius:10px;padding:12px 16px;font-size:15px}
+.warn.kse{background:var(--ksef)}
+.callout{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+ul.plain,ol.plain{padding-left:1.25em;margin:.2em 0 .6em}
+ul.plain li,ol.plain li{margin-bottom:.35em}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{border-top:1px solid var(--line)}
+footer ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+footer li{margin-bottom:.4em}
+@media(max-width:600px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute);font-size:13px}
+ .stack th[scope=row]{padding-inline-start:0;font-size:15px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* original source figures, reproduced with credit */
+.ofig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.ofig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:22px}
+.ofig-pair .ofig{margin:0}
+@media (max-width:860px){.ofig-pair{grid-template-columns:1fr}}
+.ofig .ofig-img{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.ofig img{display:block;width:100%;max-width:var(--w,860px);min-width:min(var(--mw,0px),100%);height:auto;margin:0 auto;background:#fff;border-radius:6px}
+@media (max-width:620px){.ofig img{min-width:var(--mw,0px)}}
+.ofig figcaption{font-size:13.5px;line-height:1.55;color:var(--mute);margin-top:10px}
+.ofig figcaption b{color:var(--ink)}
+.ofig-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:2px;vertical-align:1px}
+.ofig .ofig-cr{display:block;margin-top:4px;font-size:12.5px}
+.ofig details{margin-top:6px}
+.ofig summary{cursor:pointer;color:var(--ink);font-size:13px}
+.ofig details p{margin:6px 0 0;font-size:12.5px}
+.ofig-links{margin:18px 0 0;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.ofig-links ul{margin:6px 0 0;padding-left:18px}
+.ofig-links li{margin:3px 0}
+.ofig-links a{font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* page: preoperative cardiac risk assessment */
+.split.wf{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media(max-width:900px){.split.wf{grid-template-columns:minmax(0,1fr)}}
+.tool fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:14px 0 4px}
+.tool fieldset.first{border-top:0;padding-top:0}
+.tool legend{float:left;width:100%;padding:0;margin:0 0 8px;font:700 16px/1.3 Archivo,"Noto Sans KR",sans-serif}
+.tool legend+*{clear:both}
+.tool legend .n{display:inline-block;min-width:1.6em;color:var(--acc)}
+.checks.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));column-gap:6px}
+.checks label span small,.nums label small{display:block;font-weight:400;font-size:13px;line-height:1.35;color:var(--mute)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px;margin:0 0 12px}
+.nums label{display:grid;gap:4px;font-weight:700;font-size:15px;align-content:start}
+.tool select{margin-bottom:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.presets .btn{text-align:left;font-size:14px}
+.presets[hidden]{display:none}
+#exBtn{margin:0 0 10px}
+#exBtn::after{content:" ▾"}#exBtn[aria-expanded=true]::after{content:" ▴"}
+.steps{list-style:none;margin:0;padding:0;font-size:15.5px}
+.steps li{padding:7px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps .k{display:block;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em}
+.steps li.end{font-weight:700}
+.steps li.hi .k{color:var(--red)}
+.steps .note{display:block;font-size:13.5px;color:var(--mute);margin-top:3px}
+.vt{display:inline-block;font:700 13px/1.3 "Source Sans 3","Noto Sans KR",sans-serif;border-radius:6px;padding:1px 7px;margin-right:4px;white-space:nowrap;border:1px solid transparent}
+.vt.do{background:var(--okf);color:var(--ok)}
+.vt.may{background:var(--accf);color:var(--acc)}
+.vt.cond{border:1px dashed var(--mute);color:var(--ink)}
+.vt.none,.vt.na{border-color:var(--line);color:var(--mute)}
+.dvb{display:inline-block;font:700 12px/1.3 "Source Sans 3","Noto Sans KR",sans-serif;border-radius:6px;padding:1px 6px;margin-left:4px;background:var(--ink);color:var(--bg);vertical-align:1px}
+#tt td{font-size:14.5px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--mute);margin:10px 0 6px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 14px}
+.tiers>div{border-top:3px solid var(--esc);background:var(--card);border-radius:0 0 10px 10px;padding:10px 14px}
+.tiers ul{margin:0;padding-left:1.15em;font-size:15px}
+.tiers li{margin-bottom:.2em}
+#rTab td.cur,#rTab th.cur{background:var(--accf);font-weight:700}
+#dt tbody tr.grp th{background:var(--panel);color:var(--ink);font-size:15px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mt{margin-top:14px}
+.sub{margin:2px 0 10px}
+.live{font-weight:700;margin:4px 0 2px}
+.live .hi{color:var(--red)}
+.pnote{margin:2px 0 8px}
+.qdesc{margin:-2px 0 8px;line-height:1.45}
+.checks.dxbox{margin:0;align-content:end}
+.checks label.nest{grid-column:1/-1;margin-left:30px;border-left:3px solid var(--acc);border-radius:0 8px 8px 0;background:var(--panel)}
+.checks label.nest[hidden]{display:none}
+.nums .checks.dxbox label{display:flex;font-size:16px}
+.pnote b{color:var(--aha)}
+.pnote .picks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pnote .pick{min-height:40px;font-size:14px;padding:6px 12px;text-align:left}
+.cnt{font-weight:400;color:var(--mute);font-size:14px;margin-left:6px}
+.tool details.more{margin:10px 0 4px;background:var(--card)}
+.tool details.more[open]{padding-bottom:10px}
+.tool details.more summary{font-size:15px}
+.tool details.fsd{border-width:1px 0 0;border-radius:0;padding:14px 0 4px;margin:0}
+.tool details.fsd summary{font:700 16px/1.3 Archivo,"Noto Sans KR",sans-serif}
+.tool details.fsd summary .n{display:inline-block;min-width:1.6em;color:var(--acc)}
+.tool details.fsd[open] summary{margin-bottom:8px}
+#paths summary{font-size:15px}
+.pair .esc .chip:not(.harm),.pair .aha .chip:not(.harm){background:var(--card)}
+</style>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">주술기 평가</span>
+  <nav class="sitetabs" aria-label="주술기 페이지">
+    <a href="index.html">개요</a>
+    <a href="risk-assessment.html" aria-current="page">위험평가</a>
+    <a href="ai-ecg.html">AI 심전도</a>
+    <a href="preop-echo.html">수술 전 심초음파</a>
+    <a href="conditions.html">질환별</a>
+    <a href="medications.html">약제</a>
+    <a href="myocardial-injury.html">심근손상</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">주술기 노트 · 위험평가</div>
+  <h1>비심장 수술 전 심혈관 위험평가</h1>
+  <p class="lead">ESC 2022는 수술 자체의 위험을 세 단계로 나누고 환자군과 교차시킨다. ACC/AHA 2024는 환자와 수술을 합친 MACE 위험을 계산기로 구해 두 단계로 나눈다. 그래서 ESC의 "중간위험" 환자와 ACC/AHA의 "elevated risk" 환자는 같은 사람들이 아니다. 이 페이지는 같은 환자를 두 흐름도에 나란히 넣어 어디서 갈라지는지 보여 준다.</p>
+  <div class="figs">
+   <div class="fig"><b>3 : 2</b>수술 위험 단계 수 — ESC &lt;1%·1–5%·&gt;5% (수술만), ACC/AHA &lt;1% 대 ≥1% MACE (환자+수술)</div>
+   <div class="fig"><b>I B : 2b</b>수술 전 트로포닌 — ESC hs-cTn <span class="chip esc">I B</span>, ACC/AHA cTn <span class="chip aha">2b B-NR</span></div>
+   <div class="fig"><b>125 : 300</b>NT-proBNP 이상 기준 (pg/mL = ng/L) — ESC ≥125, ACC/AHA ≥300</div>
+   <div class="fig"><b>DASI 34</b>같은 기준점, 다른 부등호 — ESC &lt;34, ACC/AHA ≤34</div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#tiers">위험 분류</a><a href="#workup">단계별 평가</a><a href="#calc">RCRI · MICA · DASI</a><a href="#notest">불필요한 검사</a><a href="#cmp">비교표</a><a href="#refs">출처</a></nav>
+
+<section class="band" id="tiers">
+ <div class="wrap">
+  <h2>위험을 나누는 두 가지 방법</h2>
+  <p>ESC 2022 Table 5는 환자 동반질환을 빼고 <b>수술 자체</b>의 30일 심혈관 사망·MI·뇌졸중 위험을 대략 추정해 세 단계로 나눈다. ACC/AHA 2024 Table 2는 <b>환자와 수술을 합친</b> MACE 위험을 low(&lt;1%)와 elevated(≥1%, "중간·고위험 수술을 포괄")로 나누며, 판정은 대개 계산기(RCRI &gt;1 또는 계산된 MACE 위험 &gt;1%)가 한다.</p>
+  <div class="pair">
+   <div class="esc">
+    <h4>ESC 2022 — 수술 3단계 × 환자 3군</h4>
+    <ul class="plain">
+     <li><b>수술 위험</b>: 저 &lt;1% · 중간 1–5% · 고 &gt;5% (아래 시술 목록)</li>
+     <li><b>환자군</b>: &lt;65세이고 CVD·위험인자 없음 / ≥65세 또는 CV 위험인자 / 확립된 CVD</li>
+     <li><b>CV 위험인자</b>: 고혈압, 흡연, 이상지질혈증, 당뇨, CVD 가족력. <b>≥65세는 그 자체로 위험인자</b>다. 미진단 CVD 위험이 높은 상태(고혈압, 신장질환, 비만, 당뇨, 암)도 같이 다룬다.</li>
+     <li><b>위험 점수는 권고하지 않는다</b>: 추가 검사 대상은 "점수가 아닌 임상 기준"으로 고른다.</li>
+    </ul>
+   </div>
+   <div class="aha">
+    <h4>ACC/AHA 2024 — 결합 위험 2단계</h4>
+    <ul class="plain">
+     <li><b>low</b> &lt;1% 대 <b>elevated</b> ≥1% MACE (환자+수술). 알려진 CVD 환자에서 검증된 위험 예측 도구 <span class="chip aha">2a B-NR</span>, 특정 지수를 우선할 근거는 없다.</li>
+     <li><b>CV 위험인자</b>: 고혈압, 흡연, 고콜레스테롤, 당뇨, <b>여성 &gt;65세·남성 &gt;55세</b>, 비만, 조기 CAD 가족력</li>
+     <li><b>위험 수정인자</b>: 중증 판막질환, 중증 PH, elevated-risk 선천성 심질환, 관상동맥 스텐트·CABG 병력, 최근 뇌졸중, CIED, 노쇠. 계산 위험이 낮아도 경로를 바꾼다.</li>
+     <li>수술별로는 서술 순위만 있다. 최고: 서혜부 위 혈관·흉부·이식·신경외과. 중간: 일반·이비인후과·비뇨기·정형외과. 최저: 내분비·유방·부인과·산과. 백내장 등 안과·치과·내시경·피부 생검은 추가 검사의 이득이 드물다.</li>
+    </ul>
+   </div>
+  </div>
+  <h3 class="mt">ESC 2022 Table 5 — 수술 위험 분류</h3>
+  <div class="tiers">
+   <div><h4>저위험 (&lt;1%)</h4><ul>
+    <li>유방</li><li>치과</li><li>내분비: 갑상선</li><li>안과</li><li>부인과 소수술</li><li>정형외과 소수술 (반월상연골 절제)</li><li>재건 수술</li><li>표재성 수술</li><li>비뇨기 소수술 (TURP)</li><li>VATS 소폐절제</li></ul></div>
+   <div><h4>중간위험 (1–5%)</h4><ul>
+    <li>경동맥, 무증상 (CEA 또는 CAS)</li><li>경동맥, 증상성 (CEA)</li><li>EVAR</li><li>두경부 수술</li><li>복강 내: 비장 절제, 열공 탈장 교정, 담낭 절제</li><li>흉강 내: 비주요</li><li>신경외과·정형외과 대수술 (고관절, 척추)</li><li>말초동맥 혈관성형술</li><li>신장 이식</li><li>비뇨기·부인과 대수술</li></ul></div>
+   <div><h4>고위험 (&gt;5%)</h4><ul>
+    <li>부신 절제</li><li>대동맥 및 주요 혈관 수술</li><li>경동맥, 증상성 (CAS)</li><li>십이지장-췌장 수술</li><li>간 절제, 담관 수술</li><li>식도 절제</li><li>급성 하지 허혈에 대한 개방 하지 혈관재건 또는 절단</li><li>폐전절제 (VATS 또는 개방)</li><li>폐 또는 간 이식</li><li>장 천공 교정</li><li>방광 전절제</li></ul></div>
+  </div>
+  <p class="small">2014 → 2022: 무증상 경동맥(CEA·CAS)은 저위험에서 중간위험으로, 증상성 경동맥 CAS는 고위험으로 옮겨졌다. 복강경이라고 심장 위험이 반드시 줄지는 않으므로 개복 수술과 같은 방식으로 평가한다.</p>
+  <div class="callout">
+   <p><b>같은 환자, 다른 등급.</b> 80세, RCRI 위험인자 3개(허혈성 심질환·심부전·인슐린 당뇨)인 환자의 갑상선 절제는 ESC에서 저위험 수술이라 Figure 2에서 어느 환자군도 추가 검사가 없다. ACC/AHA에서는 RCRI 3이므로 elevated 결합 위험이다.</p>
+   <p>반대 방향도 있다. 70세 고혈압 환자의 고관절 치환술은 ESC에서 중간위험 수술 × "≥65세 또는 위험인자" 군이라 ECG와 hs-troponin이 Class I이다. 그런데 정형외과 수술은 RCRI의 "고위험 수술"(복강 내·흉강 내·서혜부 위 혈관)이 아니어서 RCRI는 0이고, ACC/AHA Figure 1에서는 low risk로 끝난다. 아래 도구의 예시 1·2가 이 두 사례다.</p>
+   <p class="small" style="margin:0">ACC/AHA Table 2는 elevated가 "중간·고위험 수술을 포괄한다"고 적지만, Figure 1에서 판정은 계산기가 한다. 이 페이지는 Figure 1을 따른다.</p>
+  </div>
+  <p class="src">출처: ESC 2022 §3.1 Table 5, §3.2, §3.3, Figure 2 각주, §4.1.1; ACC/AHA 2024 §1.5 Table 2, §3.1, Figure 1 각주.</p>
+ </div>
+</section>
+
+<section class="band alt" id="workup">
+ <div class="wrap">
+  <h2>단계별 수술 전 평가 — 같은 환자, 두 경로</h2>
+  <p>입력을 바꾸면 두 흐름도를 다시 계산한다. ESC 경로는 Figure 2(환자군 × 수술 위험)와 권고표 2–4, 6–10을, ACC/AHA 경로는 Figure 1의 10단계를 따른다. ①에서 불안정 상태와 새 증상이 있는지 먼저 확인한다. 위험 계산(④)과 기능적 용량(⑤)은 이 환자에게 쓴 도구 하나를 골라 그 자리에서 입력한다. ECG, NT-proBNP/BNP, hs-troponin 결과를 ⑥에 넣으면 다음 단계가 정해지고, 비워 두면 "조건부"로 표시된다.</p>
+  <div class="split wf">
+   <div class="tool">
+    <h3>입력</h3>
+    <button type="button" class="btn" id="exBtn" aria-expanded="false" aria-controls="exList">예시 사례 보기</button>
+    <div class="presets" id="exList" hidden>
+     <button type="button" class="btn" data-p="p1">1 · 70세 남성, 고혈압, 고관절 치환술</button>
+     <button type="button" class="btn" data-p="p2">2 · 80세 여성, RCRI 3, 갑상선 절제</button>
+     <button type="button" class="btn" data-p="p3">3 · 58세 남성, 췌십이지장 절제, NT-proBNP 200</button>
+     <button type="button" class="btn" data-p="p4">4 · 45세 여성, 위험인자 없음, 담낭 절제</button>
+    </div>
+    <p class="small" id="pNote" aria-live="polite"></p>
+    <p class="small" id="pNote" aria-live="polite"></p>
+    <form id="wf" onsubmit="return false">
+     <fieldset class="first">
+      <legend><span class="n">①</span>먼저 확인: 시급성 · 불안정 상태 · 새 증상</legend>
+      <p class="q" id="q_urg" style="margin-top:0">시급성</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_urg">
+       <input type="radio" name="urg" id="u_el" value="el" checked><label for="u_el">예정</label>
+       <input type="radio" name="urg" id="u_ts" value="ts"><label for="u_ts">시간 민감</label>
+       <input type="radio" name="urg" id="u_ur" value="ur"><label for="u_ur">긴급</label>
+       <input type="radio" name="urg" id="u_em" value="em"><label for="u_em">응급</label>
+      </div>
+      <p class="small">응급 = ESC immediate / ACC/AHA emergency(&lt;2 h). 긴급 = urgent(ACC/AHA 2–24 h). 시간 민감 = ACC/AHA 최대 3개월, ESC 암·증상성 경동맥 수술 등.</p>
+      <p class="q" id="q_un">불안정 상태 (ACS · 불안정 부정맥 · 비대상성 심부전)</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_un">
+       <input type="radio" name="unq" id="unq_n" value="n" checked><label for="unq_n">없음</label>
+       <input type="radio" name="unq" id="unq_y" value="y"><label for="unq_y">있음</label>
+      </div>
+      <div class="sub" id="sub_un" hidden>
+       <p class="small" style="margin-top:0">해당하는 것을 고른다. 두 지침 모두 이 상태를 먼저 치료하고, 검사 흐름은 여기서 멈춘다.</p>
+      <div class="checks two">
+       <label><input type="checkbox" id="acs"><span>급성 관상동맥증후군</span></label>
+       <label><input type="checkbox" id="arrh"><span>불안정 부정맥</span></label>
+       <label><input type="checkbox" id="dhf"><span>비대상성 심부전</span></label>
+      </div>
+      </div>
+      <p class="q" id="q_sy">새 증상·소견</p>
+      <p class="small qdesc" id="d_sy">새 호흡곤란·부종·HF 징후 · 새 심잡음 · 미진단 CAD를 시사하는 흉통 · 두근거림·빈맥·실신 · 유전성 심근병증 가족력</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_sy" aria-describedby="d_sy">
+       <input type="radio" name="syq" id="syq_n" value="n" checked><label for="syq_n">없음</label>
+       <input type="radio" name="syq" id="syq_y" value="y"><label for="syq_y">있음</label>
+      </div>
+      <div class="sub" id="sub_sy" hidden>
+       <p class="small" style="margin-top:0">해당하는 것을 고른다. 증상별 권고(TTE, NP 등)가 두 경로에 더해진다.</p>
+      <div class="checks two">
+       <label><input type="checkbox" id="dysp"><span>새 호흡곤란·말초 부종 또는 HF 징후</span></label>
+       <label><input type="checkbox" id="mur"><span>새로 발견된 심잡음</span></label>
+       <label><input type="checkbox" id="chest"><span>미진단 CAD를 시사하는 흉통</span></label>
+       <label><input type="checkbox" id="oth"><span>기타 CV 증상<small>두근거림, 빈맥, 실신</small></span></label>
+       <label><input type="checkbox" id="fhcm"><span>유전성 심근병증 가족력<small>DCM, HCM, ARVC, RCM, LVNC</small></span></label>
+      </div>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend><span class="n">②</span>수술</legend>
+      <label for="proc" class="q" style="display:block;margin-top:0">ESC 2022 Table 5 분류</label>
+      <select id="proc">
+       <optgroup label="저위험 (<1%)">
+        <option value="l1" data-t="low">유방 (Breast)</option>
+        <option value="l2" data-t="low" data-vlow="1">치과 (Dental)</option>
+        <option value="l3" data-t="low">내분비: 갑상선 (Endocrine: thyroid)</option>
+        <option value="l4" data-t="low" data-vlow="1">안과 (Eye)</option>
+        <option value="l5" data-t="low">부인과 소수술 (Gynaecological: minor)</option>
+        <option value="l6" data-t="low">정형외과 소수술 — 반월상연골 절제 (Orthopaedic minor)</option>
+        <option value="l7" data-t="low">재건 수술 (Reconstructive)</option>
+        <option value="l8" data-t="low">표재성 수술 (Superficial surgery)</option>
+        <option value="l9" data-t="low">비뇨기 소수술 — TURP (Urological minor)</option>
+        <option value="l10" data-t="low">VATS 소폐절제 (VATS minor lung resection)</option>
+       </optgroup>
+       <optgroup label="중간위험 (1–5%)">
+        <option value="i1" data-t="int" data-cea="1">경동맥, 무증상 — CEA 또는 CAS</option>
+        <option value="i2" data-t="int" data-cea="1">경동맥, 증상성 — CEA</option>
+        <option value="i3" data-t="int">EVAR (Endovascular aortic aneurysm repair)</option>
+        <option value="i4" data-t="int">두경부 수술 (Head or neck)</option>
+        <option value="i5" data-t="int">복강 내: 비장 절제, 열공 탈장 교정, 담낭 절제</option>
+        <option value="i6" data-t="int">흉강 내: 비주요 (Intrathoracic: non-major)</option>
+        <option value="i7" data-t="int" selected>신경외과·정형외과 대수술 — 고관절, 척추</option>
+        <option value="i8" data-t="int">말초동맥 혈관성형술</option>
+        <option value="i9" data-t="int">신장 이식</option>
+        <option value="i10" data-t="int">비뇨기·부인과 대수술</option>
+       </optgroup>
+       <optgroup label="고위험 (>5%)">
+        <option value="h1" data-t="high">부신 절제</option>
+        <option value="h2" data-t="high">대동맥 및 주요 혈관 수술</option>
+        <option value="h3" data-t="high">경동맥, 증상성 — CAS</option>
+        <option value="h4" data-t="high">십이지장-췌장 수술</option>
+        <option value="h5" data-t="high">간 절제, 담관 수술</option>
+        <option value="h6" data-t="high">식도 절제</option>
+        <option value="h7" data-t="high">급성 하지 허혈 개방 혈관재건 또는 절단</option>
+        <option value="h8" data-t="high">폐전절제 (VATS 또는 개방)</option>
+        <option value="h9" data-t="high">폐 또는 간 이식</option>
+        <option value="h10" data-t="high">장 천공 교정</option>
+        <option value="h11" data-t="high">방광 전절제</option>
+       </optgroup>
+      </select>
+      <div class="checks">
+       <label><input type="checkbox" id="hrs"><span>RCRI 고위험 수술<small>복강 내·흉강 내·서혜부 위(suprainguinal) 혈관 수술. 위에서 고른 수술로 자동 표시되며, 직접 바꿀 수 있다.</small></span></label>
+      </div>
+      <p class="small pnote" id="procNote" hidden></p>
+     </fieldset>
+     <fieldset>
+      <legend><span class="n">③</span>환자</legend>
+      <div class="nums">
+       <label>나이 (세)<input type="number" id="age" min="18" max="120" step="1" inputmode="numeric" value="70"></label>
+       <div><p class="q" id="q_sex" style="margin:0 0 4px;font-size:15px">성별</p>
+        <div class="seg" role="radiogroup" aria-labelledby="q_sex" style="margin:0">
+         <input type="radio" name="sex" id="s_m" value="m" checked><label for="s_m">남</label>
+         <input type="radio" name="sex" id="s_f" value="f"><label for="s_f">여</label>
+        </div></div>
+      </div>
+      <div class="nums">
+       <label>크레아티닌 (mg/dL)<input type="number" id="crv" min="0" max="25" step="0.01" inputmode="decimal"><small>µmol/L ÷ 88.4</small></label>
+       <div class="checks dxbox"><label><input type="checkbox" id="dx"><span>투석 중<small>크레아티닌 항목을 높음으로 처리</small></span></label></div>
+      </div>
+      <p class="small pnote" id="crInfo"></p>
+      <p class="q">CV 위험인자</p>
+      <div class="checks two">
+       <label><input type="checkbox" id="htn" checked><span>고혈압</span></label>
+       <label><input type="checkbox" id="smk"><span>흡연</span></label>
+       <label><input type="checkbox" id="lip"><span>이상지질혈증<small>ACC/AHA: 고콜레스테롤</small></span></label>
+       <label><input type="checkbox" id="dm"><span>당뇨병</span></label>
+       <label class="nest" id="dmInsRow" hidden><input type="checkbox" id="dmins"><span>인슐린 치료 중인가?<small>체크하면 RCRI 항목 "인슐린 치료 당뇨"에도 표시된다</small></span></label>
+       <label><input type="checkbox" id="fhx"><span>CVD 가족력<small>ACC/AHA: 조기 CAD 가족력</small></span></label>
+       <label><input type="checkbox" id="obes"><span>비만<small>ACC/AHA 위험인자 · ESC 미진단 CVD 위험 상태</small></span></label>
+       <label><input type="checkbox" id="ckd"><span>신장질환<small>ESC만: 미진단 CVD 위험 상태</small></span></label>
+       <label><input type="checkbox" id="ca"><span>암<small>ESC만: 미진단 CVD 위험 상태</small></span></label>
+      </div>
+      <p class="q">알려진 심혈관질환 · RCRI 항목</p>
+      <div class="checks two">
+       <label><input type="checkbox" id="ihd"><span>허혈성 심질환<small>RCRI · MI 병력, 양성 운동검사, 허혈성 흉통, 질산제, 병적 Q파</small></span></label>
+       <label><input type="checkbox" id="hf"><span>심부전 병력<small>RCRI</small></span></label>
+       <label><input type="checkbox" id="cvd"><span>뇌혈관질환 (뇌졸중·TIA)<small>RCRI</small></span></label>
+       <label><input type="checkbox" id="ins"><span>인슐린 치료 당뇨<small>RCRI · 위 당뇨병의 인슐린 칸과 같은 값</small></span></label>
+       <label><input type="checkbox" id="cr"><span>크레아티닌 &gt;2.0 mg/dL<small>RCRI (≈177 µmol/L) · 위 크레아티닌 값이나 투석으로 자동 표시</small></span></label>
+       <label><input type="checkbox" id="ocvd"><span>기타 확립된 CVD<small>말초동맥질환, 유의한 부정맥, 기타 구조적 심질환</small></span></label>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend><span class="n">④</span>ACC/AHA 4단계: 위험 계산과 위험 수정인자</legend>
+      <p class="small" style="margin-top:0">이 환자에게 쓴 도구 하나를 고른다.</p>
+      <div class="seg" role="radiogroup" aria-label="위험 계산 도구">
+       <input type="radio" name="calc" id="c_r" value="rcri" checked><label for="c_r">RCRI</label>
+       <input type="radio" name="calc" id="c_m" value="mica"><label for="c_m">MICA</label>
+       <input type="radio" name="calc" id="c_o" value="oth"><label for="c_o">다른 도구</label>
+      </div>
+      <div class="sub" id="sub_rcri">
+       <p class="live" id="rLive" aria-live="polite"></p>
+       <p class="small">②의 RCRI 고위험 수술과 ③의 RCRI 항목으로 계산한다. <a href="#calc" data-tab="rcri">항목 정의와 점수별 사건률 ↓</a></p>
+      </div>
+      <div class="sub" id="sub_mica" hidden>
+       <label for="m_sx" class="q" style="display:block;margin-top:0">수술 종류 (MICA 21범주)</label>
+      <select id="m_sx">
+        <option value="hernia" selected>탈장 (복벽·서혜·대퇴; 기준 범주)</option>
+        <option value="anorectal">항문·직장 (경항문)</option>
+        <option value="aortic">대동맥</option>
+        <option value="bariatric">비만대사 수술</option>
+        <option value="brain">뇌</option>
+        <option value="breast">유방</option>
+        <option value="cardiac">심장</option>
+        <option value="ent">이비인후·두경부 (갑상선 제외)</option>
+        <option value="fghpb">식도·위·십이지장·췌장·간·담도 (단순 담낭절제 제외)</option>
+        <option value="gbaas">담낭·충수·부신·비장</option>
+        <option value="intestinal">소장·대장 (십이지장 아래)</option>
+        <option value="neck">갑상선·부갑상선</option>
+        <option value="obgyn">산부인과</option>
+        <option value="ortho">정형외과 (비혈관 사지)</option>
+        <option value="othabd">기타 복부</option>
+        <option value="pv">말초혈관 (대동맥·정맥 제외)</option>
+        <option value="skin">피부</option>
+        <option value="spine">척추</option>
+        <option value="thoracic">흉부 (심장·식도 제외)</option>
+        <option value="uro">신장·요로</option>
+        <option value="vein">정맥</option>
+      </select>
+       <p class="small pnote" id="micaNote"></p>
+      <p class="q" id="q_masa" style="margin-top:0">ASA class</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_masa">
+       <input type="radio" name="m_asa" id="ma1" value="1"><label for="ma1">1</label>
+       <input type="radio" name="m_asa" id="ma2" value="2"><label for="ma2">2</label>
+       <input type="radio" name="m_asa" id="ma3" value="3" checked><label for="ma3">3</label>
+       <input type="radio" name="m_asa" id="ma4" value="4"><label for="ma4">4</label>
+       <input type="radio" name="m_asa" id="ma5" value="5"><label for="ma5">5</label>
+      </div>
+      <p class="q" id="q_mfs">기능 상태 (수술 전 30일, 일상생활 수행)</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_mfs">
+       <input type="radio" name="m_fs" id="mf0" value="ind" checked><label for="mf0">독립</label>
+       <input type="radio" name="m_fs" id="mf1" value="part"><label for="mf1">부분 의존</label>
+       <input type="radio" name="m_fs" id="mf2" value="tot"><label for="mf2">완전 의존</label>
+      </div>
+      <p class="q" id="q_mcr">혈청 크레아티닌 <span class="cnt">③의 값으로 자동 선택</span></p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_mcr">
+       <input type="radio" name="m_cr" id="mc0" value="n" checked><label for="mc0">≤1.5 mg/dL</label>
+       <input type="radio" name="m_cr" id="mc1" value="a"><label for="mc1">&gt;1.5 mg/dL</label>
+       <input type="radio" name="m_cr" id="mc2" value="u"><label for="mc2">모름</label>
+      </div>
+       <p class="live" id="mLive" aria-live="polite"></p>
+       <p class="small">나이는 ③에서 가져온다. <a href="#calc" data-tab="mica">결과 정의와 원래 계산기 ↓</a></p>
+      </div>
+      <div class="sub" id="sub_oth" hidden>
+       <div class="seg" role="radiogroup" aria-label="다른 도구의 판정">
+        <input type="radio" name="oc" id="oc_lo" value="lo" checked><label for="oc_lo">low risk</label>
+        <input type="radio" name="oc" id="oc_hi" value="hi"><label for="oc_hi">elevated risk</label>
+       </div>
+       <p class="small">MICA 값과는 무관하다. 이 페이지에 없는 검증된 도구를 따로 계산했을 때 그 판정을 고른다. ACC/AHA 2024 Table 4의 elevated 기준: ACS NSQIP Surgical Risk Calculator(MICA와 다른 계산기, CPT별 수술 + 21개 변수) &gt;1% · AUB-HAS2 ≥2점 · NSQIP Geriatric-Sensitive PCRI &gt;1%. <a href="https://riskcalculator.facs.org/RiskCalculator/" target="_blank" rel="noopener">ACS NSQIP Surgical Risk Calculator ↗</a></p>
+      </div>
+      <p class="q" id="q_mod">ACC/AHA 위험 수정인자</p>
+      <p class="small qdesc" id="d_mod">중증 판막질환 · 중증 폐고혈압 · elevated-risk 선천성 심질환 · 관상동맥 스텐트 또는 CABG 병력 · 최근 뇌졸중 · CIED · 노쇠</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_mod" aria-describedby="d_mod">
+       <input type="radio" name="modq" id="modq_n" value="n" checked><label for="modq_n">없음</label>
+       <input type="radio" name="modq" id="modq_y" value="y"><label for="modq_y">있음</label>
+      </div>
+      <div class="sub" id="sub_mod" hidden>
+       <p class="small" style="margin-top:0">계산 위험과 상관없이, 하나라도 있으면 ACC/AHA는 팀 기반 협진으로 간다(Figure 1, 5단계).</p>
+      <div class="checks two">
+       <label><input type="checkbox" id="svhd"><span>중증 판막질환</span></label>
+       <label><input type="checkbox" id="sph"><span>중증 폐고혈압<small>ACC/AHA: mPAP &gt;40 mmHg, PVR &gt;5 WU, 또는 RV/LV &gt;0.8·중등도 이상 RV 기능부전</small></span></label>
+       <label><input type="checkbox" id="chd"><span>elevated-risk 선천성 심질환</span></label>
+       <label><input type="checkbox" id="pci"><span>관상동맥 스텐트 또는 CABG 병력</span></label>
+       <label><input type="checkbox" id="rstroke"><span>최근 뇌졸중<small>뇌혈관질환으로도 계산</small></span></label>
+       <label><input type="checkbox" id="cied"><span>CIED (심박조율기·ICD)</span></label>
+       <label><input type="checkbox" id="frail"><span>노쇠<small>검증된 도구로 평가</small></span></label>
+      </div>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend><span class="n">⑤</span>기능적 용량</legend>
+      <div class="seg" role="radiogroup" aria-label="기능적 용량 평가 방법">
+       <input type="radio" name="fcm" id="f_st" value="st" checked><label for="f_st">계단 2층</label>
+       <input type="radio" name="fcm" id="f_d" value="dasi"><label for="f_d">DASI</label>
+       <input type="radio" name="fcm" id="f_u" value="u"><label for="f_u">모름</label>
+      </div>
+      <div class="sub" id="sub_st">
+       <p class="q" id="q_st" style="margin-top:0">계단 2층을 쉬지 않고 오를 수 있나</p>
+       <div class="seg" role="radiogroup" aria-labelledby="q_st">
+        <input type="radio" name="stairs" id="st_y" value="y" checked><label for="st_y">가능</label>
+        <input type="radio" name="stairs" id="st_n" value="n"><label for="st_n">불가능</label>
+       </div>
+      </div>
+      <div class="sub" id="sub_dasi" hidden>
+       <p class="small" style="margin-top:0">할 수 있는 활동에 표시한다. 가중치를 더해 0–58.2 (ACC/AHA 2024 Table 5).</p>
+      <div class="checks" id="dItems">
+       <label><input type="checkbox" id="d0"><span>스스로 몸 돌보기 (식사, 옷 입기, 목욕, 화장실)<small>2.75</small></span></label>
+       <label><input type="checkbox" id="d1"><span>집 안에서 걷기<small>1.75</small></span></label>
+       <label><input type="checkbox" id="d2"><span>평지에서 한두 블록 걷기<small>2.75</small></span></label>
+       <label><input type="checkbox" id="d3"><span>계단 한 층 오르기 또는 언덕 오르기<small>5.50</small></span></label>
+       <label><input type="checkbox" id="d4"><span>짧은 거리 달리기<small>8.00</small></span></label>
+       <label><input type="checkbox" id="d5"><span>가벼운 집안일 (먼지 털기, 설거지)<small>2.70</small></span></label>
+       <label><input type="checkbox" id="d6"><span>중간 집안일 (진공청소, 비질, 장바구니 들기)<small>3.50</small></span></label>
+       <label><input type="checkbox" id="d7"><span>힘든 집안일 (바닥 문질러 닦기, 무거운 가구 옮기기)<small>8.00</small></span></label>
+       <label><input type="checkbox" id="d8"><span>마당일 (갈퀴질, 잡초 뽑기, 잔디깎이 밀기)<small>4.50</small></span></label>
+       <label><input type="checkbox" id="d9"><span>성생활<small>5.25</small></span></label>
+       <label><input type="checkbox" id="d10"><span>중간 강도 여가 (골프, 볼링, 춤, 복식 테니스, 공 던지기)<small>6.00</small></span></label>
+       <label><input type="checkbox" id="d11"><span>격렬한 운동 (수영, 단식 테니스, 축구, 농구, 스키)<small>7.50</small></span></label>
+      </div>
+       <p class="live" id="dLive" aria-live="polite"></p>
+       <p class="small"><a href="#calc" data-tab="dasi">환산식과 기준 34의 근거 ↓</a></p>
+      </div>
+      <p class="q" id="q_chg">추가 검사가 결정·관리를 바꿀까 (ACC/AHA 7단계)</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_chg">
+       <input type="radio" name="chg" id="g_y" value="y" checked><label for="g_y">예</label>
+       <input type="radio" name="chg" id="g_n" value="n"><label for="g_n">아니오</label>
+      </div>
+     </fieldset>
+     <details class="more fsd" id="moreT">
+      <summary><span class="n">⑥</span>검사 결과 (있으면)<span class="cnt" id="moreTN"></span></summary>
+      <label for="ecg" class="q" style="display:block;margin-top:0">12-유도 ECG</label>
+      <select id="ecg">
+       <option value="none">미시행</option>
+       <option value="norm">정상</option>
+       <option value="isch">Q파 또는 ST-T 변화</option>
+       <option value="oth">기타 이상 (비동율동, LBBB, AV 차단, QT 연장 등)</option>
+      </select>
+      <div class="nums">
+       <label>NT-proBNP (pg/mL)<input type="number" id="ntp" min="0" step="1" inputmode="decimal"></label>
+       <label>BNP (pg/mL)<input type="number" id="bnp" min="0" step="1" inputmode="decimal"></label>
+      </div>
+      <p class="q" id="q_tn" style="margin-top:0">hs-troponin (수술 전)</p>
+      <div class="seg" role="radiogroup" aria-labelledby="q_tn">
+       <input type="radio" name="tn" id="t_u" value="u" checked><label for="t_u">미측정</label>
+       <input type="radio" name="tn" id="t_n" value="n"><label for="t_n">≤ULN</label>
+       <input type="radio" name="tn" id="t_h" value="h"><label for="t_h">&gt;ULN (99th)</label>
+      </div>
+      <div class="checks">
+       <label><input type="checkbox" id="cac0"><span>2년 이내 관상동맥 칼슘 점수 0</span></label>
+      </div>
+     </details>
+    </form>
+   </div>
+   <div>
+    <div class="out" id="wOut" aria-live="polite"></div>
+    <h3 class="mt">검사별 비교</h3>
+    <div class="legend"><span><span class="vt do">권고</span>Class I / 1</span><span><span class="vt may">고려</span>IIa·IIb / 2a·2b</span><span><span class="vt cond">조건부</span>결과·조건이 맞을 때</span><span><span class="vt none">안 함</span>Class III / 3, 또는 흐름도상 없음</span><span><span class="vt na">해당 없음</span>흐름이 그 단계에 이르지 않음</span><span><span class="dvb" style="margin:0">다름</span>두 지침의 방향이 다름</span></div>
+    <table class="stack" id="tt">
+     <thead><tr><th>검사</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+     <tbody></tbody>
+    </table>
+    <details class="mt" id="paths">
+     <summary>두 지침의 단계별 경로 보기</summary>
+     <div class="pair" style="margin-top:10px">
+      <div class="esc"><h4>ESC 2022 경로</h4><ol class="steps" id="pE"></ol></div>
+      <div class="aha"><h4>ACC/AHA 2024 경로</h4><ol class="steps" id="pA"></ol></div>
+     </div>
+    </details>
+   </div>
+  </div>
+  <div class="warn mt"><b>읽기 전에.</b> ACC/AHA Figure 1은 지침 스스로 "제안된 틀이며 전향적으로 연구·검증되지 않았다"고 밝힌다. 인용 전 원문 PDF를 확인하라.
+   <details><summary>이 도구가 원문을 재구성한 부분</summary><p style="margin:6px 0 0">이 페이지의 단계는 그림 이미지에서 재구성한 위키 전사본을 따른다. ESC 2022의 BNP ≥35, NT-proBNP ≥125 pg/mL, 노쇠 ≥70세는 부등호가 빠진 PDF 텍스트에서 복원한 값이다. ACC/AHA의 elevated 경계는 Table 2에서 ≥1%, 각주와 Figure 1에서 &gt;1%("RCRI &gt;1")로 적혀 있다. ESC "CAD 가능성 높음"의 검사 전 확률 &gt;15%와 CAD를 시사하는 LV 기능 저하는 계산하지 않는다. TTE <span class="chip esc">IIb B</span>와 부하 영상 <span class="chip esc">IIb B</span>의 "임상 위험인자"는 권고표 9 각주의 정의(RCRI 임상 항목: IHD, 뇌혈관질환, HF, 크레아티닌 &gt;2 mg/dL, 인슐린 당뇨)로 읽었다.</p></details>
+  </div>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 2</a> <span lang="en">Pre-operative assessment before non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3844. 환자군 세 갈래(&lt;65세 위험인자 없음, ≥65세 또는 위험인자, 확립된 CVD)와 수술 위험 세 단계로 추가 검사를 정합니다.</li>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001285" target="_blank" rel="noopener">ACC/AHA 2024, Figure 1</a> <span lang="en">Stepwise Approach to Perioperative Cardiac Assessment.</span> <i>Circulation</i> 2024;150:e351–e442, p. e371. 지침은 이 틀이 전향적으로 연구·검증되지 않았다고 밝힙니다.</li>
+  </ul>
+</div>
+  <p class="src">출처: ESC 2022 §3.1.1, §3.3, Figure 2, 권고표 2–4·6–10; ACC/AHA 2024 §1.5 Table 2, Figure 1, §3.1–3.4, §4.1–4.6, §6.1, §6.7, §9.1.</p>
+ </div>
+</section>
+
+<section class="band" id="calc">
+ <div class="wrap">
+  <h2>RCRI, MICA, DASI</h2>
+  <p>단계별 평가 ④·⑤에서 고르는 세 도구의 정의와 근거. RCRI와 MICA는 ACC/AHA 4단계의 위험 계산이고, DASI는 6단계의 기능적 용량이다. 입력은 위 단계별 평가에서 하며, 여기에는 그 입력으로 계산한 값이 함께 보인다. RCRI 퍼센트는 출처마다 결과 정의가 달라서, 어느 자료의 숫자인지 밝히지 않으면 인용할 수 없다.</p>
+  <div class="tabs" role="tablist" aria-label="도구" id="ctabs">
+   <button type="button" role="tab" id="tb_rcri" aria-controls="tp_rcri" aria-selected="true">RCRI</button>
+   <button type="button" role="tab" id="tb_mica" aria-controls="tp_mica" aria-selected="false" tabindex="-1">MICA</button>
+   <button type="button" role="tab" id="tb_dasi" aria-controls="tp_dasi" aria-selected="false" tabindex="-1">DASI</button>
+  </div>
+  <div role="tabpanel" id="tp_rcri" aria-labelledby="tb_rcri">
+   <div class="split wf">
+    <div>
+     <h3>RCRI (Lee 1999)</h3>
+     <div class="out" id="rOut" aria-live="polite"></div>
+     <h4 class="mt">항목 정의</h4>
+     <ul class="plain">
+      <li><b>고위험 수술</b>: 복강 내, 흉강 내, 서혜부 위 혈관.</li>
+      <li><b>허혈성 심질환</b>: MI 병력, 양성 운동검사, 허혈성 흉통, 질산제, 병적 Q파. PCI·CABG 병력만으로는 아님.</li>
+      <li><b>울혈성 심부전</b>: CHF·폐부종·PND 병력, 양측 수포음 또는 S3, 흉부 X선 폐혈관 재분포.</li>
+      <li><b>뇌혈관질환</b>: TIA 또는 뇌졸중 병력.</li>
+      <li><b>수술 전 인슐린 치료</b>.</li>
+      <li><b>혈청 크레아티닌 &gt;2.0 mg/dL</b>: Lee 원문 &gt;2.0. ESC 2022 Table 6·ACC/AHA 2024 Table 4는 ≥2.0. ESC 2014의 CrCl &lt;60 대안은 Lee 지수가 아님.</li>
+     </ul>
+    </div>
+    <div>
+    <h4>이 점수의 사건률 — 자료마다 다름 (%)</h4>
+    <div class="bars" id="rBars"></div>
+    <div class="scrollx"><table class="stack" id="rTab">
+     <thead><tr><th>자료</th><th>결과 정의</th><th data-c="0">0</th><th data-c="1">1</th><th data-c="2">2</th><th data-c="3">≥3</th></tr></thead>
+     <tbody>
+      <tr><th scope="row">Lee 1999 유도 (n=2893)</th><td>원내 주요 심장 합병증: MI(CK-MB), 폐부종, VF·1차 심정지, 완전 방실차단. <b>사망 제외</b></td><td data-c="0">0.5</td><td data-c="1">1.3</td><td data-c="2">3.6</td><td data-c="3">9.1</td></tr>
+      <tr><th scope="row">Lee 1999 검증 (n=1422)</th><td>같음</td><td data-c="0">0.4</td><td data-c="1">0.9</td><td data-c="2">6.6</td><td data-c="3">11.0</td></tr>
+      <tr><th scope="row">ESC 2022 (2019 updated RCRI)</th><td>30일 사망·MI·심정지 (사망 포함)</td><td data-c="0">4</td><td data-c="1">6.0</td><td data-c="2">10.1</td><td data-c="3">15</td></tr>
+      <tr><th scope="row">Smilowitz 2017, 미국 NIS</th><td>원내 MACCE (사망·AMI·허혈성 뇌졸중). ICD-9 기반 modified RCRI</td><td data-c="0">1.3</td><td data-c="1">3.4</td><td data-c="2">5.8</td><td data-c="3">3점 7.9 · 4점 9.3 · ≥5점 10.8</td></tr>
+      <tr><th scope="row">SNUBH 2020–21 (Choi 2026)</th><td>30일 원내 전체 사망</td><td data-c="0">0.1</td><td data-c="1">0.5</td><td data-c="2">2.1</td><td data-c="3">2.7</td></tr>
+     </tbody>
+    </table></div>
+    <p class="small">Lee 검증 코호트 95% CI: 0.05–1.5 / 0.3–2.1 / 3.9–10.3 / 5.8–18.4. ACC/AHA의 &lt;1% 경계와 나란히 놓을 수 있는 것은 사망을 뺀 Lee의 수치다. 사망을 포함한 ESC 2022 수치는 모든 층에서 몇 배 높다(RCRI 0: 4% 대 0.4%). Smilowitz 값은 보충 그림에서 읽은 값이고 층별 분모는 보고되지 않았다.</p>
+    </div>
+   </div>
+  </div>
+  <div role="tabpanel" id="tp_mica" aria-labelledby="tb_mica" hidden>
+   <div class="split wf">
+    <div>
+     <h3>NSQIP MICA (Gupta 2011)</h3>
+     <p class="small" style="margin-top:0">수술 중 또는 30일 내 심근경색·심정지 확률. 원문 Table 2의 로지스틱 회귀 계수로 계산한다. 변수는 수술 종류(21범주), 나이, ASA class, 기능 상태, 크레아티닌 &gt;1.5 mg/dL 다섯 개다.</p>
+     <div class="out" id="mOut" aria-live="polite"></div>
+     <h4 class="mt">원래 계산기</h4>
+     <ul class="plain">
+      <li><a href="https://www.surgicalriskcalculator.com/miorcardiacarrest" target="_blank" rel="noopener">Perioperative Cardiac Risk Calculator (MICA)</a> — Gupta 2011이 공개한 계산기의 현재 주소.</li>
+      <li><a href="https://riskcalculator.facs.org/RiskCalculator/" target="_blank" rel="noopener">ACS NSQIP Surgical Risk Calculator</a> — 수술을 CPT 코드로 고르고 환자 변수 21개로 MACE·사망 등 여러 결과를 계산한다. CPT 코드별 모형이라 이 페이지에서 재현하지 않는다. ACC/AHA 2024가 RCRI, MICA와 함께 드는 도구다.</li>
+     </ul>
+    </div>
+    <div>
+     <ul class="plain">
+      <li><b>결과 정의.</b> 심정지, 또는 MI: 연속 2유도 이상 ST 상승 &gt;1 mm·새 LBBB·새 Q파, 또는 허혈이 의심될 때 트로포닌 &gt;3×ULN. 수술 후 hs-cTn 선별로 찾는 심근손상은 예측하지 않는다(<a href="myocardial-injury.html">심근손상 페이지</a>).</li>
+      <li><b>자료.</b> 미국 ACS NSQIP 2007년 211,410명(사건 0.65%)으로 만들고 2008년 257,385명(0.54%)으로 검증했다. C 통계량 0.884(유도)와 0.874(검증). 같은 2008 자료에서 RCRI는 0.747이었다. 흔히 인용되는 "0.884 대 0.747"은 유도 값과 검증 자료 값을 비교한 것이다. 대동맥·말초혈관 수술만 보면 MICA 0.746, RCRI 0.591.</li>
+      <li><b>모형에 없는 것.</b> 심초음파, 판막질환, 부하검사, 부정맥은 NSQIP에 없던 변수다. 심부전은 후보였지만 예측인자로 남지 않았다(저자들은 기능 상태와 ASA에 이미 반영된 것으로 본다). 응급 수술은 전체 모형에는 들어갔으나 최종 5변수 모형에는 없다.</li>
+      <li><b>계수 반올림.</b> 원문 Table 2의 계수는 소수 둘째 자리까지다. 이 값으로 원문 예시 다섯 개를 계산하면 네 개는 0.1%p 안에서 맞고, 70세·ASA 5·완전 의존·크레아티닌 상승·췌십이지장절제 예시는 원문 30.23% 대신 30.6%가 나온다.</li>
+      <li><b>ACC/AHA 2024 기준.</b> Table 2는 elevated를 ≥1%로, Table 4와 Figure 1은 &gt;1%로 적는다. 결과가 정확히 1%일 때만 차이가 난다.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <div role="tabpanel" id="tp_dasi" aria-labelledby="tb_dasi" hidden>
+   <div class="split wf">
+    <div>
+     <h3>DASI (Duke Activity Status Index)</h3>
+     <p class="small" style="margin-top:0">일상 활동 12개를 할 수 있는지 물어 가중치를 더한다(0–58.2). 항목은 위 ⑤에서 DASI를 고르면 보인다.</p>
+     <div class="out" id="dOut" aria-live="polite"></div>
+    </div>
+    <div>
+     <ul class="plain">
+      <li>환산(ESC 2022): <b>VO₂max (mL/kg/min) = 0.43 × DASI + 9.6</b>, <b>METs = VO₂max / 3.5</b>.</li>
+      <li>DASI 34 기준은 METS 연구(N = 1401)에서 나왔다. 30일 사망·MI 증가와 연관되었고 RCRI에 정보를 더했으며, 임상의의 주관적 평가는 결과와 연관이 없었다. ESC는 &lt;34, ACC/AHA는 ≤34로 적는다. METS 연구 원문은 위키에 없어 어느 쪽이 맞는지 확인할 수 없다.</li>
+      <li>계단 2층: ESC 2014는 4 METs, ACC/AHA 2024는 "≈ &gt;4 METs"로 본다. ESC 2022는 METs가 "주관적 면담에 기반하고 가치가 입증되지 않았다"며 계단 2층 자가 보고 <span class="chip esc">IIa B</span>와 DASI로 바꿨다. ACC/AHA는 DASI 같은 구조화 평가 <span class="chip aha">2a B-NR</span>를 권하며 &lt;4 METs도 그대로 쓴다.</li>
+      <li>BASEL-PMI(n = 4560): 계단 2층 미만이면 30일 사망·MI·급성 HF·부정맥이 1.63배였고 RCRI에 더해졌다.</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+  <p class="src">출처: Lee 1999 Table 1·3·4; ESC 2022 §4.1.1 Table 6, §4.2, 권고표 6·9; ACC/AHA 2024 §3.1 Table 4, §3.2 Table 5; Smilowitz 2017 보충 eFigure 2; Choi 2026 Figure 1; Gupta 2011 Table 1·2와 본문.</p>
+ </div>
+</section>
+
+<section class="band alt" id="notest">
+ <div class="wrap">
+  <h2>하지 않아도 되는 검사</h2>
+  <p class="lead">두 지침이 가장 분명하게 일치하는 지점이다. <b>저위험 환자의 저위험 수술 전에는 ECG, 바이오마커, 심초음파, 부하 검사를 하지 않는다</b>(양쪽 모두 Class III). 검사는 결과가 관리를 바꿀 때만, 그리고 수술이 없어도 적응증이 되는 경우에만 한다.</p>
+  <div class="pair">
+   <div class="esc">
+    <h4>ESC 2022 — 권고하지 않음</h4>
+    <ul class="plain">
+     <li>저위험 환자의 저·중간위험 NCS 전 루틴 ECG, hs-cTn T/I, BNP/NT-proBNP <span class="chip esc harm">III B</span></li>
+     <li>루틴 수술 전 LV 기능 평가 <span class="chip esc harm">III C</span></li>
+     <li>루틴 부하 영상 <span class="chip esc harm">III C</span></li>
+     <li>안정 CCS 환자의 저·중간위험 NCS 전 루틴 ICA <span class="chip esc harm">III C</span></li>
+     <li>CCS 환자의 저·중간위험 NCS 전 루틴 재관류 <span class="chip esc harm">III B</span></li>
+     <li>루틴 수술 전 경동맥 영상 <span class="chip esc harm">III C</span></li>
+     <li>예정 PAD·AAA 수술 전 루틴 CPET <span class="chip esc harm">III C</span></li>
+    </ul>
+   </div>
+   <div class="aha">
+    <h4>ACC/AHA 2024 — 권고하지 않음</h4>
+    <ul class="plain">
+     <li>저위험 시술을 받는 무증상 환자의 루틴 ECG <span class="chip aha harm">3: No Benefit B-NR</span></li>
+     <li>무증상·안정 환자의 루틴 LV 기능 평가 <span class="chip aha harm">3: No Benefit B-NR</span></li>
+     <li>저위험, 적절한 기능적 용량에 안정 증상, 또는 저위험 시술에서 루틴 부하 검사 <span class="chip aha harm">3: No Benefit B-R</span>, 루틴 CCTA <span class="chip aha harm">3: No Benefit B-NR</span></li>
+     <li>루틴 수술 전 ICA <span class="chip aha harm">3: No Benefit C-LD</span></li>
+     <li>비좌주간부 CAD의 루틴 수술 전 재관류 <span class="chip aha harm">3: No Benefit B-R</span></li>
+     <li>저위험 NCS 후 증상 없는 루틴 cTn 선별 <span class="chip aha harm">3: No Benefit B-NR</span></li>
+     <li>긴급·응급 수술에서 CCTA: "금기이며 해로울 수 있다" (서술)</li>
+    </ul>
+   </div>
+  </div>
+  <h3 class="mt">근거</h3>
+  <ul class="plain">
+   <li><b>ECG</b>: 쇄석술 환자 30 892명에서 수술 전 ECG로 13건(0.04%)이 취소되었고, 이후 검사에서 이상이 확인된 경우는 1건이었다. 우연히 발견된 Q파나 BBB는 "관상동맥 재관류 결정으로 이어져서는 안 된다" (ACC/AHA 2024).</li>
+   <li><b>TTE</b>: 고위험 NCS 전 루틴 TTE는 수술 후 MACE를 줄이지 못했고 임상 모델에 더하는 것이 없었다 (ESC 2022). 성향 코호트(n = 70 996)와 VA 자료에서도 더 나은 결과와 연관이 없었다 (ACC/AHA 2024). 적응증이 되는 심초음파는 <a href="preop-echo.html">수술 전 심초음파</a> 페이지에 있다.</li>
+   <li><b>부하 검사와 재관류</b>: 목표는 CAD를 찾는 것이 아니라 재관류가 결과를 개선할 환자, 곧 좌주간부 질환이나 LVEF가 낮은 중증 다혈관 질환을 찾는 것이다. CARP(510명, 주요 혈관 수술)에서 재관류는 수술을 36일 늦췄고 30일 MI와 2.7년 사망에는 차이가 없었다.</li>
+   <li><b>매우 저위험 시술</b>: 백내장 등 안과, 치과, 내시경, 피부 생검은 추가 검사의 이득이 드물다 (ACC/AHA 2024, 서술).</li>
+   <li><b>비용</b>: 저위험 환자에서 루틴 ECG와 부하 검사를 없애면 비용이 절감된다. 바이오마커의 경제적 가치는 "불확실"하다 (ACC/AHA 2024 §11).</li>
+  </ul>
+  <p class="src">출처: ESC 2022 권고표 7–10·19, §4.5, §6.9–6.10; ACC/AHA 2024 §1.5, §4.1–4.6, §6.1, §9.1, §11.</p>
+ </div>
+</section>
+
+<section class="band" id="cmp">
+ <div class="wrap">
+  <h2>ESC 2022 대 ACC/AHA 2024 — 어디서 갈라지나</h2>
+  <p>등급과 근거 수준은 각 지침의 개별 권고표에서 옮겼다. ESC의 "중간·고위험 NCS 전"과 ACC/AHA의 "elevated-risk NCS"는 겹치지만 같은 집단이 아니라는 점을 기억하고 읽는다. 약물과 수술 후 행은 짧게 두었다. 자세한 내용은 <a href="medications.html">주술기 약물</a>, <a href="myocardial-injury.html">수술 후 심근 손상</a> 페이지에 있다.</p>
+  <div class="tabs" id="flt" role="group" aria-label="주제로 거르기">
+   <button type="button" data-t="all" aria-pressed="true">전체</button>
+   <button type="button" data-t="risk" aria-pressed="false">위험 평가</button>
+   <button type="button" data-t="bio" aria-pressed="false">바이오마커</button>
+   <button type="button" data-t="img" aria-pressed="false">영상·검사</button>
+   <button type="button" data-t="rev" aria-pressed="false">재관류</button>
+   <button type="button" data-t="med" aria-pressed="false">약물</button>
+   <button type="button" data-t="post" aria-pressed="false">수술 후</button>
+  </div>
+  <p class="small" id="fltOut" aria-live="polite"></p>
+  <div class="scrollx"><table class="stack" id="dt">
+   <thead><tr><th>질문</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th><th>비고</th></tr></thead>
+   <tbody data-t="risk">
+    <tr class="grp"><th colspan="4">위험 평가</th></tr>
+    <tr><th scope="row">수술 위험 분류</th><td>3단계, 수술만: &lt;1% · 1–5% · &gt;5% 30일 CV 사망·MI·뇌졸중, 시술 목록</td><td>2단계, 환자+수술: &lt;1% 대 ≥1% MACE</td><td>근본적 차이. ACC/AHA Table 2는 ≥1%, 각주와 Figure 1은 &gt;1%</td></tr>
+    <tr><th scope="row">위험 점수</th><td>특정 점수 권고 없음 (Table 6에 RCRI, Gupta, ACS NSQIP, SORT, AUB-HAS2 수록)</td><td>알려진 CVD에서 검증된 도구 <span class="chip aha">2a B-NR</span>; 특정 지수 우선 근거 없음</td><td>ESC 2014는 Lee·NSQIP <span class="chip esc">I B</span>였다. 유럽은 점수에서 멀어졌다</td></tr>
+    <tr><th scope="row">알고리즘 순서</th><td>병력·진찰 → 나이·위험군 × 수술 위험별 ECG·바이오마커·기능적 용량 → TTE·부하 영상</td><td>계산기 + 위험 수정인자 → 기능적 용량 → "검사가 결정을 바꾸나?" → 바이오마커 → 부하 검사·CCTA</td><td>ESC는 넓게 일찍, ACC/AHA는 먼저 거르고 늦게 검사</td></tr>
+    <tr><th scope="row">나이</th><td>≥65세 자체가 CV 위험인자 → 중간·고위험 NCS 전 ECG·바이오마커</td><td>≥65세는 바이오마커 대상. 위험인자 목록은 여성 &gt;65세, 남성 &gt;55세</td><td></td></tr>
+    <tr><th scope="row">기능적 용량</th><td>계단 2층 자가 보고 <span class="chip esc">IIa B</span>; DASI &lt;34</td><td>DASI 같은 구조화 평가 <span class="chip aha">2a B-NR</span>; 불량 = &lt;4 METs 또는 DASI ≤34</td><td>같은 METS 연구 기준, 부등호만 다름. ESC는 METs를 불신</td></tr>
+    <tr><th scope="row">노쇠</th><td>≥70세, 중간·고위험 NCS: 선별 <span class="chip esc">IIa B</span></td><td>≥65세(노쇠해 보이면 &lt;64세도), elevated-risk NCS: 평가 <span class="chip aha">2a B-NR</span></td><td>ACC/AHA 문구에서 64세는 비어 있다</td></tr>
+    <tr><th scope="row">먼저 치료할 상태</th><td>ACS, 비대상성 HF(예정 NCS 권고 안 함), 급성 심낭염, 임박한 탐포나데</td><td>ACS, 불안정 부정맥, 비대상성 HF (Figure 1, 3단계)</td><td></td></tr>
+   </tbody>
+   <tbody data-t="bio">
+    <tr class="grp"><th colspan="4">바이오마커</th></tr>
+    <tr><th scope="row">수술 전 트로포닌</th><td>hs-cTn T/I <span class="chip esc">I B</span></td><td>cTn <span class="chip aha">2b B-NR</span></td><td>두 등급 차이</td></tr>
+    <tr><th scope="row">수술 전 BNP/NT-proBNP</th><td><span class="chip esc">IIa B</span></td><td><span class="chip aha">2a B-NR</span></td><td>같은 강도, 다른 기준치</td></tr>
+    <tr><th scope="row">NP 기준치</th><td>BNP ≥35 pg/mL; NT-proBNP ≥125 pg/mL</td><td>BNP &gt;92 ng/L; NT-proBNP ≥300 ng/L (Figure 1)</td><td>ng/L = pg/mL. ACC/AHA가 2.4–2.6배 높다. ESC는 HF 진단 기준값, ACC/AHA는 주술기 예후 기준값</td></tr>
+    <tr><th scope="row">바이오마커 대상</th><td>알려진 CVD, CV 위험인자(≥65세 포함), 증상; 중간·고위험 NCS 전</td><td>알려진 CVD, ≥65세, 또는 증상 있는 ≥45세; elevated-risk NCS</td><td></td></tr>
+   </tbody>
+   <tbody data-t="img">
+    <tr class="grp"><th colspan="4">영상·검사</th></tr>
+    <tr><th scope="row">수술 전 ECG</th><td>CVD·위험인자(≥65세 포함)·증상, 중간·고위험 NCS <span class="chip esc">I C</span>; 45–65세 CVD 없음, 고위험 NCS <span class="chip esc">IIa C</span></td><td>알려진 CVD·증상, elevated-risk <span class="chip aha">2a B-NR</span>; 무증상·CVD 없음, elevated-risk <span class="chip aha">2b B-NR</span>; 저위험 <span class="chip aha harm">3: No Benefit B-NR</span></td><td></td></tr>
+    <tr><th scope="row">TTE</th><td>기능 불량 및/또는 NP 상승, 또는 심잡음, 고위험 NCS 전 <span class="chip esc">I B</span>; 루틴 LV 평가 <span class="chip esc harm">III C</span></td><td>새 호흡곤란·HF 징후·심실기능 악화 의심 <span class="chip aha">1 B-NR</span>; 루틴 <span class="chip aha harm">3: No Benefit B-NR</span></td><td>ESC는 바이오마커가 촉발하는 심초음파가 Class I. <a href="preop-echo.html">심초음파 페이지</a></td></tr>
+    <tr><th scope="row">FoCUS</th><td>지연을 피하기 위한 TTE 대안 <span class="chip esc">IIb B</span></td><td>설명 안 되는 수술 중 불안정에서 응급 FoCUS·TEE <span class="chip aha">2a C-LD</span>; TTE를 대신하지 않음</td><td></td></tr>
+    <tr><th scope="row">부하 영상</th><td>고위험 예정 NCS + 기능 불량 + CAD 가능성 높음 또는 임상 위험 높음 <span class="chip esc">I B</span></td><td>elevated-risk + 기능 불량·미상 + 계산 위험 상승 <span class="chip aha">2b B-NR</span></td><td>두 등급 차이</td></tr>
+    <tr><th scope="row">CCTA</th><td>CAD 배제: CCS 의심 또는 바이오마커 음성 NSTE-ACS(저–중등도 가능성), 기능 검사 부적합 <span class="chip esc">IIa C</span></td><td>고위험 해부(좌주간부 ≥50%, 3혈관 ≥70%) 발견 <span class="chip aha">2b B-NR</span>; 2년 내 CAC 0 → 진행</td><td>CAC 0 규칙은 ACC/AHA에만</td></tr>
+    <tr><th scope="row">침습적 관상동맥조영</th><td>비수술 환경과 같은 적응증 <span class="chip esc">I C</span>; 안정 CCS, 저·중간위험 NCS 전 루틴 <span class="chip esc harm">III C</span></td><td>루틴 <span class="chip aha harm">3: No Benefit C-LD</span>; 적응증은 비수술 환경과 같음</td><td></td></tr>
+   </tbody>
+   <tbody data-t="rev">
+    <tr class="grp"><th colspan="4">재관류</th></tr>
+    <tr><th scope="row">수술 전 ACS</th><td>NCS를 안전하게 미룰 수 있으면(예: ≥3개월) ACS 일반 진료 <span class="chip esc">I A</span></td><td>적절한 재관류와 수술 연기 <span class="chip aha">1 C-LD</span></td><td></td></tr>
+    <tr><th scope="row">좌주간부 질환</th><td>허혈 범위·증상·혈관조영(예: 좌주간부)에 따라 고위험 예정 NCS 전 재관류 고려 <span class="chip esc">IIb B</span></td><td>좌주간부 ≥50% CCD: 재관류와 수술 연기 <span class="chip aha">2a C-LD</span></td><td></td></tr>
+    <tr><th scope="row">예방적 재관류</th><td>CCS, 저·중간위험 NCS 전 루틴 <span class="chip esc harm">III B</span></td><td>비좌주간부 CAD 루틴 <span class="chip aha harm">3: No Benefit B-R</span></td><td>CARP</td></tr>
+    <tr><th scope="row">예정 PCI 후 NCS 시기</th><td>6개월 <span class="chip esc">I A</span></td><td>DES ≥6개월 <span class="chip aha">2a B-NR</span></td><td>ESC가 더 강함</td></tr>
+    <tr><th scope="row">ACS-PCI 후</th><td>12개월 <span class="chip esc">I A</span></td><td>≥12개월 <span class="chip aha">1 B-NR</span></td><td>기간 일치</td></tr>
+    <tr><th scope="row">시간 민감 NCS (PCI 후)</th><td>예정 PCI 후 DAPT ≥1개월 <span class="chip esc">I B</span>; 고위험 PCI ≥3개월 <span class="chip esc">IIa C</span></td><td>DES 후 ≥3개월 <span class="chip aha">2b B-NR</span>; ≤30일 <span class="chip aha harm">3: Harm B-NR</span></td><td>ESC는 1개월을 허용하고 ACC/AHA는 ≤30일을 해롭다고 본다</td></tr>
+   </tbody>
+   <tbody data-t="med">
+    <tr class="grp"><th colspan="4">약물 — 자세히는 <a href="medications.html">medications.html</a></th></tr>
+    <tr><th scope="row">베타차단제 시작</th><td>고위험 NCS + RCRI 위험인자 ≥2 <span class="chip esc">IIb A</span>; 루틴 시작 <span class="chip esc harm">III A</span></td><td>새 적응증이면 &gt;7일 전 <span class="chip aha">2b B-NR</span>; 수술 당일 시작 <span class="chip aha harm">3: Harm B-R</span></td><td></td></tr>
+    <tr><th scope="row">스타틴 시작</th><td>적응증이 있으면 <span class="chip esc">IIa C</span></td><td>ASCVD 기준 충족 statin-naive <span class="chip aha">1 B-R</span></td><td>같은 LOAD 근거, 두 등급 차이</td></tr>
+    <tr><th scope="row">RAAS 억제제</th><td>HF 없음: 수술 당일 중단 <span class="chip esc">IIa B</span></td><td>고혈압: 24 h 전 중단 <span class="chip aha">2b B-R</span>; HFrEF 지속 <span class="chip aha">2a C-EO</span></td><td></td></tr>
+    <tr><th scope="row">SGLT2 억제제</th><td>중간·고위험 NCS ≥3일 전 중단 <span class="chip esc">IIa C</span></td><td>3일(ertugliflozin 4일) 전 중단 <span class="chip aha">1 C-LD</span></td><td></td></tr>
+   </tbody>
+   <tbody data-t="post">
+    <tr class="grp"><th colspan="4">수술 후 — 자세히는 <a href="myocardial-injury.html">myocardial-injury.html</a></th></tr>
+    <tr><th scope="row">트로포닌 감시</th><td>24·48 h <span class="chip esc">I B</span></td><td>24·48 h <span class="chip aha">2b B-NR</span>; 저위험 NCS <span class="chip aha harm">3: No Benefit B-NR</span></td><td>시점은 같고 두 등급 차이</td></tr>
+    <tr><th scope="row">손상 용어</th><td>PMI(넓음); MINS는 CAD·허혈 기전의 부분집합</td><td>MINS = 허혈성으로 추정되는 cTn 상승, UDMI 기준 없음</td><td>같은 약어, 다른 집합</td></tr>
+    <tr><th scope="row">MINS 치료</th><td>dabigatran <span class="chip esc">IIb B</span></td><td>항혈전 치료 <span class="chip aha">2b C-LD</span>; 외래 추적 <span class="chip aha">2a B-NR</span></td><td>둘 다 MANAGE 근거</td></tr>
+   </tbody>
+  </table></div>
+  <p class="src">출처: ESC 2022 개별 권고표 1–34(§12 요약표는 추출본에서 등급 열이 한 줄 밀려 쓰지 않음), Table 5–6, Figure 2; ACC/AHA 2024 개별 권고표, Table 2, Figure 1; ESC 2014 §3 (위험 지수 I B). 좌주간부·예방적 재관류 행은 ESC 권고표 19, ACC/AHA §6.1.</p>
+ </div>
+</section>
+
+<footer class="band" id="refs">
+ <div class="wrap">
+  <h3>출처</h3>
+  <ol>
+   <li>Halvorsen S, Mehilli J, Cassese S, Hall TS, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <i>Eur Heart J</i> 2022;43(39):3826-3924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
+   <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. <i>Circulation</i> 2024;150:e351-e442. <a href="https://doi.org/10.1161/CIR.0000000000001285">doi:10.1161/CIR.0000000000001285</a>. <i>J Am Coll Cardiol</i>에 동시 게재되었으며, 이 페이지는 Circulation판을 사용했다.</li>
+   <li>Lee TH, Marcantonio ER, Mangione CM, Thomas EJ, Polanczyk CA, Cook EF, et al. Derivation and prospective validation of a simple index for prediction of cardiac risk of major noncardiac surgery. <i>Circulation</i> 1999;100(10):1043-1049. <a href="https://doi.org/10.1161/01.CIR.100.10.1043">doi:10.1161/01.CIR.100.10.1043</a></li>
+   <li>Gupta PK, Gupta H, Sundaram A, Kaushik M, Fang X, Miller WJ, et al. Development and validation of a risk calculator for prediction of cardiac risk after surgery. <i>Circulation</i> 2011;124:381-387. <a href="https://doi.org/10.1161/CIRCULATIONAHA.110.015701">doi:10.1161/CIRCULATIONAHA.110.015701</a></li>
+   <li>Smilowitz NR, Gupta N, Ramakrishna H, Guo Y, Berger JS, Bangalore S. Perioperative major adverse cardiovascular and cerebrovascular events associated with noncardiac surgery. <i>JAMA Cardiol</i> 2017;2(2):181-187. <a href="https://doi.org/10.1001/jamacardio.2016.4792">doi:10.1001/jamacardio.2016.4792</a></li>
+   <li>Choi HM, Kim Y, Kim J, Park J, Lee JH, Yoon YE, et al. Artificial intelligence-enhanced ECG score for perioperative risk assessment in non-cardiac surgery. <i>Eur Heart J Digit Health</i> 2026;7(2):ztag006. <a href="https://doi.org/10.1093/ehjdh/ztag006">doi:10.1093/ehjdh/ztag006</a></li>
+   <li>Kristensen SD, Knuuti J, Saraste A, Anker S, Bøtker HE, De Hert S, et al. 2014 ESC/ESA Guidelines on non-cardiac surgery: cardiovascular assessment and management. <i>Eur Heart J</i> 2014;35:2383-2431. <a href="https://doi.org/10.1093/eurheartj/ehu282">doi:10.1093/eurheartj/ehu282</a></li>
+  </ol>
+  <p class="small">관련 페이지: <a href="index.html">주술기 노트</a> · <a href="preop-echo.html">수술 전 심초음파</a> · <a href="ai-ecg.html">AI-ECG</a> · <a href="medications.html">주술기 약물</a> · <a href="myocardial-injury.html">수술 후 심근 손상</a> · <a href="conditions.html">질환별</a></p>
+  <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
+ </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const E=t=>`<span class="chip esc">${t}</span>`, EH=t=>`<span class="chip esc harm">${t}</span>`;
+const A=t=>`<span class="chip aha">${t}</span>`, AH=t=>`<span class="chip aha harm">${t}</span>`;
+const ck=id=>$(id).checked;
+const rv=n=>document.querySelector(`input[name="${n}"]:checked`).value;
+const num=id=>{const v=$(id).value.trim();if(v==='')return null;const x=Number(v);return Number.isFinite(x)&&x>=0?x:null};
+const fmt=x=>String(Math.round(x*100)/100);
+
+const TESTS=[['ecg','12-유도 ECG'],['tn','수술 전 hs-troponin'],['np','BNP/NT-proBNP'],['fc','기능적 용량 평가'],['fr','노쇠 선별'],['tte','TTE'],['si','부하 영상'],['ccta','CCTA'],['ica','침습적 관상동맥조영'],['post','수술 후 트로포닌']];
+const VL={do:'권고',may:'고려',cond:'조건부',none:'안 함',na:'해당 없음'};
+const PR={do:4,cond:3,may:2,none:1,na:0};
+const GRP={do:'do',may:'may',cond:'cond',none:'none',na:'none'};
+function bag(){const T={};return{T,
+ add(k,g,h){if(!T[k])T[k]={g,it:[]};else if(PR[g]>PR[T[k].g])T[k].g=g;if(h)T[k].it.push(h)},
+ def(k,g,h){if(!T[k])T[k]={g,it:h?[h]:[]}}}}
+
+function read(){
+ const o=$('proc').selectedOptions[0];
+ const s={urg:rv('urg'),sex:rv('sex'),age:num('age'),
+  proc:{n:o.textContent,t:o.dataset.t,cea:!!o.dataset.cea,vlow:!!o.dataset.vlow},hrs:ck('hrs'),
+  rf:{htn:ck('htn'),smk:ck('smk'),lip:ck('lip'),dm:ck('dm')||ck('ins'),fhx:ck('fhx'),obes:ck('obes'),ckd:ck('ckd'),ca:ck('ca')},
+  cv:{ihd:ck('ihd'),hf:ck('hf'),cvd:ck('cvd')||ck('rstroke'),oth:ck('ocvd')},
+  ins:ck('ins'),cr:ck('cr'),
+  mod:{svhd:ck('svhd'),sph:ck('sph'),chd:ck('chd'),pci:ck('pci'),rstroke:ck('rstroke'),cied:ck('cied'),frail:ck('frail')},
+  un:{acs:ck('acs'),arrh:ck('arrh'),dhf:ck('dhf')},
+  sy:{dysp:ck('dysp'),mur:ck('mur'),chest:ck('chest'),oth:ck('oth')},fhcm:ck('fhcm'),
+  unq:rv('unq'),syq:rv('syq'),modq:rv('modq'),
+  fcm:rv('fcm'),chg:rv('chg'),
+  ecg:$('ecg').value,ntp:num('ntp'),bnp:num('bnp'),tn:rv('tn'),cac0:ck('cac0'),calc:rv('calc'),oc:rv('oc')};
+ s.stairs=s.fcm==='st'?rv('stairs'):'u';s.dasi=s.fcm==='dasi'?dasiScore():null;
+ s.mica=micaP(s.age);
+ s.known=Object.values(s.cv).some(Boolean)||s.mod.svhd||s.mod.sph||s.mod.chd||s.mod.pci||s.mod.cied;
+ s.sym=Object.values(s.sy).some(Boolean);
+ s.rcriItems=[['고위험 수술',s.hrs],['IHD',s.cv.ihd],['HF',s.cv.hf],['뇌혈관질환',s.cv.cvd],['인슐린',s.ins],['크레아티닌',s.cr]].filter(x=>x[1]).map(x=>x[0]);
+ s.rcri=s.rcriItems.length;
+ s.hcr=s.cv.ihd||s.cv.hf||s.cv.cvd||s.ins||s.cr;
+ const d=s.dasi,st=s.stairs;
+ s.fcE=(d!==null&&d<34)||st==='n'?'poor':(d===null&&st==='u')?'unk':'ok';
+ s.fcA=(d!==null&&d<=34)||st==='n'?'poor':(d===null&&st==='u')?'unk':'ok';
+ const why=[];if(st==='n')why.push('계단 2층 불가');else if(st==='y')why.push('계단 2층 가능');if(d!==null)why.push('DASI '+fmt(d));
+ s.fcWhy=why.length?why.join(', '):'미평가';
+ const npIn=s.ntp!==null||s.bnp!==null;
+ s.npE=npIn?((s.ntp!==null&&s.ntp>=125)||(s.bnp!==null&&s.bnp>=35)):null;
+ s.npA=npIn?((s.ntp!==null&&s.ntp>=300)||(s.bnp!==null&&s.bnp>92)):null;
+ s.npTxt=[s.ntp!==null?'NT-proBNP '+fmt(s.ntp):'',s.bnp!==null?'BNP '+fmt(s.bnp):''].filter(Boolean).join(', ');
+ return s;
+}
+const FCL={poor:'불량',ok:'적절',unk:'미평가'};
+
+function escPath(s){
+ const st=[],b=bag(),L=(k,h,c)=>st.push({k,h,c});
+ const t=s.proc.t,TN={low:'저위험',int:'중간위험',high:'고위험'}[t],age=s.age;
+ if(s.urg==='em'||s.urg==='ur'){
+  L('0 · 시급성',`${s.urg==='em'?'응급(immediate)':'긴급(urgent)'} NCS → <b>심장 검사 시행 불가.</b> 수술 후 면밀히 추적하고 심장질환을 관리한다 (Figure 2).`,'end');
+  if(s.sy.chest)L('흉통',`미진단 CAD를 시사하는 흉통 + 급성 NCS → 다학제로 총위험이 가장 낮은 치료 선택 ${E('I C')}. ECG·트로포닌으로 ACS 확인·배제 (서술).`);
+  TESTS.forEach(([k])=>b.def(k,'na','시행 불가'));
+  return{st,T:b.T,head:'응급·긴급 NCS',nx:'검사 없이 수술 진행'};
+ }
+ L('0 · 시급성',s.urg==='ts'?'시간 민감 NCS → <b>다학제 팀이 개별화된 심장 검사를 결정</b>. 시간이 있으면 예정 수술처럼 관리 (아래 흐름).':'예정 NCS → 전체 흐름.');
+ if(s.un.acs||s.un.dhf){
+  if(s.un.acs)L('ACS',`비수술 환경의 ACS 지침대로 진단·치료. NCS를 안전하게 미룰 수 있으면(예: ≥3개월) ACS 일반 진료 ${E('I A')}. 수술 전 culprit 병변만 치료하는 것도 합리적 (서술).`,'hi');
+  if(s.un.dhf)L('비대상성 HF','비대상성 심부전에서 예정 NCS는 권고되지 않는다 (서술). 먼저 안정화.','hi');
+  TESTS.forEach(([k])=>b.def(k,'na','먼저 치료'));
+  return{st,T:b.T,head:'불안정 상태',nx:'먼저 치료',hi:true};
+ }
+ if(s.un.arrh)L('불안정 부정맥','Figure 2에 별도 분기는 없다. 부정맥 권고는 <a href="conditions.html">질환별 페이지</a>.');
+ L('1 · 모든 환자',`병력·진찰 ${E('I C')}, 기본 혈액검사(Hb, 신기능). 금연 권고 ${E('I')}, 지침 치료 최적화 ${E('I C')}.`);
+ const rf=s.rf.htn||s.rf.smk||s.rf.lip||s.rf.dm||s.rf.fhx,cond=s.rf.obes||s.rf.ckd||s.rf.ca;
+ const grp=s.known?'C':(age>=65||rf||cond)?'B':'A';
+ const GN={A:'<65세, CVD·위험인자 없음',B:'≥65세 또는 CV 위험인자',C:'확립된 CVD'}[grp];
+ const pop=grp!=='A'||s.sym;
+ let g2=`<b>${esc(GN)} × ${TN} NCS</b>`;
+ if(grp==='A'&&s.sym)g2+='. 증상·징후가 있어 권고표 7 대상';
+ if(grp==='B'&&!(age>=65||rf))g2+='. 미진단 CVD 위험 상태(비만·신장질환·암)를 위험인자처럼 다룸';
+ const npE=s.npE;
+ if(t==='low'){
+  if(!pop){L('2 · 환자군 × 수술',`${g2}: 추가 검사 없음. 저위험 환자의 저·중간위험 NCS 전 루틴 ECG·hs-cTn·NP ${EH('III B')}.`);['ecg','tn','np'].forEach(k=>b.add(k,'none',EH('III B')));}
+  else L('2 · 환자군 × 수술',`${g2}: Figure 2 — 추가 검사 없음.${grp==='C'?' 질환별 권고는 <a href="conditions.html">질환별 페이지</a>.':''}`);
+ }else if(!pop){
+  if(t==='int'){L('2 · 환자군 × 수술',`${g2}: 추가 검사 없음. 저위험 환자의 저·중간위험 NCS 전 루틴 ECG·hs-cTn·NP ${EH('III B')}.`);['ecg','tn','np'].forEach(k=>b.add(k,'none',EH('III B')));}
+  else if(age>=45){L('2 · 환자군 × 수술',`${g2}: ECG와 바이오마커 고려 ${E('IIa C')}.${age===45?'<span class="note">45세 경계: Figure 2는 ">45세", 권고표 3은 "45–65세".</span>':''}`);['ecg','tn','np'].forEach(k=>b.add(k,'may',E('IIa C')));}
+  else L('2 · 환자군 × 수술',`${g2}: 45세 미만이라 ECG·바이오마커 고려 대상이 아님. 추가 검사 없음.`);
+ }else{
+  const fr=age>=70?` 노쇠 선별 ${E('IIa B')} (≥70세).`:'';
+  L('2 · 환자군 × 수술',`${g2}: ECG ${E('I C')}, hs-cTn T/I 수술 전 + 24·48 h ${E('I B')}, BNP/NT-proBNP ${E('IIa B')}, 기능적 용량 ${E('IIa B')}.${fr}${grp==='C'&&t==='high'?' <b>심장내과 협진 → 다학제 결정.</b>':''}<span class="note">기능적 용량: <b>${FCL[s.fcE]}</b> (${esc(s.fcWhy)}). 불량 = DASI &lt;34 또는 계단 2층 불가.</span>`);
+  b.add('ecg','do',E('I C'));b.add('tn','do',E('I B'));b.add('np','may',E('IIa B'));b.add('fc','may',E('IIa B')+' 계단 2층·DASI');b.add('post','do',E('I B')+' 24·48 h');
+  if(age>=70)b.add('fr','may',E('IIa B')+' ≥70세');
+ }
+ if(s.fhcm){L('가족력',`유전성 심근병증 가족력 → 나이·증상과 무관하게 ECG와 TTE ${E('I C')}.`);b.add('ecg','do',E('I C')+' 가족력');b.add('tte','do',E('I C')+' 가족력');}
+ if(s.sy.dysp){
+  L('호흡곤란·부종',`ECG와 NT-proBNP/BNP ${E('I C')} (확실한 비심장성 원인이 없으면). ${npE===true?'<b>NP 상승 → TTE</b> '+E('I C')+'.':npE===false?'NP 정상 → 다른 원인 탐색.':'NP 상승이면 TTE '+E('I C')+' (NP 검사가 불가하면 TTE 고려).'}`);
+  b.add('ecg','do',E('I C')+' 호흡곤란');b.add('np','do',E('I C')+' 호흡곤란');
+  if(npE===true)b.add('tte','do',E('I C')+' NP 상승');else if(npE===null)b.add('tte','cond',E('I C')+' NP 상승 시');
+ }
+ if(s.sy.mur){
+  if(s.sy.dysp||s.sy.chest||s.sy.oth){L('심잡음',`증상·징후를 동반한 새 심잡음 → NCS 전 TTE ${E('I C')}.`);b.add('tte','do',E('I C')+' 심잡음+증상');}
+  else if(t==='high'){L('심잡음',`고위험 NCS 전 심잡음 → TTE ${E('I B')} (권고표 8). 유의한 병변을 시사하는 심잡음은 ${E('I C')} (권고표 4).`);b.add('tte','do',E('I B')+' 심잡음');}
+  else if(t==='int'){L('심잡음',`다른 증상·징후 없는 새 심잡음 → 중등도 위험 NCS 전 TTE 고려 ${E('IIa C')}.<span class="note">Table 4A는 "중등도·고위험 NCS 전"으로 적었다.</span>`);b.add('tte','may',E('IIa C')+' 심잡음');}
+  else L('심잡음','저위험 NCS: 무증상 심잡음에 대한 별도 권고 없음.');
+ }
+ if(s.sy.chest)L('흉통',s.urg==='ts'?'시간 민감 NCS: ECG와 트로포닌으로 ACS 확인·배제 (서술).':`미진단 CAD를 시사하는 흉통 + 예정 NCS → 비수술 지침대로 추가 진단 ${E('I C')}.`);
+ if(t!=='low'){
+  const npUnk=npE===null&&(pop||(t==='high'&&age>=45)),why=[];
+  if(s.fcE==='poor')why.push('기능 불량');if(npE===true)why.push('NP 상승');
+  if(t==='high'){
+   if(why.length){L('TTE',`${why.join('·')} + 고위험 NCS → TTE ${E('I B')}.`);b.add('tte','do',E('I B'));}
+   else if(s.fcE==='unk'||npUnk){L('TTE',`기능 불량 또는 NP 상승(NT-proBNP ≥125 / BNP ≥35 pg/mL)이면 TTE ${E('I B')}.`);b.add('tte','cond',E('I B')+' 기능 불량·NP 상승 시');}
+   if(s.sym){L('TTE',`새 CVD 의심·설명 안 되는 증상 + 고위험 NCS → TTE 고려 ${E('IIa B')}.`);b.add('tte','may',E('IIa B')+' 증상');}
+  }else{
+   if(s.ecg==='isch'||s.ecg==='oth')why.push('ECG 이상');if(s.hcr)why.push('RCRI 임상 위험인자');
+   if(why.length){L('TTE',`${why.join('·')} + 중간위험 NCS → TTE 고려 ${E('IIb B')}.`);b.add('tte','may',E('IIb B'));}
+   else if(pop&&(s.fcE==='unk'||npUnk||s.ecg==='none')){L('TTE',`기능 불량·ECG 이상·NP 상승·임상 위험인자 ≥1 중 하나면 TTE 고려 ${E('IIb B')}.`);b.add('tte','cond',E('IIb B')+' 조건 충족 시');}
+  }
+ }
+ b.def('tte','none',EH('III C')+' 루틴 LV 평가');
+ const rf5=[s.rf.lip,s.rf.dm,s.rf.htn,s.rf.smk,s.rf.fhx].filter(Boolean).length,hl=rf5>=2||s.ecg==='isch';
+ if(t==='high'){
+  const w=[];if(hl)w.push(rf5>=2?'CAD 가능성 높음(위험인자 ≥2)':'CAD 가능성 높음(안정 시 Q파·ST-T 변화)');if(s.hcr)w.push('임상 위험 높음(RCRI 임상 항목 ≥1)');
+  const el=s.urg==='ts'?'고위험 NCS(권고 문구는 "예정")':'고위험 예정 NCS';
+  if(s.fcE==='poor'&&w.length){L('부하 영상',`${el} + 기능 불량 + ${w.join(' / ')} → 부하 영상 ${E('I B')}.`);b.add('si','do',E('I B'));}
+  else if(s.fcE==='poor'&&!s.sym&&s.mod.pci){L('부하 영상',`무증상 + 기능 불량 + PCI·CABG 병력 + 고위험 NCS → 부하 영상 고려 ${E('IIa C')}.`);b.add('si','may',E('IIa C'));}
+  else if(s.fcE==='unk'&&w.length){L('부하 영상',`기능적 용량이 불량이면 부하 영상 ${E('I B')} (${w.join(' / ')}).`);b.add('si','cond',E('I B')+' 기능 불량 시');}
+  else if(s.fcE==='poor'){L('부하 영상',`기능 불량이지만 계산된 기준(위험인자 ≥2, Q파·ST-T 변화, RCRI 임상 항목) 미충족. 검사 전 확률 &gt;15%이거나 CAD를 시사하는 LV 기능 저하가 있으면 ${E('I B')}.`);b.add('si','cond',E('I B')+' CAD 가능성 높으면');}
+ }else if(t==='int'&&s.hcr){
+  if(s.fcE==='poor'){L('부하 영상',`중간위험 NCS + 임상 위험인자 + 기능 불량, 허혈이 우려되면 부하 영상 고려 ${E('IIb B')}.`);b.add('si','may',E('IIb B'));}
+  else if(s.fcE==='unk')b.add('si','cond',E('IIb B')+' 기능 불량 시');
+ }
+ b.def('si','none',EH('III C')+' 루틴');
+ if(t!=='low'){
+  if(s.sy.chest){L('CCTA',`CCS 의심(저–중등도 가능성) → 비긴급 ${TN} NCS 전 CAD 배제 목적 CCTA 고려 ${E('IIa C')}.`);b.add('ccta','may',E('IIa C')+' CCS 의심');}
+  else if(b.T.si.g!=='none')b.add('ccta','cond',E('IIa C')+' 기능 검사 부적합 시');
+ }
+ if(s.cv.ihd&&t!=='high')b.add('ica','none',EH('III C')+' 안정 CCS 루틴');
+ if(s.proc.cea&&s.cv.ihd){L('ICA',`안정 CCS + 예정 CEA라면 수술 전 ICA 고려 ${E('IIb B')}.`);b.add('ica','may',E('IIb B')+' CEA');}
+ b.def('ica','na','비수술 환경과 같은 적응증 '+E('I C'));
+ if(s.tn==='h'||npE===true)L('바이오마커 결과',`${[s.tn==='h'?'hs-cTn &gt;ULN':'',npE===true?'NP 상승('+esc(s.npTxt)+')':''].filter(Boolean).join(', ')} → 심장내과 협진 (Figure 2 각주).`,'hi');
+ else if(s.tn==='n'||npE===false)L('바이오마커 결과',`ESC 기준 정상${s.npTxt?' ('+esc(s.npTxt)+')':''}.`);
+ if(s.ecg==='isch'||s.ecg==='oth')L('ECG 결과','ESC의 "비정상 ECG": 병적 Q파, ST-T 변화, 비동율동, LBBB.');
+ if(s.mod.rstroke)L('최근 뇌졸중',`TIA·뇌졸중 6개월 이내 → 경동맥·뇌 영상 ${E('I C')}.`);
+ if(s.mod.sph&&t==='high')L('중증 PH','중증 폐고혈압에서 고위험 NCS는 "아마도 피해야" 한다 (서술).','hi');
+ const s2=st.find(x=>x.k.startsWith('2 ·'));if(s2)s2.h+=`<span class="note">수술: ${esc(s.proc.n)}</span>`;
+ TESTS.forEach(([k])=>b.def(k,'na',''));
+ L('→ 수술',b.T.post.g==='do'?'수술 후 hs-cTn 24·48 h로 PMI 감시. <a href="myocardial-injury.html">수술 후 심근 손상</a>':'수술 진행.','end');
+ const has=g=>TESTS.some(([k])=>b.T[k].g===g);
+ const nx=s.mod.sph&&t==='high'?'고위험 NCS 재고 (중증 PH)':(s.tn==='h'||npE===true)?'심장내과 협진':(grp==='C'&&t==='high')?'심장내과 협진 → 다학제 결정':has('do')?'권고 검사 후 수술 진행':(has('may')||has('cond'))?'검사 고려 후 수술 진행':'수술 진행';
+ return{st,T:b.T,head:`${TN} NCS × ${GN}`,nx,hi:s.mod.sph&&t==='high'};
+}
+
+function accPath(s){
+ const st=[],b=bag(),L=(k,h,c)=>st.push({k,h,c}),age=s.age;
+ const ageRF=s.sex==='f'?age>65:age>55;
+ const nonAge=s.rf.htn||s.rf.smk||s.rf.lip||s.rf.dm||s.rf.obes||s.rf.fhx;
+ const end=(nx,head,hi)=>{TESTS.forEach(([k])=>b.def(k,'na',''));return{st,T:b.T,head,nx,hi}};
+ const unst=s.un.acs||s.un.arrh||s.un.dhf;
+ if(!(nonAge||ageRF||s.known||s.sym||unst)){
+  L('1단계',`CV 위험인자·질환·증상 없음 (${s.sex==='f'?'여성 >65세':'남성 >55세'} 아님) → <b>수술 진행.</b>`,'end');
+  return end('수술 진행','CV 위험인자·질환·증상 없음');
+ }
+ const rl=[];if(s.rf.htn)rl.push('고혈압');if(s.rf.smk)rl.push('흡연');if(s.rf.lip)rl.push('고콜레스테롤');if(s.rf.dm)rl.push('당뇨');if(s.rf.obes)rl.push('비만');if(s.rf.fhx)rl.push('조기 CAD 가족력');if(ageRF)rl.push(s.sex==='f'?'여성 >65세':'남성 >55세');if(s.known)rl.push('알려진 CVD');if(s.sym)rl.push('증상');if(unst)rl.push('불안정 상태');
+ L('1단계',`CV 위험인자·질환·증상: ${esc(rl.join(', '))} → 2단계.`);
+ if(s.urg==='em'){L('2단계','응급 수술 → <b>수술 진행.</b>','end');return end('수술 진행','응급 수술');}
+ L('2단계',`응급 아님 → 3단계.${s.urg==='ur'?'<span class="note">긴급(2–24 h)은 "평가 시간이 있는" 범주로 정의되어 흐름이 계속된다. CCTA는 긴급·응급 수술에서 "금기, 해로울 수 있음".</span>':''}${s.urg==='ts'?'<span class="note">시간 민감: 평가를 위해 최대 3개월까지 미룰 수 있는 수술.</span>':''}`);
+ if(s.un.acs||s.un.arrh||s.un.dhf){
+  const n=[s.un.acs?'ACS':'',s.un.arrh?'불안정 부정맥':'',s.un.dhf?'비대상성 HF':''].filter(Boolean).join(', ');
+  L('3단계',`${n} → 급성 상태를 치료하고 수술 연기·비침습 치료·완화를 다학제로 논의.${s.un.acs?' ACS: 적절한 재관류와 수술 연기 '+A('1 C-LD')+'.':''}`,'hi');
+  return end('먼저 치료','불안정 상태',true);
+ }
+ L('3단계','ACS·불안정 부정맥·비대상성 HF 없음 → 4단계.');
+ const elev=s.calc==='rcri'?s.rcri>1:s.calc==='mica'?(s.mica!==null&&s.mica>=1):s.oc==='hi';
+ const ml=[];if(s.mod.svhd)ml.push('중증 판막질환');if(s.mod.sph)ml.push('중증 PH');if(s.mod.chd)ml.push('elevated-risk CHD');if(s.mod.pci)ml.push('스텐트·CABG');if(s.mod.rstroke)ml.push('최근 뇌졸중');if(s.mod.cied)ml.push('CIED');if(s.mod.frail)ml.push('노쇠');
+ const ct=s.calc==='rcri'?`RCRI ${s.rcri}${s.rcri?' ('+s.rcriItems.join(', ')+')':''}`:s.calc==='mica'?(s.mica===null?'MICA 계산 불가(나이 16–110세)':`MICA ${pctx(s.mica)}%`):'다른 검증 도구';
+ const rk=elev?'elevated risk':'low risk';
+ L('4단계',`위험 계산 ${A('2a B-NR')}: ${esc(ct)} → <b>${rk}</b>. 위험 수정인자: ${ml.length?esc(ml.join(', ')):'없음'}.${!s.known?'<span class="note">계산기 권고의 대상 문구는 "알려진 CVD" 환자.</span>':''}${s.proc.vlow?'<span class="note">백내장 등 안과·치과·내시경·피부 생검 같은 매우 저위험 시술은 추가 검사의 이득이 드물다 (서술).</span>':''}`);
+ const hd=`${ct} → ${rk}${ml.length?' + 수정인자':''}`;
+ const ica=()=>b.add('ica','none',AH('3: No Benefit C-LD')+' 루틴');
+ const tte=()=>{
+  if(s.sy.dysp){b.add('tte','do',A('1 B-NR')+' 새 호흡곤란·HF 징후');if(s.cv.hf)b.add('tte','may',A('2a C-LD')+' 알려진 HF + 악화');}
+  if(s.mod.svhd)b.add('tte','do',A('1/2a')+' 판막질환 (Figure 1)');else if(s.sy.mur)b.add('tte','cond',A('1/2a')+' 중등도 이상 판막질환 의심 시');
+ };
+ if(!elev&&!ml.length){
+  L('5단계','계산 위험 낮음 + 수정인자 없음 → <b>수술 진행.</b>','end');
+  if(!s.sym)b.add('ecg','none',AH('3: No Benefit B-NR')+' 무증상·저위험');
+  tte();b.def('tte','none',AH('3: No Benefit B-NR')+' 무증상·안정');
+  if(s.sy.dysp)L('단',`새 호흡곤란·HF 징후가 있으면 LV 기능 평가 ${A('1 B-NR')} (권고 4.2).`);
+  b.add('si','none',AH('3: No Benefit B-R'));b.add('ccta','none',AH('3: No Benefit B-NR'));
+  b.add('post','none',AH('3: No Benefit B-NR')+' 저위험 NCS');ica();
+  return end('수술 진행',hd);
+ }
+ const ecgT=(s.known||s.sym)?`합리적 ${A('2a B-NR')}`:elev?`무증상·CVD 없음 → 고려 ${A('2b B-NR')}`:'해당 권고 없음';
+ if(s.known||s.sym)b.add('ecg','may',A('2a B-NR'));else if(elev)b.add('ecg','may',A('2b B-NR')+' 무증상');
+ if(!ml.length)L('5단계',`elevated risk, 수정인자 없음 → ECG ${ecgT}. 장기 위험 감소를 위한 GDMT 시작 고려 → 6단계.`);
+ else{
+  L('5단계',`수정인자 있음(계산 위험과 무관) → <b>수술 시기·검사에 대해 팀 기반 협진</b>. ECG ${ecgT}. 중등도 이상 판막질환 의심·새 호흡곤란·심실기능 악화 의심 → 심초음파 ${A('1/2a')}. GDMT 고려 → 6단계.`);
+  if(s.mod.rstroke)L('뇌졸중',`마지막 뇌혈관 사건 후 예정 NCS를 ≥3개월 연기 ${A('2a B-NR')}.`);
+  L('수정인자',`질환별 권고는 <a href="conditions.html">질환별 페이지</a>${s.mod.pci?', 스텐트 후 수술 시기와 항혈소판제는 <a href="medications.html">약물 페이지</a>':''}.`);
+ }
+ if(s.ecg==='isch'||s.ecg==='oth'){L('ECG 결과',`새 이상 → 위험 평가를 다듬기 위한 추가 평가 ${A('2a B-NR')}. 우연한 Q파·BBB만으로 재관류를 결정하지 않는다.`);b.add('ecg','may',A('2a B-NR')+' 새 이상 → 추가 평가');}
+ tte();
+ if(elev&&(age>=65||(age<64&&s.mod.frail)))b.add('fr','may',A('2a B-NR')+(age>=65?' ≥65세':' 노쇠해 보이는 <64세'));
+ else if(elev&&age===64)b.add('fr','cond','64세는 권고 문구("≥65세", "<64세") 사이에 빠져 있음');
+ const post=()=>{
+  const pp=s.known||s.sym||(age>=65&&nonAge);
+  if(elev&&pp){b.add('post','may',A('2b B-NR')+' 24·48 h');L('10단계',`수술 후 트로포닌 감시 고려 (24·48 h) ${A('2b B-NR')}. <a href="myocardial-injury.html">수술 후 심근 손상</a>`);}
+  else if(elev){b.add('post','na','권고 대상 밖');L('10단계','수술 후 트로포닌 감시 권고(2b B-NR)의 대상(CVD, 증상, 위험인자 있는 ≥65세)이 아님.');}
+  else b.add('post','cond',A('2b B-NR')+' elevated-risk NCS일 때');
+ };
+ b.add('fc','may',(elev?A('2a B-NR'):'Figure 1 '+A('2a'))+' DASI 등');
+ if(s.fcA==='ok'){
+  L('6단계',`기능적 용량 <b>적절</b> (${esc(s.fcWhy)}) → <b>수술 진행.</b>`,'end');
+  b.add('si','none',AH('3: No Benefit B-R')+' 적절한 기능적 용량');b.add('ccta','none',AH('3: No Benefit B-NR'));b.def('tte','none',AH('3: No Benefit B-NR')+' 무증상·안정');
+  ica();post();return end('수술 진행',hd+' → 기능적 용량 적절');
+ }
+ L('6단계',`기능적 용량 불량 또는 미상 (DASI ≤34, METs &lt;4) ${A('2a B-NR')}: <b>${s.fcA==='poor'?'불량':'미상'}</b> (${esc(s.fcWhy)}) → 7단계.`);
+ if(s.chg==='n'){
+  L('7단계','추가 검사가 결정·관리를 바꾸지 않음 → <b>수술 진행</b> 또는 대안 전략(연기, 비침습 치료, 완화).','end');
+  b.def('tte','none',AH('3: No Benefit B-NR')+' 무증상·안정');ica();post();return end('수술 진행',hd+` → 기능 ${FCL[s.fcA]} → 검사로 바뀔 것 없음`);
+ }
+ L('7단계','추가 검사가 결정·관리를 바꿀 수 있음 → 8단계.');
+ const bp=s.known||age>=65||(age>=45&&s.sym),bn=bp?'':' (권고 대상 밖)';
+ L('8단계',`바이오마커: BNP/NT-proBNP ${A('2a B-NR')}, 트로포닌 고려 ${A('2b B-NR')}.${bp?'':'<span class="note">권고 3.4의 대상(알려진 CVD, ≥65세, 증상 있는 ≥45세)이 아님. Figure 1의 단계로만 제시.</span>'}`);
+ b.add('np','may',A('2a B-NR')+bn);b.add('tn','may',A('2b B-NR')+bn);
+ const ab=[];if(s.npA===true)ab.push(esc(s.npTxt));if(s.tn==='h')ab.push('트로포닌 &gt;99th URL');
+ let go9=null;
+ if(ab.length){L('8단계 →',`이상: ${ab.join(', ')} → 9단계.`,'hi');go9=true;}
+ else if(s.npA===false){L('8단계 →',`정상 (${esc(s.npTxt)}; 기준 BNP &gt;92, NT-proBNP ≥300 ng/L) → <b>수술 진행.</b>${s.npE===true?'<span class="note">ESC 기준(NT-proBNP ≥125 / BNP ≥35)으로는 상승.</span>':''}`,'end');}
+ else{L('8단계 →',`정상이면 수술 진행. 이상(트로포닌 &gt;99th URL, BNP &gt;92 ng/L, NT-proBNP ≥300 ng/L)이면 9단계.${s.tn==='n'?'<span class="note">트로포닌 ≤ULN. NP 결과를 넣으면 다음 단계가 정해진다.</span>':''}`);go9=false;}
+ if(go9!==null){
+  const g=go9?'may':'cond',c=go9?'':' 바이오마커 이상 시';
+  L('9단계',`${go9?'':'이상이면: '}다학제 논의 → 심초음파 고려, 부하 검사 ${A('2b B-NR')}, CCTA ${A('2b B-NR')}, 또는 추가 평가 연기. 고위험 소견(좌주간부·다혈관 CAD) → 대안 전략(연기, 치료, 완화) 또는 수술 진행.${elev?'':'<span class="note">부하 검사·CCTA 권고(§4.3, §4.5)는 검증된 도구로 elevated risk인 환자가 대상이다. 이 환자는 low.</span>'}${s.cac0?'<span class="note">2년 이내 CAC 0 → 추가 검사 없이 수술 진행이 합리적 (서술).</span>':''}${s.urg==='ur'?'<span class="note">긴급 수술: CCTA는 금기, 해로울 수 있음.</span>':''}`);
+  b.add('tte',g,'심초음파 고려 (Figure 1)'+c);
+  if(s.cac0){b.add('si','none','CAC 0 → 진행 합리적');b.add('ccta','none','CAC 0 → 진행 합리적');}
+  else{b.add('si',g,A('2b B-NR')+c);if(s.urg==='ur')b.add('ccta','none','긴급: 금기');else b.add('ccta',g,A('2b B-NR')+c);}
+ }
+ b.def('tte','none',AH('3: No Benefit B-NR')+' 무증상·안정');
+ ica();post();
+ const hf=hd+` → 기능 ${FCL[s.fcA]}`;
+ return go9===true?end('다학제 논의 (심초음파·부하 검사·CCTA 고려)',hf+' → 바이오마커 이상'):s.npA===false?end('수술 진행',hf+' → 바이오마커 정상'):end('BNP/NT-proBNP 측정 → 정상이면 수술 진행',hf);
+}
+
+const li=x=>`<li${x.c?` class="${x.c}"`:''}><span class="k">${x.k}</span>${x.h}</li>`;
+const cell=x=>`<span class="vt ${x.g}">${VL[x.g]}</span>${x.it.filter(Boolean).join(' · ')}`;
+function render(){
+ const s=read(),o=$('wOut');
+ tools(s);
+ if(s.age===null||s.age<18||s.age>120){o.className='out';o.innerHTML='<div class="g">나이를 입력하세요</div><ul><li>두 지침 모두 성인(18세 이상) 대상입니다.</li></ul>';$('pE').innerHTML=$('pA').innerHTML='';$('tt').tBodies[0].innerHTML='';return;}
+ const e=escPath(s),a=accPath(s);
+ $('pE').innerHTML=e.st.map(li).join('');$('pA').innerHTML=a.st.map(li).join('');
+ const diffs=[];
+ $('tt').tBodies[0].innerHTML=TESTS.map(([k,n])=>{const x=e.T[k],y=a.T[k],d=GRP[x.g]!==GRP[y.g];if(d)diffs.push(`${n} (ESC ${VL[x.g]}, ACC/AHA ${VL[y.g]})`);
+  return `<tr${d?' class="dv"':''}><th scope="row">${n}${d?'<span class="dvb">다름</span>':''}</th><td id="tE_${k}">${cell(x)}</td><td id="tA_${k}">${cell(y)}</td></tr>`}).join('');
+ const xs=[];
+ if(s.npE!==null&&s.npE!==s.npA)xs.push(`<li>${esc(s.npTxt)} pg/mL: ESC 기준(NT-proBNP ≥125 / BNP ≥35)으로는 상승, ACC/AHA 기준(≥300 / &gt;92)으로는 정상.</li>`);
+ if(s.fcE!==s.fcA)xs.push(`<li>DASI ${fmt(s.dasi)}: ESC(&lt;34)로는 ${FCL[s.fcE]}, ACC/AHA(≤34)로는 ${FCL[s.fcA]}.</li>`);
+ if(s.calc==='rcri'&&s.rcri===1&&!s.known&&a.st.some(x=>x.k==='4단계'))xs.push('<li>RCRI 1은 ACC/AHA에서 low. Lee 유도 코호트의 class II는 1.3%였다. ④에서 MICA를 골라 비교해 보라.</li>');
+ const hi=e.hi||a.hi,quiet=TESTS.every(([k])=>GRP[e.T[k].g]==='none'&&GRP[a.T[k].g]==='none');
+ o.className='out'+(hi?' hi':quiet?' ok':'');
+ const tl=T=>{if(TESTS.every(([k])=>T[k].g==='na'))return'';
+  const g={do:[],may:[],cond:[]};TESTS.forEach(([k,n])=>{if(g[T[k].g])g[T[k].g].push(n)});
+  const r=['do','may','cond'].filter(k=>g[k].length).map(k=>`<p class="tl"><span class="vt ${k}">${VL[k]}</span>${g[k].join(', ')}</p>`).join('');
+  return r||'<p class="tl small">권고 검사 없음</p>'};
+ const blk=(x,c,n)=>`<div class="wr"><div class="g"><span class="lbl ${c}">${n}</span>${esc(x.head)} → <span class="nx">${esc(x.nx)}</span></div>${tl(x.T)}</div>`;
+ o.innerHTML=blk(e,'esc','ESC')+blk(a,'aha','ACC/AHA')+(xs.length?`<ul class="small">${xs.join('')}</ul>`:'');
+}
+
+const PRESETS={
+ p1:{v:{age:70,sex:'m',urg:'el',proc:'i7',stairs:'y',chg:'y',tn:'u',calc:'rcri',ecg:'none'},c:['htn'],
+  n:'예시 1. ESC는 수술 종류(중간위험)와 나이(≥65세)만으로 ECG·hs-cTn을 Class I로 권한다. ACC/AHA는 RCRI 0 → low, 수정인자 없음 → 5단계에서 수술로 간다.'},
+ p2:{v:{age:80,sex:'f',urg:'el',proc:'l3',stairs:'n',chg:'y',tn:'u',calc:'rcri',ecg:'none'},c:['ihd','hf','ins','dm'],
+  n:'예시 2. ESC Figure 2에서 저위험 수술은 어느 환자군도 추가 검사가 없다. ACC/AHA는 RCRI 3 → elevated → 기능적 용량·바이오마커 단계로 간다.'},
+ p3:{v:{age:58,sex:'m',urg:'el',proc:'h4',stairs:'n',chg:'y',tn:'u',calc:'rcri',ecg:'none',ntp:200},c:['dm','smk','hrs'],
+  n:'예시 3. NT-proBNP 200 pg/mL은 ESC 기준(≥125)으로 상승, ACC/AHA 기준(≥300)으로 정상이다. RCRI 1이면 ACC/AHA는 5단계에서 끝난다. ④에서 MICA를 고르고 ASA를 바꿔 보라.'},
+ p4:{v:{age:45,sex:'f',urg:'el',proc:'i5',stairs:'y',chg:'y',tn:'u',calc:'rcri',ecg:'none'},c:['hrs'],
+  n:'예시 4. 두 지침 모두 추가 검사 없이 수술. ESC는 저위험 환자의 루틴 검사를 III B로 명시한다.'}
+};
+function setRadio(n,v){const r=document.querySelector(`input[name="${n}"][value="${v}"]`);if(r)r.checked=true}
+function applyPreset(k){
+ const p=PRESETS[k];
+ document.querySelectorAll('#wf input[type=checkbox]').forEach(c=>c.checked=false);
+ document.querySelectorAll('#wf input[type=number]').forEach(c=>c.value='');
+ $('age').value=p.v.age;setRadio('fcm','st');['sex','urg','stairs','chg','tn','calc'].forEach(n=>setRadio(n,p.v[n]));
+ $('proc').value=p.v.proc;procMap();crSync();$('ecg').value=p.v.ecg;if(p.v.ntp!=null)$('ntp').value=p.v.ntp;
+ p.c.forEach(id=>$(id).checked=true);dmSync('init');
+ const has=ids=>p.c.some(id=>ids.includes(id))?'y':'n';setRadio('unq',has(['acs','arrh','dhf']));setRadio('syq',has(['dysp','mur','chest','oth','fhcm']));setRadio('modq',has(['svhd','sph','chd','pci','rstroke','cied','frail']));
+ $('moreT').open=p.v.ecg!=='none'||p.v.ntp!=null||p.v.tn!=='u';
+ $('pNote').textContent=p.n;render();
+}
+document.querySelectorAll('.presets .btn').forEach(bt=>bt.addEventListener('click',()=>applyPreset(bt.dataset.p)));
+$('exBtn').addEventListener('click',()=>{const o=$('exBtn').getAttribute('aria-expanded')!=='true';$('exBtn').setAttribute('aria-expanded',String(o));$('exList').hidden=!o;$('exBtn').textContent=o?'예시 사례 닫기':'예시 사례 보기'});
+$('wf').addEventListener('input',render);$('wf').addEventListener('change',render);
+/* diabetes ↔ insulin: ticking 당뇨병 asks about insulin at once; the two insulin boxes mirror each other */
+function dmSync(src){
+ if(src==='dmins')$('ins').checked=ck('dmins');
+ if(src==='ins'||src==='init')$('dmins').checked=ck('ins');
+ if(src==='dm'&&!ck('dm')){$('ins').checked=false;$('dmins').checked=false}
+ if(ck('ins'))$('dm').checked=true;
+ $('dmInsRow').hidden=!ck('dm');
+}
+['dm','ins','dmins'].forEach(id=>$(id).addEventListener('change',()=>dmSync(id)));
+$('rstroke').addEventListener('change',()=>{if(ck('rstroke')){$('cvd').checked=true;render()}});
+
+/* RCRI, MICA, DASI: inputs live in the stepwise tool (④, ⑤); the #calc tabs show the same numbers in full */
+const RDATA=[['Lee 1999 유도','',[0.5,1.3,3.6,9.1]],['Lee 1999 검증','',[0.4,0.9,6.6,11.0]],['ESC 2022','esc',[4,6.0,10.1,15]],['Smilowitz 2017','mute',[1.3,3.4,5.8,7.9,9.3,10.8]],['SNUBH 2020–21','mute',[0.1,0.5,2.1,2.7]]];
+/* MICA: Gupta 2011 Table 2 (reference: hernia, ASA 5, independent, normal creatinine) */
+const MSX={hernia:0,anorectal:-0.16,aortic:1.6,bariatric:-0.25,brain:1.4,breast:-1.61,cardiac:1.01,ent:0.71,fghpb:1.39,gbaas:0.59,intestinal:1.14,neck:0.18,obgyn:0.76,ortho:0.8,othabd:1.13,pv:0.86,skin:0.54,spine:0.21,thoracic:0.4,uro:-0.26,vein:-1.09};
+const MASA={1:-5.17,2:-3.29,3:-1.92,4:-0.95,5:0},MFS={ind:0,part:0.65,tot:1.03},MCR={n:0,a:0.61,u:-0.10};
+const micaL=age=>-5.25+MSX[$('m_sx').value]+MASA[rv('m_asa')]+MFS[rv('m_fs')]+MCR[rv('m_cr')]+0.02*age;
+function micaP(age){if(age===null||age<16||age>110)return null;return 100/(1+Math.exp(-micaL(age)))}
+const pctx=p=>p<1?p.toFixed(2):p.toFixed(1);
+/* DASI: weights from ACC/AHA 2024 Table 5; conversion from ESC 2022 */
+const DW=[2.75,1.75,2.75,5.5,8,2.7,3.5,8,4.5,5.25,6,7.5];
+const dasiScore=()=>Math.round(DW.reduce((a,w,i)=>a+(ck('d'+i)?w:0),0)*100)/100;
+const used=(on,t)=>on?'':`<li class="small">위 ${t}에서 이 도구를 고르지 않아 경로 계산에는 쓰이지 않았다.</li>`;
+function tools(s){
+ const sh=(id,on)=>{$(id).hidden=!on};
+ sh('sub_rcri',s.calc==='rcri');sh('sub_mica',s.calc==='mica');sh('sub_oth',s.calc==='oth');
+ sh('sub_st',s.fcm==='st');sh('sub_dasi',s.fcm==='dasi');
+ sh('sub_un',s.unq==='y');sh('sub_sy',s.syq==='y');sh('sub_mod',s.modq==='y');
+ const nT=(s.ecg!=='none')+(s.ntp!==null)+(s.bnp!==null)+(s.tn!=='u')+s.cac0;$('moreTN').textContent=nT?`${nT}개 입력`:'';
+ /* RCRI */
+ const sc=s.rcri,clin=[s.cv.ihd,s.cv.hf,s.cv.cvd,s.ins,s.cr].filter(Boolean).length,i4=Math.min(sc,3),i6=Math.min(sc,5),cls=['I','II','III','IV'][i4];
+ $('rLive').innerHTML=`RCRI ${sc}점${sc?' ('+esc(s.rcriItems.join(', '))+')':''} → ${sc>1?'<span class="hi">elevated</span> (&gt;1)':'low (≤1)'}`;
+ $('rOut').className='out'+(sc>1?' hi':sc===0?' ok':'');
+ $('rOut').innerHTML=`<div class="g">RCRI ${sc}점 · Lee class ${cls}</div><ul>
+  <li>ACC/AHA 2024: ${sc>1?'RCRI &gt;1 → <b>elevated risk</b>':'RCRI ≤1 → low risk (위험 수정인자가 없다면)'} (Table 4 기준).</li>
+  <li>ESC 2022 부하 영상 권고의 "높은 임상 위험"(RCRI 임상 항목 ≥1, 고위험 수술 항목 제외): ${clin>=1?'<b>해당</b>':'해당 없음'}.</li>
+  <li>Lee 검증 코호트 ${RDATA[1][2][i4].toFixed(1)}%, 유도 ${RDATA[0][2][i4].toFixed(1)}%. 원내 주요 심장 합병증이며 사망은 포함하지 않는다.</li>${used(s.calc==='rcri','④')}</ul>`;
+ $('rBars').innerHTML=RDATA.map(([n,c,v])=>{const x=v.length===6?v[i6]:v[i4],lab=v.length===6&&sc>=3?` (${sc>=5?'≥5':sc}점)`:'';return `<div class="bar"><span>${n}${lab}</span><i class="${c}" style="width:${Math.min(100,x/16*100)}%"></i><em>${x}%</em></div>`}).join('');
+ document.querySelectorAll('#rTab [data-c]').forEach(td=>td.classList.toggle('cur',+td.dataset.c===i4));
+ /* MICA */
+ const p=s.mica;
+ if(p===null){$('mLive').textContent='③에 나이를 넣으십시오 (16–110세).';$('mOut').className='out';$('mOut').innerHTML='<div class="g">나이를 넣으십시오</div><ul><li>③의 나이를 쓴다. NSQIP는 16세 미만을 제외했다.</li></ul>';}
+ else{
+  const L=micaL(s.age);
+  $('mLive').innerHTML=`MICA ${pctx(p)}% → ${p>=1?'<span class="hi">elevated</span> (≥1%)':'low (&lt;1%)'}${micaNA?'<br><span class="small" style="font-weight:400">②의 수술은 MICA 21범주에 맞는 것이 없다. 위에서 고른 범주로 계산한 값이다.</span>':''}`;
+  $('mOut').className='out'+(p>=1?' hi':' ok');
+  $('mOut').innerHTML=`<div class="g">MICA ${pctx(p)}%</div><ul>
+  <li>ACC/AHA 2024: ${p>=1?'1% 이상 → <b>elevated risk</b>':'1% 미만 → low risk (위험 수정인자가 없다면)'}.</li>
+  <li>${esc($('m_sx').selectedOptions[0].textContent)} · ${fmt(s.age)}세 · ASA ${rv('m_asa')} · ${{ind:'독립',part:'부분 의존',tot:'완전 의존'}[rv('m_fs')]} · 크레아티닌 ${{n:'≤1.5',a:'&gt;1.5',u:'모름'}[rv('m_cr')]}.</li>
+  <li class="small">로짓 ${L.toFixed(2)} → 확률 = e<sup>로짓</sup> / (1 + e<sup>로짓</sup>).</li>${micaNA?'<li>②의 수술(ESC 분류)은 MICA 21범주에 맞는 것이 없다. 고른 범주로 계산한 값이다.</li>':''}${used(s.calc==='mica','④')}</ul>`;
+ }
+ /* DASI: unlike RCRI/MICA (built from ③ and ②), DASI has no input unless ⑤ uses it */
+ if(s.fcm!=='dasi'){$('dLive').textContent='';$('dOut').className='out';
+  $('dOut').innerHTML=`<div class="g">입력하지 않음</div><ul><li>⑤ 기능적 용량에서 DASI를 고르면 12개 항목이 열리고 여기에 점수가 나온다.</li><li class="small">지금은 ${s.fcm==='st'?'계단 2층 질문으로':'기능적 용량 미평가로'} 경로를 계산한다.</li></ul>`;return;}
+ const d=dasiScore(),vo=0.43*d+9.6,mets=vo/3.5;
+ $('dLive').innerHTML=`DASI ${fmt(d)} ≈ ${mets.toFixed(1)} METs → ESC ${d<34?'<span class="hi">불량</span>':'적절'} (&lt;34) · ACC/AHA ${d<=34?'<span class="hi">불량</span>':'적절'} (≤34)`;
+ $('dOut').className='out'+(d<34?' hi':d>34?' ok':'');
+ $('dOut').innerHTML=`<div class="g">DASI ${fmt(d)} → VO₂max ≈ ${vo.toFixed(1)} mL/kg/min ≈ ${mets.toFixed(1)} METs</div><ul>
+  <li>ESC 2022: ${d<34?'<b>기능 불량</b> (DASI &lt;34)':'불량 기준(&lt;34)에 해당하지 않음'}.</li>
+  <li>ACC/AHA 2024: ${d<=34?'<b>기능 불량</b> (DASI ≤34)':'불량 기준(≤34)에 해당하지 않음'}${mets<4?'. &lt;4 METs에도 해당':''}.</li>
+  <li class="small">공식에 넣으면 DASI 34 ≈ 6.9 METs, 4 METs ≈ DASI 10.2. 원문에 적힌 값이 아니라 ESC 공식으로 계산한 값이며, "DASI ≤34"와 "&lt;4 METs"가 같은 경계가 아님을 보여 준다.</li></ul>`;
+}
+
+/* ② ESC Table 5 procedure → RCRI high-risk surgery and MICA category.
+   RCRI: Lee 1999 "intraperitoneal, intrathoracic, or suprainguinal vascular". MICA: Gupta 2011 Table 1.
+   [RCRI 1 / 0 / '?' (source does not settle it), MICA category or null (no category), RCRI note, MICA note] */
+const PMAP={
+ l1:[0,'breast'],
+ l2:[0,null,'','치과 수술은 MICA 21범주에 없다.'],
+ l3:[0,'neck'],
+ l4:[0,null,'','안과 수술은 MICA 21범주에 없다.'],
+ l5:[0,'obgyn','복강경처럼 복강 안으로 들어가면 RCRI 고위험 수술(복강 내)로 표시한다.'],
+ l6:[0,'ortho'],
+ l7:[0,null,'','재건 수술은 MICA 범주가 하나로 정해지지 않는다. 수술 부위에 맞는 범주를 고른다.'],
+ l8:[0,'skin'],
+ l9:[0,'uro'],
+ l10:[1,'thoracic'],
+ i1:['?','pv','경동맥 수술이 RCRI의 "서혜부 위 혈관 수술"에 드는지 Lee 1999 원문은 밝히지 않는다. 직접 판단한다.','경동맥은 "말초혈관(대동맥·정맥 제외)" 범주다.'],
+ i2:['?','pv','경동맥 수술이 RCRI의 "서혜부 위 혈관 수술"에 드는지 Lee 1999 원문은 밝히지 않는다. 직접 판단한다.','경동맥은 "말초혈관(대동맥·정맥 제외)" 범주다.'],
+ i3:[1,'aortic'],
+ i4:[0,'ent'],
+ i5:[1,'gbaas','','비장·담낭 절제는 이 범주다. 열공 탈장 교정이면 "식도·위·십이지장·췌장·간·담도"로 바꾼다(MICA의 탈장 범주는 식도주위 탈장 제외).'],
+ i6:[1,'thoracic'],
+ i7:[0,'ortho','','척추 수술이면 "척추", 뇌 수술이면 "뇌"로 바꾼다.'],
+ i8:['?','pv','혈관 내 시술이다. 장골동맥처럼 서혜부 위 혈관이면 RCRI 고위험 수술로 볼 수 있어 직접 판단한다.'],
+ i9:['?',null,'이식 신장은 보통 복막 밖 장골와에 놓인다. RCRI 고위험 수술 여부는 직접 판단한다.','NSQIP 자료는 이식 수술을 제외해 MICA를 적용하기 어렵다.'],
+ i10:['?',null,'복강 안으로 들어가는 수술(예: 개복 자궁절제)이면 RCRI 고위험 수술로 표시한다.','비뇨기 수술이면 "신장·요로", 부인과 수술이면 "산부인과"를 고른다.'],
+ h1:['?','gbaas','경복막 접근이면 복강 내 수술, 후복막 접근이면 아니다. 직접 판단한다.'],
+ h2:[1,'aortic','','대동맥이 아닌 주요 혈관이면 "말초혈관"으로 바꾼다.'],
+ h3:['?','pv','경동맥 수술이 RCRI의 "서혜부 위 혈관 수술"에 드는지 Lee 1999 원문은 밝히지 않는다. 직접 판단한다.','경동맥은 "말초혈관(대동맥·정맥 제외)" 범주다.'],
+ h4:[1,'fghpb'],
+ h5:[1,'fghpb'],
+ h6:[1,'fghpb'],
+ h7:[0,'pv','서혜부 아래 혈관 재건과 절단은 RCRI 고위험 수술이 아니다. 대동맥·장골동맥 재건이면 표시한다.','혈관 재건은 이 범주다. 절단은 MICA 범주가 분명하지 않다.'],
+ h8:[1,'thoracic'],
+ h9:[1,null,'','NSQIP 자료는 이식 수술을 제외해 MICA를 적용하기 어렵다.'],
+ h10:[1,'intestinal'],
+ h11:[1,'uro']
+};
+let micaNA=false;
+function procMap(keep){
+ const m=PMAP[$('proc').value];if(!m)return;
+ const [r,mc,rn,mn]=m;
+ $('hrs').checked=r===1;
+ $('procNote').hidden=!(r==='?'||rn);
+ $('procNote').innerHTML=r==='?'?'<b>확인 필요.</b> '+rn:rn;
+ micaNA=mc===null;
+ if(keep===true)return;
+ if(mc)$('m_sx').value=mc;
+ $('micaNote').innerHTML=(mc?'②에서 고른 수술로 자동 선택했다. ':'<b>자동 선택 안 됨.</b> ')+(mn||'');
+}
+['input','change'].forEach(t=>$('proc').addEventListener(t,procMap));
+
+/* ④ MICA category → ② ESC procedure, the reverse of PMAP. One MICA category can span ESC procedures
+   in different risk classes (흉부: VATS 소폐절제 low, 비주요 intermediate, 폐전절제 high), so ② changes
+   by itself only when exactly one ESC procedure fits; otherwise the candidates are offered as buttons.
+   If ②'s procedure has no MICA category (치과, 안과, 재건, 이식 …), picking one in ④ is the intended use: ② stays. */
+const REV={aortic:['h2'],bariatric:['i5'],brain:['i7'],breast:['l1'],ent:['i4'],neck:['l3'],skin:['l8'],spine:['i7'],
+ fghpb:['i5','h4','h5','h6'],gbaas:['i5','h1'],intestinal:['h10'],obgyn:['l5','i10'],ortho:['l6','i7'],
+ pv:['i1','i2','i8','h3','h7','h2'],thoracic:['l10','i6','h8'],uro:['l9','i10','h11']};
+const RNONE={hernia:'복벽·서혜·대퇴 탈장 교정은 ESC Table 5에 없다.',anorectal:'항문·직장 수술은 ESC Table 5에 없다.',othabd:'"기타 복부"에 맞는 ESC Table 5 항목이 없다.',vein:'정맥 수술은 ESC Table 5에 없다.',cardiac:'심장 수술은 ESC 2022·ACC/AHA 2024 비심장 수술 지침의 대상이 아니다.'};
+/* also fits the category, so ② is left alone if already chosen (EVAR stays EVAR) */
+const RKEEP={aortic:['i3']};
+const RAUTO={bariatric:' 비만대사 수술은 ESC Table 5에 따로 없어 복강 내 수술(중간위험)로 맞췄다.'};
+const RNOTE={intestinal:'ESC Table 5의 소장·대장 수술은 "장 천공 교정"(고위험) 하나뿐이다. 예정 대장 절제 등은 표에 없어 ②를 자동으로 바꾸지 않았다.'};
+const pOpt=v=>$('proc').querySelector(`option[value="${v}"]`);
+const pName=v=>pOpt(v).textContent.replace(/ \([A-Za-z][^)]*\)$/,'');
+const pTier=v=>({low:'저위험',int:'중간위험',high:'고위험'})[pOpt(v).dataset.t];
+function setProc(v,x){$('proc').value=v;procMap(true);$('micaNote').innerHTML=`②의 수술을 <b>${esc(pName(v))}</b> (ESC ${pTier(v)})로 바꿨다.${x||''}`}
+function micaToProc(){
+ const c=$('m_sx').value,cur=$('proc').value,lst=REV[c]||[];
+ if(lst.includes(cur)||(RKEEP[c]||[]).includes(cur)){$('micaNote').innerHTML=`②의 수술(${esc(pName(cur))})과 맞는 범주다.${RAUTO[c]||''}`;return}
+ if(PMAP[cur]&&PMAP[cur][1]===null){$('micaNote').innerHTML=`②의 수술(${esc(pName(cur))})은 MICA 범주가 없어, 여기서 고른 범주로 계산한다. ②는 그대로 두었다.`;return}
+ if(lst.length===1&&!RNOTE[c]){setProc(lst[0],RAUTO[c]);return}
+ if(lst.length){$('micaNote').innerHTML=`${RNOTE[c]?RNOTE[c]+' ':''}이 범주에 드는 ESC 수술을 고르면 ②에 반영된다. 수술 위험도가 달라질 수 있다.<span class="picks">${lst.map(v=>`<button type="button" class="btn pick" data-v="${v}">${esc(pName(v))} · ${pTier(v)}</button>`).join('')}</span>`;return}
+ $('micaNote').innerHTML=`<b>②는 바꾸지 않았다.</b> ${RNONE[c]||''} 수술 위험도가 가장 가까운 항목을 ②에서 직접 고른다.`;
+}
+$('m_sx').addEventListener('change',micaToProc);
+$('micaNote').addEventListener('click',e=>{const b=e.target.closest('.pick');if(!b)return;setProc(b.dataset.v);render()});
+
+/* ③ creatinine (mg/dL) → RCRI item (Lee 1999 >2.0) and MICA creatinine (Gupta 2011 >1.5; empty = 모름) */
+let ckdByDx=false;
+function crSync(){
+ const v=num('crv'),f=x=>x.toFixed(2).replace(/0$/,'');
+ if(ck('dx')){
+  $('cr').checked=true;setRadio('m_cr','a');if(!ck('ckd')){$('ckd').checked=true;ckdByDx=true}
+  $('crInfo').innerHTML='투석 중 → RCRI 크레아티닌 항목 <b>해당</b> · MICA <b>&gt;1.5</b> · ESC 신장질환 체크. 두 도구의 원문 기준은 혈청 크레아티닌 값이지만, 투석 환자의 크레아티닌은 대개 이 기준을 넘는다. 투석 직후라 값이 낮게 나와도 이렇게 처리한다. MICA 최종 5변수 모형에는 투석 변수가 없다(전체 모형에는 있었다).';
+  return;
+ }
+ if(ckdByDx){$('ckd').checked=false;ckdByDx=false}
+ if(v===null){setRadio('m_cr','u');$('cr').checked=false;$('crInfo').textContent='비워 두면 RCRI 크레아티닌 항목은 체크하지 않고, MICA는 "모름"으로 계산한다.';return}
+ $('cr').checked=v>2;setRadio('m_cr',v>1.5?'a':'n');
+ $('crInfo').innerHTML=`${f(v)} mg/dL (≈${Math.round(v*88.4)} µmol/L) → RCRI 크레아티닌 항목 ${v>2?'<b>해당</b> (&gt;2.0)':'해당 없음 (≤2.0)'} · MICA ${v>1.5?'<b>&gt;1.5</b>':'≤1.5'}.${v===2?' ESC 2022 Table 6과 ACC/AHA 2024 Table 4는 "≥2.0"으로 적어, 그 기준으로는 해당한다.':''}`;
+}
+$('crv').addEventListener('input',crSync);$('dx').addEventListener('change',crSync);
+
+/* ① and ④ yes/no groups: "없음" clears the group's boxes so nothing hidden stays checked */
+[['unq','sub_un'],['syq','sub_sy'],['modq','sub_mod']].forEach(([n,sub])=>document.querySelectorAll(`input[name="${n}"]`).forEach(r=>r.addEventListener('change',()=>{if(r.value==='n')$(sub).querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false)})));
+
+/* tabs in #calc */
+const TABS=['rcri','mica','dasi'];
+function tab(k,focus){TABS.forEach(t=>{const b=$('tb_'+t),on=t===k;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;$('tp_'+t).hidden=!on});if(focus)$('tb_'+k).focus()}
+TABS.forEach((t,i)=>{const b=$('tb_'+t);b.addEventListener('click',()=>tab(t));b.addEventListener('keydown',e=>{const j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;if(j!==null){e.preventDefault();tab(TABS[(j+3)%3],true)}})});
+document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.tab)));
+document.querySelectorAll('input[name="calc"]').forEach(r=>r.addEventListener('change',()=>tab(r.value==='rcri'?'rcri':'mica')));
+document.querySelectorAll('input[name="fcm"]').forEach(r=>r.addEventListener('change',()=>{if(r.value==='dasi')tab('dasi')}));
+
+/* divergence filter */
+function flt(t){
+ document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===t)));
+ let n=0;document.querySelectorAll('#dt tbody').forEach(tb=>{tb.hidden=t!=='all'&&tb.dataset.t!==t;if(!tb.hidden)n+=tb.querySelectorAll('tr:not(.grp)').length});
+ $('fltOut').textContent=`${n}개 항목 표시`;
+}
+document.querySelectorAll('#flt button').forEach(x=>x.addEventListener('click',()=>flt(x.dataset.t)));
+
+procMap();crSync();dmSync('init');render();flt('all');
+</script>
+<script>
+/* sticky section menu: sits under the site bar (when the bar is sticky) and marks the section in view */
+{
+ const nv=document.querySelector('nav.scroll'),sb=document.querySelector('.sitebar'),root=document.documentElement;
+ if(nv){
+  const sbh=()=>sb&&getComputedStyle(sb).position==='sticky'?sb.offsetHeight:0;
+  const bars=()=>{const a=sbh();root.style.setProperty('--sbh',a+'px');root.style.setProperty('--navh',nv.offsetHeight+'px');root.style.scrollPaddingTop=(a+nv.offsetHeight+8)+'px'};
+  const navRO=new ResizeObserver(bars);if(sb)navRO.observe(sb);navRO.observe(nv);addEventListener('resize',bars);bars();
+  const secs=[...nv.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);
+  let tick=0,last=null;
+  const spy=()=>{tick=0;const y=sbh()+nv.offsetHeight+24;let cur=null;for(const[a,sec]of secs)if(sec.getBoundingClientRect().top<=y)cur=a;
+   if(cur===last)return;last=cur;secs.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   if(cur)nv.scrollTo({left:cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});spy();
+ }
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle'), stored = null;
+  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ph-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

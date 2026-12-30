@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주술기 약제 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
+ --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
+ --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
+ --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
+ --kse:light-dark(#0b6b61,#4cc4b3);--ksef:light-dark(#d5ece8,#14312d);
+ --red:light-dark(#b3192f,#ff6b7d);--redf:light-dark(#fbe0e4,#3d1820);
+ --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
+h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+h4{font-size:16px;font-weight:700}
+p,li{word-break:keep-all}
+p{margin:0 0 .8em}
+a{color:var(--esc)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.band.alt{background:var(--panel)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--hero)}
+.kicker{font:700 14px/1.2 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--acc);letter-spacing:.02em;margin-bottom:8px}
+.lead{font-size:19px}
+.small{font-size:14px;color:var(--mute)}
+.src{font-size:13.5px;color:var(--mute);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px 22px;margin-top:20px}
+.fig{border-top:2px solid var(--ink);padding-top:8px;font-size:15px}
+.fig b{display:block;font:800 36px/1 Archivo,"Noto Sans KR",sans-serif;color:var(--acc);margin-bottom:6px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;position:sticky;top:var(--sbh,0px);z-index:15;background:var(--bg)}
+nav.scroll::-webkit-scrollbar{display:none}
+@media(max-width:700px){header.sitebar{position:static}}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;color:var(--ink);padding:2px 0;border-bottom:2px solid transparent}
+nav.scroll a[aria-current]{color:var(--acc);border-bottom-color:var(--acc)}
+nav.scroll a:hover{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,44px)}
+.tool{background:var(--card);border-radius:14px;padding:clamp(14px,2.2vw,24px);box-shadow:0 1px 0 var(--line),0 10px 30px light-dark(#0b6b6114,#00000060)}
+.split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 12px;width:max-content;max-width:100%}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:10px 16px;min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--esc);outline-offset:-3px}
+.q{font-weight:700;margin:14px 0 6px}
+form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
+form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.checks{display:grid;gap:2px;margin:0 0 12px}
+.checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
+.checks label:hover{background:var(--panel)}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
+.tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
+.tabs button:hover{background:var(--panel)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* readouts */
+.out{border-left:4px solid var(--acc);padding:12px 16px;background:var(--panel);border-radius:0 10px 10px 0}
+.out.hi{border-color:var(--red);background:var(--redf)}
+.out.ok{border-color:var(--ok);background:var(--okf)}
+.out .g{font:800 22px/1.2 Archivo,"Noto Sans KR",sans-serif;margin-bottom:6px}
+.out ul{margin:0;padding-left:1.2em;font-size:16px}
+.out li{margin-bottom:.35em}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.pair>div{border-radius:12px;padding:12px 14px;border-top:4px solid}
+.pair .esc{border-color:var(--esc);background:var(--escf)}
+.pair .aha{border-color:var(--aha);background:var(--ahaf)}
+.pair .kse{border-color:var(--kse);background:var(--ksef)}
+.pair h4{margin-bottom:6px}
+/* chips */
+.chip{display:inline-block;font:700 12.5px/1.25 "Source Sans 3",sans-serif;border-radius:6px;padding:2px 7px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.chip.esc{background:var(--escf);color:var(--esc)}
+.chip.aha{background:var(--ahaf);color:var(--aha)}
+.chip.kse{background:var(--ksef);color:var(--kse)}
+.chip.harm{background:var(--redf);color:var(--red)}
+.lg{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mute);margin-right:14px}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);word-break:keep-all}
+thead th{font-size:14px;color:var(--mute);font-weight:700;vertical-align:bottom}
+th.esc{color:var(--esc)}th.aha{color:var(--aha)}th.kse{color:var(--kse)}
+.scrollx{overflow-x:auto}
+/* simple bars */
+.bars{display:grid;gap:8px;margin:10px 0 14px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:0 4px 4px 0;min-width:2px}
+.bar i.esc{background:var(--esc)}.bar i.aha{background:var(--aha)}.bar i.mute{background:var(--mute)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+/* notes */
+.warn{background:var(--escf);border-radius:10px;padding:12px 16px;font-size:15px}
+.warn.kse{background:var(--ksef)}
+.callout{border-left:4px solid var(--acc);padding:10px 14px;background:var(--card);border-radius:0 10px 10px 0}
+ul.plain,ol.plain{padding-left:1.25em;margin:.2em 0 .6em}
+ul.plain li,ol.plain li{margin-bottom:.35em}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:10px 0}
+details summary{cursor:pointer;font-weight:700;min-height:32px}
+footer{border-top:1px solid var(--line)}
+footer ol{padding-left:1.3em;font-size:14px;color:var(--mute)}
+footer li{margin-bottom:.4em}
+@media(max-width:600px){table{font-size:13.5px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td,.stack th[scope=row]{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--mute);font-size:13px}
+ .stack th[scope=row]{padding-inline-start:0;font-size:15px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.2em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* original source figures, reproduced with credit */
+.ofig{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.ofig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:22px}
+.ofig-pair .ofig{margin:0}
+@media (max-width:860px){.ofig-pair{grid-template-columns:1fr}}
+.ofig .ofig-img{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:6px}
+.ofig img{display:block;width:100%;max-width:var(--w,860px);min-width:min(var(--mw,0px),100%);height:auto;margin:0 auto;background:#fff;border-radius:6px}
+@media (max-width:620px){.ofig img{min-width:var(--mw,0px)}}
+.ofig figcaption{font-size:13.5px;line-height:1.55;color:var(--mute);margin-top:10px}
+.ofig figcaption b{color:var(--ink)}
+.ofig-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-right:2px;vertical-align:1px}
+.ofig .ofig-cr{display:block;margin-top:4px;font-size:12.5px}
+.ofig details{margin-top:6px}
+.ofig summary{cursor:pointer;color:var(--ink);font-size:13px}
+.ofig details p{margin:6px 0 0;font-size:12.5px}
+.ofig-links{margin:18px 0 0;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.ofig-links ul{margin:6px 0 0;padding-left:18px}
+.ofig-links li{margin:3px 0}
+.ofig-links a{font-weight:600}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan||1;const h=c.closest('table').tHead;c.dataset.l=h?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* page: medications */
+[hidden]{display:none!important}
+.split.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media(max-width:900px){.split.rev{grid-template-columns:minmax(0,1fr)}}
+.tool h3{margin-top:0}
+.tool .q:first-of-type{margin-top:4px}
+.outcol{display:grid;gap:12px}
+.pair ul{margin:0;padding-left:1.15em;font-size:15.5px}
+.pair li{margin-bottom:.45em}
+.pair p{font-size:15.5px;margin:0 0 .5em}
+.cav{display:inline-block;font:700 12.5px/1.3 "Source Sans 3","Noto Sans KR",sans-serif;color:var(--red);border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin:0 2px;vertical-align:1px}
+.note{font-size:14.5px;color:var(--mute);margin:0}
+.warn b{color:var(--ink)}
+.dstrip{margin:4px 0 2px}
+.dstrip .dt{font-size:14px;font-weight:700;margin-bottom:4px}
+.days{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:2px}
+.days span{display:flex;align-items:center;justify-content:center;min-height:30px;border-radius:4px;font-size:13px;font-weight:700;line-height:1}
+.days .h{min-height:20px;background:none;color:var(--mute);font-size:12px}
+.days .h.z{color:var(--ink)}
+.days .c{background:var(--panel);color:var(--mute)}
+.days .c.d{background:var(--okf);color:var(--ok)}
+.days .c.x{background:var(--redf);color:var(--red)}
+.days .c.b{background:var(--accf);color:var(--acc)}
+.days .c.s{box-shadow:inset 0 0 0 2px var(--ink)}
+.stripbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sub{margin:18px 0 8px}
+.evid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,3vw,36px);margin-top:22px}
+.bargrp{font-size:14px;color:var(--mute);font-weight:700;margin:8px 0 2px}
+.bar span{font-size:14.5px}
+td .chip,li .chip,p .chip{margin-block:1px}
+</style>
+<style>
+.sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home:hover{color:var(--ink)}
+.sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+</style>
+</head>
+<body>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">주술기 평가</span>
+  <nav class="sitetabs" aria-label="주술기 페이지">
+    <a href="index.html">개요</a>
+    <a href="risk-assessment.html">위험평가</a>
+    <a href="ai-ecg.html">AI 심전도</a>
+    <a href="preop-echo.html">수술 전 심초음파</a>
+    <a href="conditions.html">질환별</a>
+    <a href="medications.html" aria-current="page">약제</a>
+    <a href="myocardial-injury.html">심근손상</a>
+  </nav>
+  <button id="themeToggle" type="button">🌙 다크모드</button>
+</header>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">주술기 노트 · 약제</div>
+  <h1>주술기 약제 관리</h1>
+  <p class="lead">항혈소판제, 항응고제, 그 밖의 심혈관 약을 수술 전후에 유지할지, 끊을지, 언제 다시 시작할지를 ESC 2022와 ACC/AHA 2024 기준으로 나란히 봅니다. 도구 세 개가 스텐트 후 수술 시점, 항응고제 중단 일정, bridging 여부를 다룹니다.</p>
+  <div class="figs">
+   <div class="fig"><b>1 vs 3개월</b>예정 PCI 후 시간 민감 수술 전 최소 DAPT: ESC <span class="chip esc">I B</span>, ACC/AHA <span class="chip aha">2b B-NR</span></div>
+   <div class="fig"><b>13 : 1</b>bridging 시 출혈 대 혈전색전 비율. bridging 없이는 5 : 1 (경구항응고제 중단 22,334건 통합, Rechenmacher 2015)</div>
+   <div class="fig"><b>≥48 h vs Day −4</b>FXa 억제제, CrCl &lt;30, 고출혈 수술의 마지막 복용 시점: ESC 대 ACC/AHA</div>
+   <div class="fig"><b>IIa C vs 1 C-LD</b>SGLT2 억제제 중단: ESC ≥3일(중간·고위험 수술), ACC/AHA 3일, ertugliflozin 4일(모든 예정 수술)</div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="index.html">주술기 노트 홈</a><a href="#stent">스텐트·수술 시점</a><a href="#oac">항응고제 중단·재개</a><a href="#bridge">Bridging</a><a href="#other">그 밖의 심혈관 약</a><a href="#refs">출처</a></nav>
+
+<!-- ============ 1. STENT ============ -->
+<section class="band" id="stent">
+ <div class="wrap">
+  <h2>스텐트 환자: 수술 시점과 항혈소판제</h2>
+  <p>최근 스텐트 후 DAPT를 조기에 중단하는 것이 스텐트 혈전증의 가장 강한 예측인자입니다(ESC 2022). PCI 후 1개월 안에 수술하면 사망률은 9% 대 2.1%, MI는 7.2% 대 0.5%였습니다(ACC/AHA 2024). 예정 수술의 연기 기간은 두 지침이 수렴했지만(예정 PCI 후 6개월, ACS 후 12개월) 등급이 다르고(ESC <span class="chip esc">I A</span>, ACC/AHA <span class="chip aha">2a B-NR</span>·<span class="chip aha">1 B-NR</span>), 시간 민감 수술 전 최소 DAPT 기간은 1개월 대 3개월로 갈립니다.</p>
+  <div class="split rev" id="t1">
+   <div class="tool">
+    <h3>입력</h3>
+    <p class="q" id="l_ind">PCI 적응증</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_ind">
+     <input type="radio" name="s_ind" id="s_ind1" value="ccs" checked><label for="s_ind1">만성관상동맥질환(예정 PCI)</label>
+     <input type="radio" name="s_ind" id="s_ind2" value="acs"><label for="s_ind2">ACS</label>
+    </div>
+    <p class="q" id="l_dev">시술</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_dev">
+     <input type="radio" name="s_dev" id="s_dev1" value="des" checked><label for="s_dev1">DES</label>
+     <input type="radio" name="s_dev" id="s_dev2" value="bms"><label for="s_dev2">BMS</label>
+     <input type="radio" name="s_dev" id="s_dev3" value="pob"><label for="s_dev3">풍선확장술 단독</label>
+    </div>
+    <form class="calc" onsubmit="return false">
+     <label>PCI(DAPT 시작) 후 경과
+      <select id="s_t">
+       <option value="d14">14일 미만</option>
+       <option value="d30">14–30일</option>
+       <option value="m3" selected>1–3개월</option>
+       <option value="m6">3–6개월</option>
+       <option value="m12">6–12개월</option>
+       <option value="y1">12개월 이상</option>
+      </select>
+     </label>
+     <label>P2Y12 억제제
+      <select id="s_p2">
+       <option value="clo">clopidogrel</option>
+       <option value="tic">ticagrelor</option>
+       <option value="pra">prasugrel</option>
+      </select>
+     </label>
+    </form>
+    <p class="q" id="l_urg">수술 시급성</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_urg">
+     <input type="radio" name="s_urg" id="s_urg1" value="el"><label for="s_urg1">예정</label>
+     <input type="radio" name="s_urg" id="s_urg2" value="ts" checked><label for="s_urg2">시간 민감</label>
+     <input type="radio" name="s_urg" id="s_urg3" value="ur"><label for="s_urg3">긴급·응급</label>
+    </div>
+    <p class="small">시간 민감: 최대 3개월까지 미룰 수 있는 수술(ACC/AHA), 암 수술·증상성 경동맥 수술처럼 지연 시 기능 손실이나 합병증 위험이 커지는 수술(ESC).</p>
+    <p class="q" id="l_bl">수술 출혈 위험</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_bl">
+     <input type="radio" name="s_bl" id="s_bl1" value="lo"><label for="s_bl1">높지 않음</label>
+     <input type="radio" name="s_bl" id="s_bl2" value="hi" checked><label for="s_bl2">높음</label>
+     <input type="radio" name="s_bl" id="s_bl3" value="vh"><label for="s_bl3">두개내·척추·유리체망막</label>
+    </div>
+    <div class="checks">
+     <label><input type="checkbox" id="s_hr"> <span>스텐트 혈전증 고위험 특징(ESC): 항혈소판제 중 스텐트 혈전증 병력, LVEF &lt;40%, 조절 안 되는 당뇨, 중증 신기능 저하·투석, 최근 복잡 PCI(고도 석회화, 좌주간부, CTO, 분지부·crush, 우회로 이식편), 스텐트 부착 불량·잔여 박리, 반복 MI</span></label>
+     <label><input type="checkbox" id="s_cx"> <span>복잡 DES-PCI(분지부, 긴 스텐트, 다혈관) 또는 이전 PCI 정보 불명(ACC/AHA 본문)</span></label>
+    </div>
+   </div>
+   <div class="outcol">
+    <div class="out" id="o1" aria-live="polite"></div>
+    <div class="pair" id="p1"></div>
+   </div>
+  </div>
+
+  <p class="warn" style="margin-top:16px"><span class="cav">Figure 6 시간 경계</span> <b>ESC 2022 Figure 6의 등급 이름과 근거 수준은 본문에서 확인되지만, 각 등급의 시간 경계는 그림에서 다시 읽은 값입니다.</b> 위키 표는 ACS·고위험 열을 "1–3개월 IIb, 3–6개월 IIa"로 적었으나, PDF 그림(p.3860)에서는 ACS·고위험 열이 3개월 미만 III, 3–6개월 IIb, 6–12개월 IIa, 12개월 이상 I입니다. 비ACS 열은 1개월 미만 III, 1–6개월 IIa, 6개월 이상 I로 위키와 같습니다. 이 페이지는 PDF 그림을 따랐습니다. 인용 전 원문을 확인하십시오.</p>
+
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 6</a> <span lang="en">P2Y12 inhibitor interruption after percutaneous coronary intervention before elective non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3860. 위 메모의 시간 경계는 이 그림에서 읽었습니다.</li>
+   <li><a href="https://doi.org/10.1161/CIR.0000000000001285" target="_blank" rel="noopener">ACC/AHA 2024, Figure 5</a> <span lang="en">Optimal Timing of Elective or Time-Sensitive NCS for Prior PCI Requiring Management of DAPT.</span> <i>Circulation</i> 2024;150:e351–e442, p. e394.</li>
+  </ul>
+</div>
+
+  <h3 class="sub">아스피린과 P2Y12 억제제 요약</h3>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>상황</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">이전 PCI: 아스피린</th><td>출혈 위험이 허락하면 유지 <span class="chip esc">I B</span></td><td>75–100 mg 유지 <span class="chip aha">1 B-R</span>. 출혈 위험이 허용되거나 아스피린 불내성이면 P2Y12 단독으로 대체 고려</td></tr>
+    <tr><th scope="row">PCI 없음, 아스피린 복용 중</th><td>출혈 위험이 허혈 위험보다 크면 ≥3일 전 중단 고려 <span class="chip esc">IIb B</span></td><td>심장 위험이 출혈보다 큰 선택된 CCD 환자에서 유지 <span class="chip aha">2b B-R</span></td></tr>
+    <tr><th scope="row">PCI 없는 CAD: 아스피린 새로 시작</th><td>권고 없음</td><td>경동맥 외 예정 수술 전 시작 비권고 <span class="chip aha harm">3: No Benefit B-R</span></td></tr>
+    <tr><th scope="row">두개내·척추 신경외과·유리체망막 수술</th><td>아스피린 ≥7일 전 중단 <span class="chip esc">I C</span></td><td>Table 12: 아스피린 중단 후 혈소판 기능 회복까지 4일. 약리학적 최소치이므로 신경외과 수술 기준으로 쓰지 않음</td></tr>
+    <tr><th scope="row">Ticagrelor 중단</th><td>3–5일 전 <span class="chip esc">I B</span></td><td>3–5일 (Table 12, 혈소판 기능 회복 시간)</td></tr>
+    <tr><th scope="row">Clopidogrel 중단</th><td>5일 전 <span class="chip esc">I B</span></td><td>5–7일</td></tr>
+    <tr><th scope="row">Prasugrel 중단</th><td>7일 전 <span class="chip esc">I B</span></td><td>7–10일</td></tr>
+    <tr><th scope="row">P2Y12 재개</th><td>가능한 한 빨리, 48시간 이내 <span class="chip esc">I C</span></td><td>위키에 정리된 2024 권고에는 별도 수치 없음</td></tr>
+    <tr><th scope="row">이전 PCI, 경구항응고제 단독 중 중단 필요</th><td>—</td><td>경구항응고제 재개까지 아스피린으로 대체 <span class="chip aha">1 B-NR</span></td></tr>
+    <tr><th scope="row">IV 항혈소판 bridging</th><td>일반적으로 비권고. DAPT를 중단할 수 없는 드문 경우(스텐트 혈전증 초고위험, 반복 MI, 최근 PCI). Figure 7: cangrelor 0.75 µg/kg/min, P2Y12 중단 72시간 내 시작, 최소 48 h·최대 7일, 수술 1–6 h 전 중단. Tirofiban 0.1 µg/kg/min 또는 eptifibatide 2.0 µg/kg/min(CrCl &lt;50이면 절반), 수술 4–6 h 전 중단·4–6 h 후 재시작</td><td>DES &lt;6개월 또는 BMS &lt;30일이고 수술을 미룰 수 없는 선택된 고혈전위험 환자 <span class="chip aha">2b B-NR</span>. GP IIb/IIIa bridging은 자료 없음</td></tr>
+   </tbody>
+  </table></div>
+  <p class="note" style="margin-top:8px">POISE-2(10,010명): 아스피린은 30일 사망·MI를 줄이지 못했고(7.0% vs 7.1%, HR 0.99) 주요 출혈은 늘렸습니다(4.6% vs 3.8%, HR 1.23). 사후 분석한 이전 PCI 하위군(470명)에서는 사망·MI가 6.0% vs 11.5%(HR 0.50, 0.26–0.95)였습니다. 이전 PCI 환자에게 아스피린 유지를 Class I로 권하는 근거입니다.</p>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 5</a> <span lang="en">Recommendations for management of antiplatelet therapy in patients undergoing non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3859.</li>
+  </ul>
+</div>
+  <p class="src">출처: ESC 2022 §5.3.1, Recommendation Table 13, Figures 5–7; ACC/AHA 2024 §7.5, Figure 5, Table 12; POISE-2 수치는 Winchester JAMA 2026.</p>
+ </div>
+</section>
+
+<!-- ============ 2. OAC ============ -->
+<section class="band alt" id="oac">
+ <div class="wrap">
+  <h2>항응고제: 언제 끊고 언제 다시 시작하나</h2>
+  <p>두 지침 모두 약제, 신기능, 출혈 위험에 따른 시간 기반 중단을 권하고(ESC <span class="chip esc">I B</span>, ACC/AHA <span class="chip aha">1 B-NR</span>) DOAC는 bridging 하지 않습니다. 정상 신기능에서는 저출혈 수술 전 하루, 고출혈 수술 전 이틀을 쉬는 데서 일치합니다. 신기능 저하 구간의 기준과 고출혈 수술 후 재개 시점은 다릅니다. 출혈 위험이 최소인 시술은 경구항응고제를 끊지 않고 시행합니다(ESC <span class="chip esc">I B</span>).</p>
+  <div class="split rev" id="t2">
+   <div class="tool">
+    <h3>입력</h3>
+    <p class="q" id="l_drug">약제</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_drug">
+     <input type="radio" name="a_drug" id="a_d1" value="api" checked><label for="a_d1">apixaban</label>
+     <input type="radio" name="a_drug" id="a_d2" value="riv"><label for="a_d2">rivaroxaban</label>
+     <input type="radio" name="a_drug" id="a_d3" value="edo"><label for="a_d3">edoxaban</label>
+     <input type="radio" name="a_drug" id="a_d4" value="dab"><label for="a_d4">dabigatran</label>
+     <input type="radio" name="a_drug" id="a_d5" value="war"><label for="a_d5">warfarin</label>
+    </div>
+    <form class="calc" onsubmit="return false">
+     <label>CrCl (mL/min)
+      <select id="a_cr">
+       <option value="80">≥80</option>
+       <option value="50">50–79</option>
+       <option value="30">30–49</option>
+       <option value="15">15–29</option>
+       <option value="0">&lt;15</option>
+      </select>
+     </label>
+    </form>
+    <p class="q" id="l_abl">시술 출혈 위험</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_abl">
+     <input type="radio" name="a_bl" id="a_b1" value="min"><label for="a_b1">최소</label>
+     <input type="radio" name="a_bl" id="a_b2" value="lo"><label for="a_b2">낮음·중등도</label>
+     <input type="radio" name="a_bl" id="a_b3" value="hi" checked><label for="a_b3">높음</label>
+     <input type="radio" name="a_bl" id="a_b4" value="vh"><label for="a_b4">척추·경막외 마취, 요추천자</label>
+    </div>
+    <p class="q" id="l_atr">혈전 위험 (아래 bridging 도구로 판정)</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_atr">
+     <input type="radio" name="a_tr" id="a_t1" value="lm" checked><label for="a_t1">낮음·중등도</label>
+     <input type="radio" name="a_tr" id="a_t2" value="hi"><label for="a_t2">고위험</label>
+    </div>
+    <details>
+     <summary>출혈 위험 분류: 두 지침의 정의가 다름</summary>
+     <table class="stack">
+      <thead><tr><th>구분</th><th class="esc">ESC 2022 Table 9 (시술 목록)</th><th class="aha">ACC/AHA 2024 Table 13 (30일 주요 출혈)</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">최소</th><td>백내장·녹내장; 치아 1–3개 발치, 치주수술, 임플란트, 근관치료, 스케일링; 생검 없는 내시경; 표재성 수술</td><td>0% (백내장, 경미한 치과·피부과 시술)</td></tr>
+       <tr><th scope="row">낮음·중등도</th><td>담낭절제, 탈장, 대장절제; 유방; 복잡 치과 시술; 단순 생검 동반 내시경; 대구경 바늘 생검; 백내장 외 안과; 소정형외과(손·발, 관절경)</td><td>&lt;2% (복잡 치과, 위장관, 유방, 대구경 바늘)</td></tr>
+       <tr><th scope="row">높음</th><td>척추·경막외 마취; 신경외과; 주요 정형외과; 광범위 암 수술; 혈관 장기 생검(신장·전립선); 용종절제, 요추천자, EVAR; 흉부; 비뇨기; 혈관; 재건 성형</td><td>≥2%</td></tr>
+      </tbody>
+     </table>
+    </details>
+   </div>
+   <div class="outcol">
+    <div class="out" id="o2" aria-live="polite"></div>
+    <div class="pair" id="p2"></div>
+    <div class="stripbox" id="s2"></div>
+   </div>
+  </div>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 9</a> <span lang="en">Peri-operative management of non-vitamin K antagonist oral anticoagulant according to the periprocedural risk of bleeding.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3865.</li>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 10</a> <span lang="en">Timing of last non-vitamin K antagonist oral anticoagulant dose before elective NCS according to renal function.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3866. 위 도구의 ESC 값은 이 그림에서 옮겼습니다.</li>
+  </ul>
+</div>
+  <p class="src">출처: ESC 2022 §5.3.2, Figures 8–10, Table 9, Recommendation Table 14; ACC/AHA 2024 §7.6, Table 13. ESC Figure 10은 손상된 텍스트층에서, ACC/AHA Table 13은 색 격자 이미지에서 다시 읽은 값입니다.</p>
+ </div>
+</section>
+
+<!-- ============ 3. BRIDGING ============ -->
+<section class="band" id="bridge">
+ <div class="wrap">
+  <h2>Bridging: 누구에게 하나</h2>
+  <p>현재 두 지침의 답은 같습니다. 혈전 위험이 낮거나 중등도이면 bridging 하지 않습니다(ESC <span class="chip esc harm">III B</span>, ACC/AHA <span class="chip aha harm">3: Harm C-LD</span>). 차이는 고위험의 경계에 있습니다. 출혈 위험이 최소인 시술은 경구항응고제를 끊지 않으므로 bridging을 따질 필요가 없습니다. 판막질환 자체의 수술 전 평가는 <a href="conditions.html">동반 질환 페이지</a>에 있습니다.</p>
+  <div class="split rev" id="t3">
+   <div class="tool">
+    <h3>입력</h3>
+    <p class="q" id="l_bind">항응고 적응증</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_bind">
+     <input type="radio" name="b_ind" id="b_i1" value="mhv" checked><label for="b_i1">기계판막</label>
+     <input type="radio" name="b_ind" id="b_i2" value="af"><label for="b_i2">심방세동</label>
+     <input type="radio" name="b_ind" id="b_i3" value="vte"><label for="b_i3">정맥혈전색전증</label>
+    </div>
+    <p class="q" id="l_boac">경구항응고제</p>
+    <div class="seg" role="radiogroup" aria-labelledby="l_boac">
+     <input type="radio" name="b_oac" id="b_oac1" value="vka" checked><label for="b_oac1">VKA (warfarin)</label>
+     <input type="radio" name="b_oac" id="b_oac2" value="doac"><label for="b_oac2">DOAC</label>
+    </div>
+    <p class="small" id="b_oacnote">기계판막: 두 지침의 bridging 권고는 VKA 중단을 전제로 합니다(ESC Figure 8).</p>
+
+    <div id="b_mhv">
+     <p class="q" id="l_bpos">판막 위치</p>
+     <div class="seg" role="radiogroup" aria-labelledby="l_bpos">
+      <input type="radio" name="b_pos" id="b_p1" value="aor" checked><label for="b_p1">대동맥</label>
+      <input type="radio" name="b_pos" id="b_p2" value="mit"><label for="b_p2">승모</label>
+      <input type="radio" name="b_pos" id="b_p3" value="tri"><label for="b_p3">삼첨</label>
+     </div>
+     <p class="q" id="l_btyp">판막 종류</p>
+     <div class="seg" role="radiogroup" aria-labelledby="l_btyp">
+      <input type="radio" name="b_typ" id="b_y1" value="bil" checked><label for="b_y1">이엽판(bileaflet)</label>
+      <input type="radio" name="b_typ" id="b_y2" value="old"><label for="b_y2">구세대: caged-ball·tilting-disc</label>
+     </div>
+     <div class="checks">
+      <label><input type="checkbox" id="b_mafib" checked> <span>심방세동 동반</span></label>
+      <label><input type="checkbox" id="b_multi"> <span>반복 뇌졸중·TIA 또는 과거 수술 주위 뇌졸중</span></label>
+      <label><input type="checkbox" id="b_vthr"> <span>이전 판막 혈전증</span></label>
+      <label><input type="checkbox" id="b_lvd"> <span>중증 좌심실 기능 저하</span></label>
+     </div>
+    </div>
+
+    <div id="b_af" hidden>
+     <form class="calc" onsubmit="return false">
+      <label>CHA₂DS₂-VASc (0–9)<input type="number" inputmode="numeric" id="b_score" min="0" max="9" step="1" value="5"></label>
+     </form>
+     <div class="checks">
+      <label><input type="checkbox" id="b_rh"> <span>류마티스 판막질환 동반</span></label>
+     </div>
+    </div>
+
+    <div id="b_vte" hidden>
+     <form class="calc" onsubmit="return false">
+      <label>마지막 VTE 이후
+       <select id="b_when">
+        <option value="lt1">1개월 미만</option>
+        <option value="lt3" selected>1–3개월</option>
+        <option value="lt12">3–12개월</option>
+        <option value="gt12">12개월 초과</option>
+       </select>
+      </label>
+     </form>
+     <div class="checks">
+      <label><input type="checkbox" id="b_recur"> <span>재발성 VTE</span></label>
+     </div>
+    </div>
+
+    <p class="q">모든 적응증 공통</p>
+    <div class="checks">
+     <label><input type="checkbox" id="b_recent"> <span>최근(&lt;3개월) 뇌졸중·TIA</span></label>
+     <label><input type="checkbox" id="b_prior"> <span>과거(≥3개월) 뇌졸중·TIA·전신 색전증</span></label>
+     <label><input type="checkbox" id="b_lvt"> <span>좌심실 혈전(최근 3개월)</span></label>
+     <label><input type="checkbox" id="b_apla"> <span>항인지질항체</span></label>
+     <label id="b_noacrow" hidden><input type="checkbox" id="b_noacte"> <span>이전 DOAC 중단 중 혈전색전증</span></label>
+    </div>
+    <form class="calc" onsubmit="return false">
+     <label>혈전성향
+      <select id="b_thr">
+       <option value="0">없음</option>
+       <option value="1">비중증: 이형접합 factor V Leiden, prothrombin G20210A</option>
+       <option value="2">중증: 단백 C·S·antithrombin 결핍, 동형접합·복합 변이</option>
+      </select>
+     </label>
+     <label>활동성 암
+      <select id="b_can">
+       <option value="0">없음</option>
+       <option value="1">활동성 암</option>
+       <option value="2">VTE 고위험 활동성 암</option>
+      </select>
+     </label>
+    </form>
+   </div>
+   <div class="outcol">
+    <div class="out" id="o3" aria-live="polite"></div>
+    <div class="pair" id="p3"></div>
+   </div>
+  </div>
+
+  <div class="evid">
+   <div>
+    <h3>왜 출혈이 더 큰 위험인가</h3>
+    <p class="small">경구항응고제 중단 22,334건(39개 연구) 통합, % (Rechenmacher &amp; Fang 2015 Table 3·Figure 1)</p>
+    <div class="bargrp">혈전색전증</div>
+    <div class="bars" role="img" aria-label="혈전색전증: bridging 없음 0.52%, bridging 0.94%">
+     <div class="bar"><span>bridging 없음</span><i class="mute" style="width:4.4%"></i><em>0.52%</em></div>
+     <div class="bar"><span>bridging</span><i style="width:7.9%"></i><em>0.94%</em></div>
+    </div>
+    <div class="bargrp">주요 출혈</div>
+    <div class="bars" role="img" aria-label="주요 출혈: bridging 없음 1.18%, bridging 3.52%">
+     <div class="bar"><span>bridging 없음</span><i class="mute" style="width:10%"></i><em>1.18%</em></div>
+     <div class="bar"><span>bridging</span><i style="width:29.8%"></i><em>3.52%</em></div>
+    </div>
+    <div class="bargrp">모든 출혈</div>
+    <div class="bars" role="img" aria-label="모든 출혈: bridging 없음 2.80%, bridging 11.83%">
+     <div class="bar"><span>bridging 없음</span><i class="mute" style="width:23.7%"></i><em>2.80%</em></div>
+     <div class="bar"><span>bridging</span><i style="width:100%"></i><em>11.83%</em></div>
+    </div>
+    <p class="note">출혈 대 혈전색전 비율은 bridging 시 약 13 : 1(11.83/0.94), bridging 없이 약 5 : 1(2.80/0.52)입니다. 설계와 정의가 다른 연구를 합친 값이며, 관찰 연구의 혈전색전 발생률은 적응증에 의한 교란이 있습니다(더 위험한 환자가 bridging을 받음).</p>
+   </div>
+   <div>
+    <h3>근거와 지침의 이동</h3>
+    <ul class="plain">
+     <li><b>BRIDGE</b>(warfarin 복용 AF, 평균 CHADS₂ 2.3, 시술의 89.4%가 저출혈 위험, 기계판막 제외): 동맥 혈전색전증 0.4%(bridging 없음) vs 0.3%(dalteparin bridging), 비열등. 주요 출혈 1.3% vs 3.2%. 고위험 AF, 기계판막, 최근 혈전증으로의 확대 적용은 신중해야 합니다.</li>
+     <li><b>PERIOP2</b>: 수술 후 dalteparin bridging은 이득이 없었습니다(두 지침). 두 지침이 보고한 분석 인원은 서로 다릅니다.</li>
+     <li><b>ESC 2014 → 2022</b>: AF bridging 기준이 CHA₂DS₂-VASc ≥4에서 &gt;6(매우 높은 위험, 가능하면 수술 연기)으로, 기계판막은 "전부"에서 고위험 특징이 있을 때만으로 좁아졌습니다.</li>
+     <li><b>기준이 다른 지점</b>: AF 고위험 경계는 ESC "&gt;6"과 ACC/AHA "≥7"이 같은 뜻입니다. 기계판막 + 최근 뇌졸중·TIA의 기간은 ACC/AHA 2024 &lt;3개월, ACCP 2012 &lt;6개월입니다.</li>
+    </ul>
+   </div>
+  </div>
+<div class="ofig-links">
+  <span class="ofig-tag">원본 그림 · 원문 링크</span>
+  <ul>
+   <li><a href="https://doi.org/10.1093/eurheartj/ehac270" target="_blank" rel="noopener">ESC 2022, Figure 8</a> <span lang="en">Recommendations for management of oral anticoagulation therapy in patients undergoing non-cardiac surgery.</span> <i>Eur Heart J</i> 2022;43:3826–3924, p. 3863.</li>
+  </ul>
+</div>
+  <p class="src">출처: ESC 2022 Figure 8, §5.3.2.1, Recommendation Table 14; ACC/AHA 2024 §7.6, Tables 13–14; Rechenmacher &amp; Fang 2015 Tables 1·3, Figure 1, BRIDGE 요약; ESC 2014 (이전 기준).</p>
+ </div>
+</section>
+
+<!-- ============ 4. OTHER DRUGS ============ -->
+<section class="band alt" id="other">
+ <div class="wrap">
+  <h2>그 밖의 심혈관 약: 유지·중단·시작</h2>
+  <div class="callout" style="margin-bottom:18px">
+   <p><b>베타차단제: DECREASE와 POISE.</b> 2007/2009년 ACC/AHA와 2009년 ESC 지침의 근거였던 DECREASE 연구들은 Erasmus 대학 조사에서 DECREASE-IV·V의 수행이 부적절했고 다른 연구들은 원자료가 확인되지 않아 2014년 두 지침의 근거에서 빠졌고, ACC/AHA 2024도 이 계열 연구를 계속 제외합니다. 남은 대규모 RCT인 POISE(8,351명, 고용량 서방형 metoprolol succinate를 수술 직전 적정 없이 시작)는 MI를 줄였지만(4.2% vs 5.7%, HR 0.73) 총사망(3.1% vs 2.3%, HR 1.33)과 뇌졸중(1.0% vs 0.5%, HR 2.17)을 늘렸고, 저혈압이 사망과 뇌졸중의 가장 큰 기여 요인이었습니다. 그래서 두 지침 모두 Class I은 "복용 중이면 유지"뿐이며, 새로 시작한다면 최소 1주 전 저용량으로 적정하고 수술 당일 시작은 3: Harm입니다.</p>
+  </div>
+  <div class="scrollx"><table class="stack">
+   <thead><tr><th>약제 · 상황</th><th class="esc">ESC 2022</th><th class="aha">ACC/AHA 2024</th><th>요점</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">베타차단제 · 복용 중</th><td>유지 <span class="chip esc">I B</span></td><td>안정 용량이면 유지 <span class="chip aha">1 B-NR</span></td><td><b>유지.</b> 수술 후 2일 넘게 끊으면 AF 위험이 2배가 될 수 있음(ESC)</td></tr>
+    <tr><th scope="row">베타차단제 · 새로 시작</th><td>일상적 시작 <span class="chip esc harm">III A</span>. 고위험 수술 + RCRI 위험인자 ≥2개 <span class="chip esc">IIb A</span>, 알려진 CAD·허혈 <span class="chip esc">IIb B</span>. 이상적으로 ≥1주 전, 저용량, 안정 시 HR 60–70, SBP &gt;100 mmHg. POAF 예방 목적 <span class="chip esc harm">III B</span></td><td>새 적응증이면 충분히 앞서(최적 &gt;7일) <span class="chip aha">2b B-NR</span>. 수술 당일 시작 <span class="chip aha harm">3: Harm B-R</span></td><td><b>당일 시작 금지.</b> 시작한다면 ≥1주 전 저용량 적정</td></tr>
+    <tr><th scope="row">Statin · 복용 중</th><td>유지 <span class="chip esc">I B</span></td><td>유지 <span class="chip aha">1 B-NR</span></td><td><b>유지</b></td></tr>
+    <tr><th scope="row">Statin · 미복용, 적응 있음</th><td>시작 고려 <span class="chip esc">IIa C</span>. 일상적 시작은 비권고</td><td>장기 복용 목적으로 시작 <span class="chip aha">1 B-R</span></td><td>같은 LOAD 연구, 가장 큰 등급 차이. LDL-C 결과를 기다리느라 수술을 미루지 않음(ACC/AHA)</td></tr>
+    <tr><th scope="row">ACEi·ARB · 심부전 없음(고혈압)</th><td>수술 당일 보류 <span class="chip esc">IIa B</span>. 보류했다면 가능한 한 빨리 재개</td><td>혈압이 조절되는 선택된 환자, 위험 증가 수술: 24시간 전부터 생략 <span class="chip aha">2b B-R</span>. 항고혈압제는 임상적으로 가능해지면 바로 재개 <span class="chip aha">1 C-EO</span></td><td><b>보류:</b> 당일 아침(ESC) 또는 24시간(ACC/AHA)</td></tr>
+    <tr><th scope="row">ACEi·ARB · 심부전</th><td>안정 HF: 유지 고려 <span class="chip esc">IIb C</span></td><td>HFrEF: 유지가 합리적 <span class="chip aha">2a C-EO</span></td><td><b>유지</b></td></tr>
+    <tr><th scope="row">ARNI (sacubitril/valsartan)</th><td>자료 없음(ACEi보다 저혈압이 흔함)</td><td>자료 없음</td><td>두 지침 모두 근거 공백</td></tr>
+    <tr><th scope="row">SGLT2 억제제</th><td>중간·고위험 수술 ≥3일 전 중단 <span class="chip esc">IIa C</span></td><td>모든 예정 수술: canagliflozin·dapagliflozin·empagliflozin ≥3일, ertugliflozin ≥4일 전 중단 <span class="chip aha">1 C-LD</span></td><td><b>3일, ertugliflozin 4일.</b> 정상혈당 DKA 위험. 재개 기준 없음: 안정되고 식사가 가능할 때</td></tr>
+    <tr><th scope="row">이뇨제 · 고혈압</th><td>수술 당일 일시 중단 고려 <span class="chip esc">IIa B</span>. 본문 §5.2.7은 "고혈압 치료는 수술 당일까지 유지"라고도 씀</td><td>이뇨제 별도 권고 없음. 대부분의 고혈압 환자는 항고혈압제 유지 <span class="chip aha">2a C-EO</span></td><td>당일 아침 보류(ESC 권고)</td></tr>
+    <tr><th scope="row">이뇨제 · 심부전</th><td>체액 균형을 위해 미리 용량 조정</td><td>대상성 HF: SGLT2i를 뺀 GDMT 유지 <span class="chip aha">2a C-LD</span></td><td><b>유지</b>, 미리 조정</td></tr>
+    <tr><th scope="row">칼슘통로차단제</th><td>유지하되 수술 당일 용량은 보류(본문, 권고 등급 없음)</td><td>유지가 합리적일 수 있음(본문). 저혈압(DHP), 서맥(non-DHP) 주의</td><td>유지, 당일 아침 생략 고려</td></tr>
+    <tr><th scope="row">Clonidine</th><td>신규: POISE-2에서 이득 없이 저혈압·비치명적 심정지 증가(본문)</td><td>저용량 신규 시작 <span class="chip aha harm">3: No Benefit B-R</span>. 만성 복용: 갑자기 끊으면 반동, 유지 연구 없음</td><td><b>시작하지 않음.</b> 복용 중이면 갑자기 끊지 않음</td></tr>
+    <tr><th scope="row">항부정맥제</th><td>약으로 조절되는 SVT: 유지 <span class="chip esc">I C</span></td><td>해당 권고 없음</td><td><b>유지</b></td></tr>
+    <tr><th scope="row">MRA, digoxin</th><td>수술 전후 유지·중단 권고 없음</td><td>별도 권고 없음. MRA는 대상성 HF의 GDMT 유지 <span class="chip aha">2a C-LD</span>에 포함</td><td>근거 공백</td></tr>
+   </tbody>
+  </table></div>
+  <p class="warn" style="margin-top:14px"><b>GLP-1 수용체 작용제:</b> ASA 2023 권고와 2024 다학회 합의는 원문이 자료실에 없어 이 페이지에서 다루지 않습니다.</p>
+  <p class="src">출처: ESC 2022 §5.2, Recommendation Table 12, §5.2.7, §6.4 권고표(SVT); ACC/AHA 2024 §6.2, §6.3, §7.1–7.4, §7.7–7.8; POISE 수치는 Winchester JAMA 2026; DECREASE 제외는 ESC 2014·ACC/AHA 2014.</p>
+ </div>
+</section>
+
+<footer class="band" id="refs">
+ <div class="wrap">
+  <h3>출처</h3>
+  <ol>
+   <li>Halvorsen S, Mehilli J, Cassese S, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <i>Eur Heart J</i> 2022;43:3826-924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
+   <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. <i>Circulation</i> 2024;150:e351-e442. <a href="https://doi.org/10.1161/CIR.0000000000001285">doi:10.1161/CIR.0000000000001285</a></li>
+   <li>Winchester DE, Mehta JJ, Alexander JT. Perioperative Cardiovascular Medication Management for Noncardiac Surgery. <i>JAMA</i>. Published online March 31, 2026. <a href="https://doi.org/10.1001/jama.2026.0067">doi:10.1001/jama.2026.0067</a></li>
+   <li>Rechenmacher SJ, Fang JC. Bridging Anticoagulation: Primum Non Nocere. <i>J Am Coll Cardiol</i> 2015;66:1392-403. <a href="https://doi.org/10.1016/j.jacc.2015.08.002">doi:10.1016/j.jacc.2015.08.002</a></li>
+   <li>Kristensen SD, Knuuti J, Saraste A, et al. 2014 ESC/ESA Guidelines on non-cardiac surgery: cardiovascular assessment and management. <i>Eur Heart J</i> 2014;35:2383-431. <a href="https://doi.org/10.1093/eurheartj/ehu282">doi:10.1093/eurheartj/ehu282</a> (대체됨: 이력용)</li>
+   <li>Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA Guideline on Perioperative Cardiovascular Evaluation and Management of Patients Undergoing Noncardiac Surgery. <i>J Am Coll Cardiol</i> 2014;64:e77-137. <a href="https://doi.org/10.1016/j.jacc.2014.07.944">doi:10.1016/j.jacc.2014.07.944</a> (대체됨: 이력용)</li>
+  </ol>
+  <p class="small">POISE, POISE-2, BRIDGE, PERIOP2, PAUSE, LOAD 등 1차 임상시험 논문은 자료실에 없어 지침과 종설을 거친 수치입니다. <span class="cav">재구성</span> 표시는 지침 PDF의 텍스트층이 손상되어 그림·표를 다시 읽은 값입니다.</p>
+  <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
+ </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=n=>{const r=document.querySelector('input[name="'+n+'"]:checked');return r?r.value:null};
+const E=(t,h)=>'<span class="chip esc'+(h?' harm':'')+'">'+t+'</span>';
+const A=(t,h)=>'<span class="chip aha'+(h?' harm':'')+'">'+t+'</span>';
+const CAV=t=>'<span class="cav">'+t+'</span>';
+const lis=a=>a.filter(Boolean).map(x=>'<li>'+x+'</li>').join('');
+const pairHTML=(e,a)=>'<div class="esc"><h4>ESC 2022</h4><ul>'+lis(e)+'</ul></div><div class="aha"><h4>ACC/AHA 2024</h4><ul>'+lis(a)+'</ul></div>';
+const setOut=(el,cls,g,items)=>{el.className='out'+(cls?' '+cls:'');el.innerHTML='<div class="g">'+g+'</div><ul>'+lis(items)+'</ul>'};
+
+/* ---------- Tool 1: stent and surgery timing ---------- */
+const BAND={d14:'14일 미만',d30:'14–30일',m3:'1–3개월',m6:'3–6개월',m12:'6–12개월',y1:'12개월 이상'};
+const ORD={d14:0,d30:1,m3:2,m6:3,m12:4,y1:5};
+const P2Y={clo:{n:'clopidogrel',e:'5일',a:'5–7일'},tic:{n:'ticagrelor',e:'3–5일',a:'3–5일'},pra:{n:'prasugrel',e:'7일',a:'7–10일'}};
+const DEV={des:'DES',bms:'BMS',pob:'풍선확장술 단독'};
+/* ESC Figure 6, read from the PDF figure (p.3860); see the caveat note */
+function fig6(col,o){
+ if(col==='N')return o<=1?['III C',1]:o<=3?['IIa B',0]:['I A',0];
+ return o<=2?['III B',1]:o===3?['IIb B',0]:o===4?['IIa B',0]:['I A',0];
+}
+function run1(){
+ const ind=val('s_ind'),dev=val('s_dev'),urg=val('s_urg'),bl=val('s_bl'),t=$('s_t').value,P=P2Y[$('s_p2').value],hr=$('s_hr').checked,cx=$('s_cx').checked;
+ const o=ORD[t],acs=ind==='acs';
+ const why=[o<=1&&'PCI 후 1개월 이내',acs&&o<=2&&'ACS 후 3개월 이내',hr&&'스텐트 혈전증 고위험 특징'].filter(Boolean);
+ const thr=why.length>0,col=(acs||hr)?'Y':'N',f6=fig6(col,o);
+ /* ESC timing */
+ let eS,eL,eT;
+ if(urg==='ur'){eS='urgent';eL='연기 대상 아님';eT='긴급·응급 수술: 시점 권고(Recommendation Table 13)는 예정·시간 민감 수술 대상';}
+ else if(dev!=='des'){eS='na';eL='기구별 시점 없음';eT='BMS·풍선확장술 단독 후의 시점은 따로 정하지 않음. 시점 권고는 적응증 기준(예정 PCI 후 6개월, ACS 후 12개월 '+E('I A')+'; 예정 PCI 후 시간 민감 수술은 DAPT ≥1개월 '+E('I B')+'). 수술 전 PCI가 필요하면 BMS·풍선보다 신세대 DES '+E('I A');}
+ else if(urg==='el'){
+  if(o<(acs?5:4)){eS='defer';eL=acs?'12개월까지 연기':'6개월까지 연기';eT='예정 수술은 '+(acs?'ACS 후 12개월':'예정 PCI 후 6개월')+'까지 연기 '+E('I A');}
+  else{eS='ok';eL='진행 가능';eT=(acs?'ACS 후 12개월':'예정 PCI 후 6개월')+' 경과: 연기 기준 충족 '+E('I A');}
+ } else if(acs){
+  if(o<=2){eS='defer';eL='DAPT 3개월까지 연기';eT='고위험 PCI(예: STEMI, 고위험 NSTE-ACS): 시간 민감 수술 전 DAPT ≥3개월 고려 '+E('IIa C');}
+  else{eS='ok';eL='진행 가능';eT='DAPT ≥3개월 충족 '+E('IIa C');}
+ } else {
+  if(o<=1){eS='defer';eL='DAPT 1개월까지 연기';eT='예정 PCI 후 시간 민감 수술은 DAPT 최소 1개월 후 '+E('I B');}
+  else{eS='ok';eL='진행 가능';eT='DAPT ≥1개월 충족 '+E('I B');}
+ }
+ if(urg==='el'&&bl!=='lo'&&thr&&eS!=='defer'){eS='defer';eL='연기 (Figure 5)';}
+ const eA=[eT];
+ eA.push(bl==='vh'?'아스피린: 두개내·척추 신경외과·유리체망막 수술은 ≥7일 전 중단 '+E('I C')+'. DAPT 중 아스피린 중단은 최후 수단(출혈 위험이 매우 높고 허혈 위험이 상대적으로 낮을 때)이며 24시간 cath lab이 있는 병원에서':'아스피린: 출혈 위험이 허락하면 유지 '+E('I B'));
+ if(bl==='lo')eA.push('P2Y12: 수술 출혈 위험이 높지 않으면 DAPT 유지 (Figure 5)');
+ else if(!thr)eA.push('P2Y12: 혈전 위험이 높지 않음 → '+P.n+' 수술 '+P.e+' 전 중단 '+E('I B')+'. 아스피린은 유지 '+E('I')+' (Figure 5)'+(urg==='ur'?'. 긴급 수술은 이 기간을 기다릴 수 없음':''));
+ else if(urg==='el')eA.push('P2Y12: 고혈전위험('+why.join(', ')+') + 고출혈 수술 → 수술 연기 '+E('I')+' (Figure 5)');
+ else eA.push('P2Y12: 고혈전위험('+why.join(', ')+') + '+(urg==='ts'?'시간 민감':'미룰 수 없는')+' 수술 → 아스피린 유지, P2Y12 중단 '+E('IIa/b')+', GP IIb/IIIa 억제제 또는 cangrelor bridging 고려 (Figure 5·7)');
+ if(bl!=='lo'&&urg!=='el')eA.push('기다릴 수 없으면 de-escalation(prasugrel·ticagrelor → clopidogrel) 또는 DAPT 단축. 출혈 시 혈소판 수혈이 bail-out이나 ticagrelor는 수혈한 혈소판도 억제할 수 있음');
+ eA.push('P2Y12를 중단했다면 수술 후 가능한 한 빨리, 48시간 이내 재개 '+E('I C'));
+ eA.push('Figure 6(예정 수술 전 P2Y12 중단, '+(col==='Y'?'ACS·고허혈위험':'비ACS·고위험 특징 없음')+' 열, DAPT 시작 후 '+BAND[t]+'): '+E(f6[0],f6[1])+' '+CAV('시간 경계 재구성 · 아래 주'));
+ if((col==='N'&&o<=3)||(col==='Y'&&o<=4))eA.push('주요 수술이면 24시간 cath lab 가용 권장 (Figure 6 주석)');
+ /* ACC/AHA timing */
+ let aS,aL;const aA=[];
+ if(urg==='ur'){aS='urgent';aL='연기 대상 아님';aA.push('긴급·응급 수술: Figure 5의 시점 권고는 예정·시간 민감 수술 대상');}
+ else if(dev==='pob'){
+  if(o===0){aS='defer';aL='14일까지 연기';aA.push('풍선확장술 후 최소 14일 연기 '+A('1 C-LD')+' (Figure 5는 "&gt;14 d")');}
+  else{aS='ok';aL='진행 가능';aA.push('풍선확장술 후 14일 경과 '+A('1 C-LD'));}
+  if(urg==='ts')aA.push('권고 본문은 예정 수술 기준이고 Figure 5는 예정·시간 민감 수술을 함께 다룸');
+ } else if(dev==='bms'){
+  if(o<=1){
+   if(urg==='el'){aS='harm';aL='연기 (≤30일 3: Harm)';aA.push('BMS 후 ≤30일, 항혈소판제 중단이 필요한 예정 수술 '+A('3: Harm B-NR',1)+'. Figure 5: 30일 넘게 연기 '+A('1'));}
+   else{aS='dapt';aL='DAPT 유지하며 수술';aA.push('BMS 후 30일 이내 시간 민감 수술: DAPT 유지 '+A('1 B-NR')+'. 출혈 위험이 스텐트 혈전 예방 이득보다 클 때만 예외');}
+  } else{aS='ok';aL='진행 가능';aA.push('BMS 후 30일 경과: Figure 5 기준 충족 '+A('1'));}
+ } else if(o<=1){
+  aS='harm';aL='연기 (≤30일 3: Harm)';
+  aA.push('DES 후 ≤30일: 항혈소판제 중단이 필요한 예정 수술 '+A('3: Harm B-NR',1)+'. Figure 5: "≤1개월이면 수술하지 말 것"');
+  if(urg==='ts')aA.push('시간 민감 수술이 불가피하면 DAPT 유지 '+A('1 B-NR'));
+ } else if(urg==='el'){
+  if(o<(acs?5:4)){aS='defer';aL=acs?'12개월까지 연기':'6개월까지 연기';aA.push(acs?'ACS로 DES 시술: 12개월 이상 연기 '+A('1 B-NR'):'CCD로 DES 시술: 6개월 이상 연기가 합리적 '+A('2a B-NR'));}
+  else{aS='ok';aL='진행 가능';aA.push(acs?'ACS 후 12개월 경과 '+A('1 B-NR'):'CCD 후 6개월 경과 '+A('2a B-NR'));}
+  if(!acs&&cx&&o<5){aA.push('복잡 DES-PCI(분지부, 긴 스텐트, 다혈관) 또는 이전 PCI 정보 불명이면 12개월 연기도 적절(본문, 등급 없음)');if(aS==='ok'){aL='진행 가능 (복잡 PCI면 12개월도 적절)';}}
+  aA.push('위 시점은 항혈소판제를 1개 이상 중단해야 하는 예정 수술 기준');
+ } else {
+  if(o===2){aS='defer';aL='3개월까지 연기 고려';aA.push('시간 민감 수술은 DES 후 ≥3개월에 고려 '+A('2b B-NR'));aA.push('3개월 전에 수술해야 하면 DAPT 유지 '+A('1 B-NR'));}
+  else{aS='ok';aL='진행 가능';aA.push('DES 후 ≥3개월: 수술 지연 위험이 MACE 위험보다 크면 진행 고려 '+A('2b B-NR'));}
+ }
+ aA.push('항혈소판제 관리와 수술 시점은 다학제 팀과 공동 의사결정으로 '+A('1 B-NR'));
+ aA.push('아스피린 75–100 mg 유지 '+A('1 B-R')+'. 출혈 위험이 허용되거나 아스피린 불내성이면 P2Y12 단독으로 대체 고려');
+ if(bl==='vh')aA.push('Table 12: 아스피린 중단 후 혈소판 기능 회복까지 4일. 약리학적 최소치이며 신경외과 수술 기준이 아님');
+ aA.push(bl==='lo'?'P2Y12: 출혈 위험이 높지 않음. 중단 여부는 다학제 판단':'P2Y12 중단 시 혈소판 기능 회복까지 '+P.n+' '+P.a+' (Table 12)');
+ if(bl!=='lo'&&urg!=='el'&&((dev==='des'&&o<=3)||(dev==='bms'&&o<=1)))aA.push('수술을 미룰 수 없는 고혈전위험 환자: IV 항혈소판 bridging 고려 '+A('2b B-NR')+' (DES &lt;6개월, BMS &lt;30일). Cangrelor 자료는 있으나 GP IIb/IIIa bridging은 자료 없음');
+ aA.push('P2Y12 재개 시점: 위키에 정리된 2024 권고에는 별도 수치 없음');
+ /* headline */
+ const bad=s=>s==='defer'||s==='harm',good=s=>s==='ok'||s==='dapt';
+ let g,cls='';
+ if(eS==='urgent'){g='긴급·응급 수술: 연기하지 않음, 항혈소판제 관리가 쟁점';}
+ else if(bad(eS)&&bad(aS)){g='두 지침 모두 연기';cls='hi';}
+ else if(good(eS)&&good(aS)){g='두 지침 모두 진행 가능';cls='ok';}
+ else if(eS==='na'){g='ACC/AHA: '+aL;cls=bad(aS)?'hi':good(aS)?'ok':'';}
+ else{g='두 지침이 갈림';cls=(bad(eS)||bad(aS))?'hi':'';}
+ setOut($('o1'),cls,g,[
+  'ESC 2022: '+eL+' · ACC/AHA 2024: '+aL,
+  (acs?'ACS':'만성관상동맥질환(예정 PCI)')+' · '+DEV[dev]+' · PCI 후 '+BAND[t],
+  'ESC Figure 5 혈전 위험: '+(thr?'높음 ('+why.join(', ')+')':'높지 않음'),
+  bl!=='lo'&&P.n+' 중단: ESC '+P.e+' 전 · ACC/AHA 혈소판 기능 회복 '+P.a
+ ]);
+ $('p1').innerHTML=pairHTML(eA,aA);
+}
+
+/* ---------- Tool 2: DOAC / warfarin interruption ---------- */
+const DR={api:{n:'apixaban',k:'fxa',bid:1},riv:{n:'rivaroxaban',k:'fxa',bid:0},edo:{n:'edoxaban',k:'fxa',bid:0},dab:{n:'dabigatran',k:'dab',bid:1},war:{n:'warfarin',k:'vka'}};
+const CRL={80:'≥80',50:'50–79',30:'30–49',15:'15–29',0:'&lt;15'};
+/* ESC 2022 Figure 10 (hours since last dose: [low, high]) */
+const F10={dab:{80:['≥24 h','≥48 h'],50:['≥36 h','≥72 h'],30:['≥48 h','≥96 h'],15:'ni',0:'ni'},fxa:{80:['≥24 h','≥48 h'],50:['≥24 h','≥48 h'],30:['≥24 h','≥48 h'],15:['≥36 h','≥48 h'],0:'nfi'}};
+/* ACC/AHA 2024 Table 13 ([last dose day, resume day]) */
+const T13={fxa:{n:{hi:[-3,3],lo:[-2,1]},r:{hi:[-4,3],lo:[-3,1]}},dab:{n:{hi:[-3,3],lo:[-2,1]},r:{hi:[-5,3],lo:[-3,1]}}};
+const DAYS=[-6,-5,-4,-3,-2,-1,0,1,2,3,4];
+const dlab=d=>d===0?'수술':(d>0?'+'+d:'−'+(-d));
+const sday=d=>d===0?'수술일':(d>0?'수술 후 '+d+'일':'수술 '+(-d)+'일 전');
+function strip(title,cells,aria){
+ return '<div class="dstrip"><div class="dt">'+title+'</div><div class="days" role="img" aria-label="'+esc(aria)+'">'+DAYS.map(d=>'<span class="h'+(d===0?' z':'')+'" aria-hidden="true">'+dlab(d)+'</span>').join('')+cells.map((c,i)=>'<span class="c '+c[0]+(DAYS[i]===0?' s':'')+'" aria-hidden="true">'+c[1]+'</span>').join('')+'</div></div>';
+}
+const LEG='<p class="note" style="margin-top:6px">● 복용 · ○ 중단 · ◐ 전날 저녁 용량 생략 가능 · ◆ 헤파린 bridging · ●◆ warfarin + LMWH · ▲ 재개 · △ 재개 고려 · 빈칸: 그림 범위 밖</p>';
+function run2(){
+ const dk=val('a_drug'),D=DR[dk],cr=$('a_cr').value,bl=val('a_bl'),tr=val('a_tr');
+ $('a_cr').disabled=D.k==='vka';
+ const eA=[],aA=[];let g,cls='',items=[],strips='';
+ if(D.k==='vka'){
+  const lmwh=(bl==='hi'||bl==='vh')?3:2;
+  if(bl==='min'){
+   g='두 지침 모두 중단 없이 시행';cls='ok';
+   eA.push('중단 없이 시행 '+E('I B')+'. INR을 치료 범위 하단으로 유지하거나 짧게 중단 (Figure 8, Class I)');
+   aA.push('계속 복용 (Table 13)');
+   items=['warfarin · 출혈 위험 최소','bridging 질문이 생기지 않음'];
+  } else {
+   g='warfarin: ESC 3–5일 중단 · ACC/AHA 마지막 복용 Day −6';cls=tr==='hi'?'hi':'';
+   eA.push('3–5일 중단(BRIDGE 인용). INR ≤1.5가 필요한 주요 수술은 중단 필요');
+   eA.push('재개: 수술 12–24 h 후, 지혈과 장 흡수가 확보되면. 유지 용량 + 50% 부스터를 2일');
+   if(tr==='hi'){
+    eA.push('고혈전위험: 기계판막 고위험이면 UFH/LMWH bridging '+E('IIa C')+', UFH 대신 LMWH '+E('I B')+'. 그 밖의 매우 높은 위험은 가능하면 수술 연기, 불가하면 bridging '+E('IIb')+' (Figure 8)');
+    eA.push('bridging 시 LMWH/UFH는 수술 24 h 후 VKA와 함께 시작. 고출혈 수술이면 치료 용량 LMWH를 48–72 h 미룸');
+   } else eA.push('저·중등도 혈전 위험: bridging 비권고 '+E('III B',1));
+   if(bl==='vh')eA.push('척추·경막외 마취에 대한 VKA 별도 기간은 위키에 없음. 고출혈 일정으로 표시');
+   if(tr==='hi'){
+    aA.push('마지막 복용 Day −6, Day −5·−4 중단, Day −3~−1 heparin bridging(INR이 목표 범위 아래로 내려간 뒤) '+A('2a C-LD')+' '+CAV('색 격자 판독'));
+    aA.push('Day +1 warfarin 재개, LMWH bridging Day +'+lmwh+'부터. 전량 또는 예방 용량은 팀 결정');
+   } else {
+    aA.push('마지막 복용 Day −6, Day −5~0 중단, Day +1 재개 '+CAV('색 격자 판독'));
+    aA.push('일상적 bridging 비권고 '+A('3: Harm C-LD',1));
+   }
+   aA.push('재개: 수술 12–24 h 후 이전 용량으로(저·중등도 출혈 위험 기준)');
+   if(bl==='vh')aA.push('척추 마취는 완전 중단 필요(본문). VKA 별도 기간은 위키에 없음');
+   items=['warfarin · '+(bl==='lo'?'낮음·중등도':'높음')+' 출혈 위험 · 혈전 위험 '+(tr==='hi'?'고위험':'낮음·중등도'),
+          tr==='hi'?'bridging 대상: ESC는 적응증에 따라 IIa C 또는 IIb, ACC/AHA 2a C-LD':'bridging 하지 않음: ESC III B · ACC/AHA 3: Harm C-LD'];
+   const cells=DAYS.map(d=>{
+    if(d===-6)return['d','●'];
+    if(d<0&&tr==='hi'&&d>=-3)return['b','◆'];
+    if(d<=0)return['x','○'];
+    if(tr==='hi'&&d>=lmwh)return['d','●◆'];
+    return d===1?['d','▲']:['d','●'];
+   });
+   strips=strip('ACC/AHA 2024 Table 13: warfarin, '+(tr==='hi'?'고혈전위험':'저·중등도 혈전위험'),cells,'warfarin: 수술 6일 전 마지막 복용'+(tr==='hi'?', 수술 3일 전부터 전날까지 헤파린 bridging, 수술 후 '+lmwh+'일부터 LMWH':'')+', 수술 후 1일 재개');
+  }
+ } else {
+  const k=D.k,fx=k==='fxa';
+  const grp=fx?(+cr<30?'r':'n'):(+cr<50?'r':'n');
+  const grpL=fx?(grp==='r'?'CrCl &lt;30':'CrCl ≥30'):(grp==='r'?'CrCl &lt;50':'CrCl ≥50');
+  const f=F10[k][cr];
+  const niTxt=f==='ni'?'적응 아님':f==='nfi'?'공식 적응 없음':null;
+  if(bl==='min'){
+   g='두 지침 모두 중단 없이 시행';cls='ok';
+   eA.push('중단 없이 시행 '+E('I B')+'. 혈중 농도 최저치(trough)에서 시술: 마지막 복용 12–24 h 후 '+E('I C')+'(1일 2회 12 h, 1일 1회 24 h)');
+   eA.push(D.bid?'정상 신기능: 전날 저녁 용량 생략 가능, 수술 6 h 후 재개 (Figure 9)':'정상 신기능: 전날 아침 용량은 평소대로(저녁 복용자는 저녁 용량 생략 가능), 수술 6 h 후 재개 (Figure 9)');
+   eA.push('같은 날 또는 늦어도 다음 날 재개 (Figure 10)');
+   if(niTxt)eA.push('CrCl '+CRL[cr]+': '+D.n+'은(는) '+niTxt+' (Figure 10) '+CAV('재구성 값'));
+   aA.push('계속 복용 (Table 13)');
+   items=[D.n+' · CrCl '+CRL[cr]+' · 출혈 위험 최소','ESC는 trough 시점에 시행, ACC/AHA는 그대로 복용'];
+  } else if(bl==='vh'){
+   const eT=fx?'3일':'4–5일',aT=fx?'≥3일':(+cr<50?'5–6일':'≥4일');
+   g='척추·경막외 마취: ESC '+eT+' · ACC/AHA '+aT+' 중단';cls='hi';
+   eA.push('최대 5 반감기 중단 고려: '+(fx?'FXa 억제제 3일':'dabigatran 4–5일')+', 24 h 후 재개 '+E('IIa C'));
+   eA.push('72 h 넘게 중단하면 잔여 NOAC 농도는 거의 없음');
+   if(niTxt)eA.push('CrCl '+CRL[cr]+': '+D.n+'은(는) '+niTxt+' (Figure 10) '+CAV('재구성 값'));
+   aA.push('완전 중단 필요. 최소 약효를 원하면 ≥5 반감기: '+(fx?'FXa 억제제 ≥3일':'dabigatran ≥4일, CrCl &lt;50이면 5–6일')+' (본문)');
+   aA.push('일상적 bridging 비권고 '+A('3: Harm C-LD',1));
+   items=[D.n+' · CrCl '+CRL[cr],'ESC Table 9는 척추·경막외 마취를 고출혈 위험으로 분류'];
+  } else {
+   const hi=bl==='hi',T=T13[k][grp][hi?'hi':'lo'],h=Array.isArray(f)?f[hi?1:0]:null;
+   g='마지막 복용: ESC '+(h?'수술 '+h+' 전':niTxt)+' · ACC/AHA Day '+dlab(T[0]);cls=niTxt?'hi':'';
+   if(h)eA.push('마지막 복용 후 최소 '+h+' (Figure 10, CrCl '+CRL[cr]+') '+CAV('재구성 값'));
+   else eA.push('CrCl '+CRL[cr]+': '+D.n+'은(는) '+niTxt+' (Figure 10) '+CAV('재구성 값'));
+   eA.push('신기능 저하, 고령, 상호작용 약물로 축적이 우려되면 12–24 h 더 일찍 중단 (Figure 9 주석)');
+   eA.push(hi?'재개: 수술 48–72 h 후. 그 사이 수술 후 예방 용량 헤파린 고려 (Figure 9)':'재개: 정상 신기능이면 수술 당일 저녁 재개 고려 (Figure 9)');
+   if(hi)eA.push('치료 용량 재개의 출혈 위험이 혈전 위험보다 크면 48–72 h 미루고 그 사이 혈전 예방 '+E('IIb C'));
+   eA.push('중단 계획은 약제, 신기능, 출혈 위험으로 정함 '+E('I B'));
+   eA.push(tr==='hi'?'UFH/LMWH bridging 하지 않음(Figure 10). 예외: 3개월 내 혈전색전증 또는 이전 NOAC 중단 중 혈전색전증 (Figure 9 주석)':'UFH/LMWH bridging 하지 않음 (Figure 10). 저·중등도 혈전 위험의 bridging '+E('III B',1));
+   eA.push('출혈을 줄이려 감량 NOAC 사용 '+E('III C',1));
+   aA.push('마지막 복용 Day '+dlab(T[0])+', 재개 Day '+dlab(T[1])+' (Table 13, '+D.n+' '+grpL+') '+CAV('색 격자 판독'));
+   aA.push('지혈이 확보되면 빠르면 수술 6 h 후에도 재개 가능(최고 효과 2–3 h, 본문)');
+   if(hi)aA.push('PAUSE: 고출혈 시술 후 48–72 h에 재개');
+   aA.push('팀 기반, 시간 기반 중단 '+A('1 B-NR'));
+   aA.push('일상적 bridging 비권고 '+A('3: Harm C-LD',1)+'. Table 13에 DOAC bridging 없음');
+   aA.push('지혈 후 경구항응고제 재개 '+A('2a C-LD'));
+   if(k==='dab'&&+cr<30)aA.push('Table 13은 CrCl &lt;50을 한 구간으로 묶음. ESC는 CrCl &lt;30에서 dabigatran 적응 아님');
+   if(fx&&+cr<15)aA.push('Table 13은 CrCl &lt;30을 한 구간으로 묶음. ESC는 CrCl &lt;15에서 공식 적응 없음');
+   items=[D.n+' · CrCl '+CRL[cr]+' · '+(hi?'높음':'낮음·중등도')+' 출혈 위험',
+          'ESC 재개 '+(hi?'48–72 h':'수술 당일 저녁 고려')+' · ACC/AHA 재개 Day '+dlab(T[1])];
+   const cells=DAYS.map(d=>d<=T[0]?['d','●']:d<T[1]?['x','○']:(d===T[1]?['d','▲']:['d','●']));
+   strips=strip('ACC/AHA 2024 Table 13: '+D.n+', '+grpL+', '+(hi?'고출혈':'저·중등도 출혈'),cells,'ACC/AHA: '+sday(T[0])+' 마지막 복용, '+sday(T[1])+' 재개');
+  }
+  if(cr==='80'&&bl!=='vh'){
+   const fig9={
+    min:{'-3':['d','●'],'-2':['d','●'],'-1':D.bid?['d','◐']:['d','●'],'0':['d','▲'],'1':['d','●'],'2':['d','●']},
+    lo:{'-3':['d','●'],'-2':['d','●'],'-1':['x','○'],'0':['x','△'],'1':['d','●'],'2':['d','●']},
+    hi:{'-3':['d','●'],'-2':['x','○'],'-1':['x','○'],'0':['x','○'],'1':['x','○'],'2':['d','▲']}
+   }[bl];
+   const cells=DAYS.map(d=>fig9[String(d)]||['n','']);
+   const ar={min:'ESC Figure 9: 수술 전날까지 복용'+(D.bid?'(전날 저녁 생략 가능)':'')+', 수술 6시간 후 재개',lo:'ESC Figure 9: 수술 전날과 당일 복용하지 않음, 수술 당일 저녁 재개 고려',hi:'ESC Figure 9: 수술 2일 전부터 복용하지 않음, 수술 48–72시간 후 재개'}[bl];
+   strips=strip('ESC 2022 Figure 9: 정상 신기능',cells,ar)+strips;
+  }
+ }
+ setOut($('o2'),cls,g,items);
+ $('p2').innerHTML=pairHTML(eA,aA);
+ $('s2').hidden=!strips;
+ $('s2').innerHTML=strips?strips+LEG:'';
+}
+
+/* ---------- Tool 3: bridging decision ---------- */
+function run3(){
+ const ind=val('b_ind');let oac=val('b_oac');
+ const c=id=>$(id).checked;
+ $('b_oac2').disabled=ind==='mhv';
+ if(ind==='mhv'&&oac==='doac'){$('b_oac1').checked=true;oac='vka';}
+ $('b_oacnote').hidden=ind!=='mhv';
+ $('b_mhv').hidden=ind!=='mhv';$('b_af').hidden=ind!=='af';$('b_vte').hidden=ind!=='vte';
+ $('b_noacrow').hidden=oac!=='doac';
+ const recent=c('b_recent'),prior=c('b_prior'),lvt=c('b_lvt'),apla=c('b_apla'),noacTE=oac==='doac'&&c('b_noacte');
+ const thrm=+$('b_thr').value,can=+$('b_can').value;
+ let at=0;const aR=[];let uncl='';
+ const up=(l,w)=>{if(l>at)at=l;aR.push(w)};
+ const eVH=[];let eM=false;const eMw=[];let eNote='';let divergent=false;
+ let vteRecent=false;
+ if(ind==='mhv'){
+  const pos=val('b_pos'),typ=val('b_typ'),af=c('b_mafib'),multi=c('b_multi'),vth=c('b_vthr'),lvd=c('b_lvd');
+  if(pos==='mit')up(3,'기계 승모판');
+  if(typ==='old')up(3,'caged-ball·tilting-disc 판막');
+  if(recent)up(3,'기계판막 + 최근(&lt;3개월) 뇌졸중·TIA');
+  if(pos==='aor'&&typ==='bil'){
+   const rf=[af&&'AF',multi&&'반복 뇌졸중·TIA 또는 수술 주위 뇌졸중',vth&&'이전 판막 혈전증'].filter(Boolean);
+   if(rf.length)up(2,'이엽판 대동맥 기계판막 + 주요 뇌졸중 위험인자('+rf.join(', ')+')');else up(1,'이엽판 대동맥 기계판막, 주요 뇌졸중 위험인자 없음');
+  }
+  if(pos==='tri'&&typ==='bil')uncl='Table 14에 삼첨판 기계판막 항목 없음';
+  if(pos!=='aor'){eM=true;eMw.push(pos==='mit'?'기계 승모판':'기계 삼첨판');}
+  if(typ==='old'){eM=true;eMw.push('구세대(older-generation) 기계판막');}
+  if(pos==='aor'){
+   const rf=[af&&'AF',(prior||recent||multi)&&'이전 혈전색전증',lvd&&'중증 좌심실 기능 저하',(thrm||apla)&&'과응고 상태'].filter(Boolean);
+   if(rf.length){eM=true;eMw.push('대동맥 기계판막 + 위험인자('+rf.join(', ')+')');}
+   else if(vth)eNote='이전 판막 혈전증은 ESC 위험인자 목록(AF, 이전 혈전색전증, 중증 좌심실 기능 저하, 과응고 상태)에 없음';
+  }
+  if(pos==='aor'&&typ==='bil'&&af&&at===2)divergent=true;
+ }
+ if(ind==='af'){
+  let s=parseInt($('b_score').value,10);if(isNaN(s))s=0;s=Math.max(0,Math.min(9,s));
+  if(s>=7)up(3,'CHA₂DS₂-VASc ≥7');
+  else if(s>=5&&recent)up(3,'CHA₂DS₂-VASc 5–6 + 최근 뇌졸중·TIA');
+  else if(s>=5)up(2,'CHA₂DS₂-VASc 5–6');
+  else if(s>=1&&!prior&&!recent)up(1,'CHA₂DS₂-VASc 1–4, 뇌졸중 병력 없음');
+  else if(s===0)uncl='CHA₂DS₂-VASc 0점은 Table 14에 없음(저위험 행은 1–4점)';
+  else uncl='뇌졸중 병력이 있는 1–4점은 Table 14에서 분류되지 않음(저위험 행은 "뇌졸중 병력 없음")';
+  if(c('b_rh'))up(3,'AF + 류마티스 판막질환');
+  if(s>6)eVH.push('AF + CHA₂DS₂-VASc &gt;6');
+ }
+ if(ind==='vte'){
+  const w=$('b_when').value,rec=c('b_recur');
+  vteRecent=w==='lt1'||w==='lt3';
+  if(vteRecent)up(3,'최근 VTE(&lt;3개월)');else if(w==='lt12')up(2,'VTE 3–12개월');else if(!rec)up(1,'VTE 12개월 초과');
+  if(rec)up(2,'재발성 VTE');
+  if(vteRecent)eVH.push('최근 VTE(&lt;3개월)');
+ }
+ if(recent){if(ind!=='mhv')up(3,'최근(&lt;3개월) 심장색전성 뇌졸중(TIA만이면 이 항목은 해당 없음)');eVH.push('최근 뇌졸중(&lt;3개월)');}
+ if(lvt){up(3,'좌심실 혈전(최근 3개월)');eVH.push('좌심실 첨부 혈전');}
+ if(thrm===2){up(3,'중증 혈전성향');eVH.push('VTE 재발 고위험(antithrombin·단백 C/S 결핍 등)');}
+ if(thrm===1)up(2,'비중증 혈전성향');
+ if(apla)up(3,'항인지질항체');
+ if(can===2)up(3,'VTE 고위험 활동성 암');else if(can===1)up(2,'활동성 암');
+ /* ESC */
+ const eA=[];let eShort,eBr=false;
+ const te3=recent||vteRecent;
+ if(oac==='vka'){
+  if(ind==='mhv'&&eM){eBr=true;eShort='고위험 기계판막 → bridging 고려 (IIa C)';eA.push('고위험 기계판막('+eMw.join('; ')+'): UFH 또는 LMWH bridging 고려 '+E('IIa C'));eA.push('bridging에 UFH 대신 LMWH 사용 '+E('I B'));}
+  if(eVH.length){eBr=true;eShort=(eShort?eShort+' · ':'')+'매우 높은 위험 → 가능하면 연기';eA.push('매우 높은 혈전 위험('+eVH.join(', ')+'): 가능하면 수술 연기(예: 뇌졸중·VTE 후 3개월 이후), 불가하면 bridging '+E('IIb')+' (Figure 8)');}
+  if(!eBr){eShort='저·중등도 → bridging 안 함 (III B)';eA.push('저·중등도 혈전 위험: bridging 비권고 '+E('III B',1));if(ind==='mhv')eA.push('저위험 기계판막(예: 동율동의 이엽판 대동맥 기계판막)은 bridging이 필요 없을 수 있음');}
+  else eA.push('bridging 시 LMWH/UFH는 수술 24 h 후 VKA와 함께 시작. 고출혈 수술이면 치료 용량 LMWH를 48–72 h 미룸');
+ } else {
+  if(eVH.length){eBr=true;eShort='매우 높은 위험 → 가능하면 연기';eA.push('매우 높은 혈전 위험('+eVH.join(', ')+'): 가능하면 수술 연기, 불가하면 bridging '+E('IIb')+' (Figure 8)');}
+  if(te3||noacTE){eBr=true;if(!eShort)eShort='NOAC 예외 → bridging 고려 가능';eA.push('NOAC bridging의 예외('+[te3&&'3개월 내 혈전색전증',noacTE&&'이전 NOAC 중단 중 혈전색전증'].filter(Boolean).join(', ')+'): heparin bridging 고려 가능 (Figure 9 주석)');}
+  if(!eBr){eShort='bridging 안 함 (III B)';eA.push('NOAC는 bridging 하지 않음. 저·중등도 혈전 위험의 bridging '+E('III B',1));}
+ }
+ if(eNote)eA.push(eNote);
+ if(recent)eA.push('ESC의 "최근 뇌졸중"은 뇌졸중 기준. TIA는 목록에 명시되지 않음');
+ /* ACC/AHA */
+ const aA=[];const tierN=['분류 없음','저위험','중등도','고위험'][at];let aShort,aBr=false;
+ if(at>0)aA.push('Table 14 '+tierN+': '+aR.join('; '));
+ if(at===3){
+  if(oac==='vka'){aBr=true;aShort='고위험 → bridging (2a)';aA.push('수술 전 parenteral heparin bridging이 효과적일 수 있음 '+A('2a C-LD'));aA.push('Table 13: Day −3~−1 heparin, 수술 후 LMWH는 Day +2(저·중등도 출혈) 또는 Day +3(고출혈)부터');}
+  else{aShort='고위험이나 DOAC → bridging 없음';aA.push('DOAC: Table 13에 bridging 없음. 2a 권고는 VKA 중단 대상이며, 대부분 환자에서 일상적 bridging '+A('3: Harm C-LD',1));}
+ } else if(at>0){aShort=tierN+' → bridging 안 함 (3: Harm)';aA.push('일상적 bridging 비권고 '+A('3: Harm C-LD',1));}
+ else{aShort='Table 14에 해당 없음';aA.push((uncl||'Table 14에 해당 항목 없음')+'. 다학제 판단');}
+ aA.push('경구항응고제 재개는 지혈 확보 후 '+A('2a C-LD'));
+ /* headline */
+ const both=!eBr&&!aBr;
+ const items=['ESC 2022: '+eShort,'ACC/AHA 2024: '+aShort];
+ if(divergent)items.push('대표적 불일치: ESC는 대동맥 기계판막에 위험인자가 하나라도 있으면 고위험(IIa C), ACC/AHA Table 14는 AF가 있는 이엽판 대동맥판을 중등도로 분류. 2025 ESC·2020 ACC/AHA 판막 지침은 ESC 2022와 같은 쪽');
+ setOut($('o3'),both?'ok':'hi',both?'두 지침 모두 bridging 하지 않음':(eBr&&aBr?'두 지침 모두 bridging 대상':(eBr!==aBr?'두 지침이 갈림':'bridging 판단 필요')),items);
+ $('p3').innerHTML=pairHTML(eA,aA);
+}
+
+for(const [id,fn] of [['t1',run1],['t2',run2],['t3',run3]]){
+ const root=$(id);
+ root.addEventListener('change',fn);
+ root.addEventListener('input',e=>{if(e.target.type==='number')fn()});
+ fn();
+}
+</script>
+<script>
+/* sticky section menu: sits under the site bar (when the bar is sticky) and marks the section in view */
+{
+ const nv=document.querySelector('nav.scroll'),sb=document.querySelector('.sitebar'),root=document.documentElement;
+ if(nv){
+  const sbh=()=>sb&&getComputedStyle(sb).position==='sticky'?sb.offsetHeight:0;
+  const bars=()=>{const a=sbh();root.style.setProperty('--sbh',a+'px');root.style.setProperty('--navh',nv.offsetHeight+'px');root.style.scrollPaddingTop=(a+nv.offsetHeight+8)+'px'};
+  const navRO=new ResizeObserver(bars);if(sb)navRO.observe(sb);navRO.observe(nv);addEventListener('resize',bars);bars();
+  const secs=[...nv.querySelectorAll('a[href^="#"]')].map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(x=>x[1]);
+  let tick=0,last=null;
+  const spy=()=>{tick=0;const y=sbh()+nv.offsetHeight+24;let cur=null;for(const[a,sec]of secs)if(sec.getBoundingClientRect().top<=y)cur=a;
+   if(cur===last)return;last=cur;secs.forEach(([a])=>a===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+   if(cur)nv.scrollTo({left:cur.offsetLeft-nv.clientWidth/2+cur.offsetWidth/2})};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});spy();
+ }
+}
+</script>
+<script>
+(function () {
+  var btn = document.getElementById('themeToggle'), stored = null;
+  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
+  if (stored) document.documentElement.setAttribute('data-theme', stored);
+  function isDark() {
+    var t = document.documentElement.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
+  btn.addEventListener('click', function () {
+    var next = isDark() ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('ph-theme', next); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
