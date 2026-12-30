@@ -274,7 +274,7 @@ footer{border-top:1px solid var(--line)}
 <div class="wrap">
 <h3>Sources</h3>
 <p class="small">2025 ESC/EACTS Guidelines for valvular heart disease, Section 13 and Table 9 (transcribed from the PDF). 2020 ACC/AHA Guideline for valvular heart disease. Unger P, Clavel M-A, Lindman BR, Mathieu P, Pibarot P. Pathophysiology and management of multivalvular disease. Nat Rev Cardiol 2016;13:429–40, free author manuscript at <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5129845/">PMC5129845</a>. Unger P, Pibarot P, Tribouilloy C, et al. Multiple and mixed valvular heart diseases. Circ Cardiovasc Imaging 2018;11:e007862, <a href="https://doi.org/10.1161/CIRCIMAGING.118.007862">doi:10.1161/CIRCIMAGING.118.007862</a>. Zaid S, Ng V, Hahn RT, Ailawadi G, Tang GHL. Aortic stenosis and mitral regurgitation. J Am Coll Cardiol 2025;86:271–9, <a href="https://doi.org/10.1016/j.jacc.2025.05.053">doi:10.1016/j.jacc.2025.05.053</a>.</p>
-<p class="small">Source quirks: the 2018 table's footnote has its axes reversed (the cells follow rows = other lesion, columns = graded lesion); the 2016 review cites some of its guideline references off by one. A study aid compiled 2026-12-28; check classes against the guideline text before clinical use.</p>
+<p class="small">Source quirks: the 2018 table's footnote has its axes reversed (the cells follow rows = other lesion, columns = graded lesion). A study aid compiled 2026-12-28; check classes against the guideline text before clinical use.</p>
 </div>
 </footer>
 
@@ -361,10 +361,10 @@ function mr(){
  const af=$('#af').checked,la=$('#la').checked,ph=$('#ph').checked,mac=$('#mac').checked,lg=$('#lg').checked,se=$('#se').checked;
  const high=!af&&!la&&!ph;
  let path,o,star=false,why=[],acc='';
- if(s==='mild'||(s==='moderate'&&e==='secondary'&&high)){path=s==='mild'?'Mild MR':'Moderate secondary MR, likely to improve';o={low:"SAVR alone",high:"SAVR vs TAVI",pro:"TAVI"}[k]}
+ if(s==='mild'||(s==='moderate'&&e==='secondary'&&high)){path=s==='mild'?'Mild MR':'Moderate secondary MR, likely to improve';o={low:"SAVR alone",high:"SAVR or TAVI",pro:"TAVI"}[k]}
  else{
   path=s==='moderate'?(e==='secondary'?'Moderate secondary MR, unlikely to improve':'Moderate primary MR'):`Severe ${e} MR`;
-  o={low:"Double valve surgery",high:e==='secondary'?"TAVI":"Double valve surgery vs TAVI",pro:s==='moderate'?"TAVI vs medical therapy":"Medical therapy vs TAVI"}[k];
+  o={low:"Double valve surgery",high:e==='secondary'?"TAVI":"Double valve surgery or TAVI",pro:s==='moderate'?"TAVI or medical therapy":"Medical therapy or TAVI"}[k];
   star=k!=='low';
  }
  if(s==='moderate'&&e==='secondary')why.push(high?'Secondary MR without AF, LA dilatation or PH: highly likely to improve after AVR.':'AF, LA dilatation or PH present: improvement after AVR is less likely.');
