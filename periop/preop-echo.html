@@ -5,13 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>비심혈관 수술 전 심초음파 진료지침 (2026, KSE)</title>
+<meta name="description" content="KSE 2026 TTE 결정 흐름도(그림 2)를 한 단계씩 따라가는 도구, 적응증·유효 기간·소견별 처치를 해외 지침 등급과 비교. PREOP-ECHO 설계(결과 미발표).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
- --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --line:light-dark(#dde3e2,#2a3335);--field:light-dark(#7f8b8c,#6a7779);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
  --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
  --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
  --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
@@ -20,9 +21,9 @@
  --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all;text-wrap:balance}
 h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
 h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
 h3{font-size:19px;font-weight:700}
@@ -60,7 +61,7 @@ nav.scroll a:hover{color:var(--acc)}
 .q{font-weight:700;margin:14px 0 6px}
 form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
 form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
-input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
 .checks{display:grid;gap:2px;margin:0 0 12px}
 .checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
@@ -68,6 +69,9 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
 .btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--panel)}
+.btn:active,.tabs button:active,.seg label:active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.rel a{white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
 .tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
 .tabs button:hover{background:var(--panel)}
@@ -219,7 +223,7 @@ footer li{margin-bottom:.4em}
 
 <header class="band hero">
  <div class="wrap">
-  <div class="kicker">주술기 노트 · 한국 지침 · 심초음파</div>
+  <div class="kicker">수술 전 평가 · 한국 지침 · 심초음파</div>
   <h1>비심혈관 수술 전 심초음파 진료지침 (2026, KSE)</h1>
   <p class="lead">한국심초음파학회(KSE)가 2026년 9월 30일 발행한 「비심혈관 수술 전 심초음파 진료지침」은 두 질문에 답한다. 누구에게 수술 전 경흉부 심초음파(TTE)를 하는가, 그리고 TTE에서 이상이 나오면 무엇을 하는가. 권고 대부분은 ESC 2022와 ACC/AHA 2024에서 옮겨 왔고, 정형외과 수술, 심낭삼출, PASP 기준, 실혈량에 대한 내용은 KSE에만 있다. 이 페이지는 지침의 그림 2를 한 단계씩 따라가게 하고, 같은 질문을 무작위 배정으로 시험하는 국내 다기관 연구 PREOP-ECHO의 설계를 함께 보여 준다. PREOP-ECHO의 결과는 아직 발표되지 않았다.</p>
   <div class="figs">
@@ -715,7 +719,7 @@ footer li{margin-bottom:.4em}
    <li>Halvorsen S, Mehilli J, Cassese S, Hall TS, et al. 2022 ESC Guidelines on cardiovascular assessment and management of patients undergoing non-cardiac surgery. <i>Eur Heart J</i> 2022;43(39):3826-3924. <a href="https://doi.org/10.1093/eurheartj/ehac270">doi:10.1093/eurheartj/ehac270</a></li>
    <li>Thompson A, Fleischmann KE, Smilowitz NR, et al. 2024 AHA/ACC/ACS/ASNC/HRS/SCA/SCCT/SCMR/SVM Guideline for Perioperative Cardiovascular Management for Noncardiac Surgery. <i>Circulation</i> 2024;150:e351-e442. <a href="https://doi.org/10.1161/CIR.0000000000001285">doi:10.1161/CIR.0000000000001285</a></li>
   </ol>
-  <p class="small">관련 페이지: <a href="index.html">주술기 노트</a> · <a href="risk-assessment.html">위험평가</a> · <a href="ai-ecg.html">AI 심전도</a> · <a href="medications.html">주술기 약제</a> · <a href="myocardial-injury.html">수술 후 심근손상</a> · <a href="conditions.html">질환별</a></p>
+  <p class="small rel">관련 페이지: <a href="index.html">수술 전 평가</a> · <a href="risk-assessment.html">위험평가</a> · <a href="ai-ecg.html">AI 심전도</a> · <a href="medications.html">주술기 약제</a> · <a href="myocardial-injury.html">수술 후 심근손상</a> · <a href="conditions.html">질환별</a></p>
   <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
  </div>
 </footer>

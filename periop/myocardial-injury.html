@@ -5,13 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>수술 후 심근손상과 수술 중·후 심혈관 합병증</title>
+<meta name="description" content="수술 후 hs-troponin 상승에 두 지침의 정의를 각각 적용하는 분류기. 발생률과 예후, 수술 후 심방세동, 수술 중 저혈압.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
- --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --line:light-dark(#dde3e2,#2a3335);--field:light-dark(#7f8b8c,#6a7779);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
  --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
  --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
  --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
@@ -20,9 +21,9 @@
  --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all;text-wrap:balance}
 h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
 h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
 h3{font-size:19px;font-weight:700}
@@ -60,7 +61,7 @@ nav.scroll a:hover{color:var(--acc)}
 .q{font-weight:700;margin:14px 0 6px}
 form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
 form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
-input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
 .checks{display:grid;gap:2px;margin:0 0 12px}
 .checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
@@ -68,6 +69,9 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
 .btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--panel)}
+.btn:active,.tabs button:active,.seg label:active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.rel a{white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
 .tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
 .tabs button:hover{background:var(--panel)}
@@ -227,7 +231,7 @@ ol.trace .d{display:block;color:var(--mute);font-size:13.5px}
 
 <header class="band hero">
  <div class="wrap">
-  <div class="kicker">주술기 노트 · 수술 중·후 관리</div>
+  <div class="kicker">수술 전 평가 · 수술 중·후 관리</div>
   <h1>수술 후 심근손상과 수술 <span class="nw">중·후</span> 심혈관 합병증</h1>
   <p class="lead">수술 후 hs-troponin 상승에 어떤 이름을 붙이고 무엇을 할지는 ESC 2022와 ACC/AHA 2024가 가장 크게 갈리는 지점입니다. 감시 권고의 강도가 다르고, 같은 약어 MINS가 서로 다른 환자 집합을 가리킵니다. 아래 분류기는 같은 수치와 소견에 두 지침의 정의를 각각 적용합니다. 수술 후 심방세동과 수술 중 저혈압의 권고도 함께 비교합니다.</p>
   <div class="figs">
@@ -238,7 +242,7 @@ ol.trace .d{display:block;color:var(--mute);font-size:13.5px}
   </div>
  </div>
 </header>
-<nav class="scroll" aria-label="섹션"><a href="#diverge">두 지침의 차이</a><a href="#tool">트로포닌 분류기</a><a href="#prog">발생률과 예후</a><a href="#poaf">수술 후 심방세동</a><a href="#ioh">수술 중 저혈압</a><a href="#gaps">공백과 불일치</a><a href="index.html">주술기 노트 홈</a></nav>
+<nav class="scroll" aria-label="섹션"><a href="#diverge">두 지침의 차이</a><a href="#tool">트로포닌 분류기</a><a href="#prog">발생률과 예후</a><a href="#poaf">수술 후 심방세동</a><a href="#ioh">수술 중 저혈압</a><a href="#gaps">공백과 불일치</a><a href="index.html">수술 전 평가 홈</a></nav>
 
 <section class="band" id="diverge">
  <div class="wrap">
@@ -665,7 +669,7 @@ ol.trace .d{display:block;color:var(--mute);font-size:13.5px}
    <li>Fleisher LA, Fleischmann KE, Auerbach AD, et al. 2014 ACC/AHA Guideline on Perioperative Cardiovascular Evaluation and Management of Patients Undergoing Noncardiac Surgery. <i>J Am Coll Cardiol</i> 2014;64:e77–e137. <a href="https://doi.org/10.1016/j.jacc.2014.07.944">doi:10.1016/j.jacc.2014.07.944</a> (대체됨, 변천 비교에만 사용)</li>
    <li>Collinson PO, Saenger AK, Apple FS; IFCC C-CB. High sensitivity, contemporary and point-of-care cardiac troponin assays: educational aids developed by the IFCC Committee on Clinical Application of Cardiac Bio-Markers. <i>Clin Chem Lab Med</i> 2018 (online ahead of print), Table 1. <a href="https://doi.org/10.1515/cclm-2018-1211" target="_blank" rel="noopener">doi:10.1515/cclm-2018-1211</a>. 분류기의 분석법별 99th percentile URL.</li>
   </ol>
-  <p class="small">관련 페이지: <a href="index.html">주술기 노트 홈</a> · <a href="risk-assessment.html">수술 전 위험 평가</a> · <a href="medications.html">주술기 약물</a> · <a href="conditions.html">질환별 관리</a></p>
+  <p class="small rel">관련 페이지: <a href="index.html">수술 전 평가 홈</a> · <a href="risk-assessment.html">수술 전 위험 평가</a> · <a href="medications.html">주술기 약물</a> · <a href="conditions.html">질환별 관리</a></p>
   <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 분류기는 지침의 정의를 기계적으로 적용한 교육용 도구로, 임상 판단을 대신하지 않습니다. 권고 등급과 수치는 인용 전 원문을 확인하십시오.</p>
  </div>
 </footer>

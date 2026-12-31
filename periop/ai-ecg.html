@@ -5,13 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 심전도와 수술 전 위험평가</title>
+<meta name="description" content="수술 전 12유도 심전도를 AI가 읽은 점수가 RCRI보다 수술 후 사망을 잘 가려냈는지, 수술 전 검사를 걸러 낼 수 있었는지 두 논문의 숫자로 정리.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
- --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --line:light-dark(#dde3e2,#2a3335);--field:light-dark(#7f8b8c,#6a7779);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
  --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
  --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
  --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
@@ -20,9 +21,9 @@
  --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all;text-wrap:balance}
 h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
 h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
 h3{font-size:19px;font-weight:700}
@@ -60,7 +61,7 @@ nav.scroll a:hover{color:var(--acc)}
 .q{font-weight:700;margin:14px 0 6px}
 form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
 form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
-input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
 .checks{display:grid;gap:2px;margin:0 0 12px}
 .checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
@@ -68,6 +69,9 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
 .btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--panel)}
+.btn:active,.tabs button:active,.seg label:active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.rel a{white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
 .tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
 .tabs button:hover{background:var(--panel)}
@@ -222,7 +226,7 @@ details summary{min-height:44px;padding-block:8px}
 
 <header class="band hero">
  <div class="wrap">
-  <div class="kicker">주술기 노트 · 연구 · AI 심전도</div>
+  <div class="kicker">수술 전 평가 · 연구 · AI 심전도</div>
   <h1>AI 심전도와 수술 전 위험평가</h1>
   <p class="lead">수술 전에 이미 찍은 12유도 심전도 이미지를 AI가 읽어 낸 점수가 RCRI보다 수술 후 사망을 잘 가려냈는지, 그리고 수술 전 심초음파 같은 검사를 걸러 낼 수 있었는지를 분당서울대병원(SNUBH) 두 논문의 숫자로 정리합니다.</p>
   <div class="figs">
@@ -643,7 +647,7 @@ details summary{min-height:44px;padding-block:8px}
   </ol>
   <p class="small">이 페이지는 위키 문서 "AI-Enhanced ECG for Perioperative Risk", "Preoperative Echocardiography", "Cardiac Risk Indices for Noncardiac Surgery"와 위 논문의 원문 PDF를 바탕으로 했습니다. 보충자료(Table S1의 임계값, ΔAUROC, IDI 수치 등)는 이 자료에 없습니다.</p>
   <p class="small">공개된 지침과 논문을 정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다. 계산값은 논문이 보고한 개수에서 이 페이지가 직접 계산한 것입니다. 수치는 인용 전 원문을 확인하십시오.</p>
-  <p class="small"><a href="index.html">주술기 노트 처음으로</a> · <a href="risk-assessment.html">위험평가</a> · <a href="preop-echo.html">수술 전 심초음파</a></p>
+  <p class="small rel"><a href="index.html">수술 전 평가 처음으로</a> · <a href="risk-assessment.html">위험평가</a> · <a href="preop-echo.html">수술 전 심초음파</a></p>
  </div>
 </footer>
 

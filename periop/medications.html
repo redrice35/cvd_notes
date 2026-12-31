@@ -5,13 +5,14 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>주술기 약제 관리</title>
+<meta name="description" content="항혈소판제·항응고제·그 밖의 심혈관 약의 유지, 중단, 재개. 스텐트 후 수술 시점, 항응고제 중단 일정, bridging 여부 도구.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#0f1314);--card:light-dark(#ffffff,#161b1c);--ink:light-dark(#141a1b,#eaf0f0);--mute:light-dark(#525d5f,#a9b5b6);
- --line:light-dark(#dde3e2,#2a3335);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
+ --line:light-dark(#dde3e2,#2a3335);--field:light-dark(#7f8b8c,#6a7779);--panel:light-dark(#f2f6f5,#151c1d);--hero:light-dark(#e3f1ee,#122220);
  --acc:light-dark(#0b6b61,#4cc4b3);--accf:light-dark(#d5ece8,#14312d);
  --esc:light-dark(#1d58b0,#79a9f2);--escf:light-dark(#e1eafa,#17233a);
  --aha:light-dark(#9a4a06,#f0a060);--ahaf:light-dark(#f8e7d6,#35230f);
@@ -20,9 +21,9 @@
  --ok:light-dark(#1f7a3a,#5fd081);--okf:light-dark(#dcf1e2,#15301d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all}
+h1,h2,h3,h4{font-family:Archivo,"Noto Sans KR",system-ui,sans-serif;line-height:1.14;margin:0 0 .45em;word-break:keep-all;text-wrap:balance}
 h1{font-size:clamp(32px,4.8vw,50px);font-weight:800}
 h2{font-size:clamp(23px,2.9vw,32px);font-weight:800}
 h3{font-size:19px;font-weight:700}
@@ -60,7 +61,7 @@ nav.scroll a:hover{color:var(--acc)}
 .q{font-weight:700;margin:14px 0 6px}
 form.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:0 0 12px}
 form.calc label{display:grid;gap:4px;font-weight:700;font-size:15px}
-input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+input[type=number],input[type=text],select{font:16px "Source Sans 3","Noto Sans KR",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
 input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
 .checks{display:grid;gap:2px;margin:0 0 12px}
 .checks label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px;border-radius:8px;cursor:pointer}
@@ -68,6 +69,9 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 .checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
 .btn{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--panel)}
+.btn:active,.tabs button:active,.seg label:active{transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+.rel a{white-space:nowrap}
 .tabs{display:flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--card);margin:0 0 18px}
 .tabs button{font:700 15px "Source Sans 3","Noto Sans KR",sans-serif;min-height:44px;padding:8px 14px;border:0;border-radius:9px;background:none;color:var(--ink);cursor:pointer}
 .tabs button:hover{background:var(--panel)}
@@ -206,7 +210,7 @@ td .chip,li .chip,p .chip{margin-block:1px}
 
 <header class="band hero">
  <div class="wrap">
-  <div class="kicker">주술기 노트 · 약제</div>
+  <div class="kicker">수술 전 평가 · 약제</div>
   <h1>주술기 약제 관리</h1>
   <p class="lead">항혈소판제, 항응고제, 그 밖의 심혈관 약을 수술 전후에 유지할지, 끊을지, 언제 다시 시작할지를 ESC 2022와 ACC/AHA 2024 기준으로 나란히 봅니다. 도구 세 개가 스텐트 후 수술 시점, 항응고제 중단 일정, bridging 여부를 다룹니다.</p>
   <div class="figs">
@@ -217,7 +221,7 @@ td .chip,li .chip,p .chip{margin-block:1px}
   </div>
  </div>
 </header>
-<nav class="scroll" aria-label="섹션"><a href="index.html">주술기 노트 홈</a><a href="#stent">스텐트·수술 시점</a><a href="#oac">항응고제 중단·재개</a><a href="#bridge">Bridging</a><a href="#other">그 밖의 심혈관 약</a><a href="#refs">출처</a></nav>
+<nav class="scroll" aria-label="섹션"><a href="index.html">수술 전 평가 홈</a><a href="#stent">스텐트·수술 시점</a><a href="#oac">항응고제 중단·재개</a><a href="#bridge">Bridging</a><a href="#other">그 밖의 심혈관 약</a><a href="#refs">출처</a></nav>
 
 <!-- ============ 1. STENT ============ -->
 <section class="band" id="stent">
