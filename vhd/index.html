@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>판막질환 개요 — Valvular Heart Disease</title>
 <link rel="stylesheet" href="assets/site.css">
+<style>
+/* same order and pairing as the hub: guidelines, then two per row */
+#pages .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pages .tile.wide{grid-column:1/-1}
+@media(max-width:640px){#pages .cards{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -36,6 +42,8 @@
     <h2>페이지</h2>
     <p class="subtitle">대동맥판 역류(AR), 삼첨판 역류(TR), 승모판 협착(MS)은 준비 중입니다.</p>
     <div class="cards">
+      <a class="tile wide" href="guidelines.html"><div class="k">가이드라인</div><h3>최신 가이드라인 비교</h3>
+        <p>세 문서의 구조와 등급 체계, 서로 다른 답을 내는 질문 13가지.</p></a>
       <a class="tile" href="aortic-stenosis.html"><div class="k">질환 · 결정 도구</div><h3>대동맥판 협착증</h3>
         <p>중증도 정의, 중재 적응증, SAVR vs TAVI. 무증상 AS에서 세 기준이 가장 크게 갈립니다.</p></a>
       <a class="tile" href="mitral-regurgitation.html"><div class="k">질환 · 결정 도구</div><h3>승모판 역류증</h3>
@@ -48,12 +56,10 @@
         <p>ASE 2024 부록표의 판막 모델·크기별 정상치. 측정값을 넣으면 정상 범위와 협착 기준에 놓아 보고, 환자-인공판막 불일치(PPM)를 계산합니다.</p></a>
       <a class="tile" href="prosthetic-valve-regurgitation.html"><div class="k">인공판막 · 결정 도구 · 영문</div><h3>인공판막 역류</h3>
         <p>판막 위치별 ASE 2024 중증도 표를 칸별로 눌러 등급별 소견 개수와 일치 여부 확인. TAVI 후 판막주위 역류(ASE 2019 Figure 9), EACVI 기준과의 차이, 판막주위 누출.</p></a>
-      <a class="tile" href="guidelines.html"><div class="k">가이드라인</div><h3>최신 가이드라인 비교</h3>
-        <p>세 문서의 구조와 등급 체계, 서로 다른 답을 내는 질문 13가지.</p></a>
-      <a class="tile" href="korea-reimbursement.html"><div class="k">국내 제도</div><h3>TAVI · M-TEER 한국 급여기준</h3>
-        <p>2026.7.31. M-TEER 급여 신설. 원인군별 급여 단계와 판정 도구, TAVI 선별급여 연대기.</p></a>
       <a class="tile" href="guideline-history.html"><div class="k">변천</div><h3>가이드라인 변천 2012–2025</h3>
         <p>연대기 그림과 판별 권고 등급표. "TAVI for low risk"라고 쓴 가이드라인은 없었다.</p></a>
+      <a class="tile" href="korea-reimbursement.html"><div class="k">국내 제도</div><h3>TAVI · M-TEER 한국 급여기준</h3>
+        <p>2026.7.31. M-TEER 급여 신설. 원인군별 급여 단계와 판정 도구, TAVI 선별급여 연대기.</p></a>
     </div>
   </section>
 
