@@ -1,132 +1,61 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="ph">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>한국 폐동맥고혈압 급여기준 — 고시 제2026-69호</title>
+<meta name="description" content="보건복지부 고시 제2026-69호 정리. 순차적 병용투여 구조 흐름도, 임상 반응 판단 지표 9개, 약제별 허가·급여·기능분류 인정 범위, 국제 표준과의 거리.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root, .viz-root {
-    color-scheme: light;
-    --surface-1:#fcfcfb; --plane:#f9f9f7;
-    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
-    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
-    --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a; --series-4:#eda100;
-    --seq-100:#cde2fb; --seq-200:#9ec5f4; --seq-300:#6da7ec; --seq-400:#3987e5; --seq-500:#256abf;
-    --status-good:#0ca30c; --status-warning:#fab219; --status-serious:#ec835a; --status-critical:#d03b3b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --surface-1:#1a1a19; --plane:#0d0d0d;
-      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-      --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-      --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-      --status-good:#0ca30c;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --surface-1:#1a1a19; --plane:#0d0d0d;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-    --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-    --status-good:#0ca30c;
-  }
-  * { box-sizing:border-box; }
-  html, body { margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-         background:var(--plane); color:var(--text-primary); line-height:1.55; }
-  a { color:var(--series-1); }
-
-  header.top { position:sticky; top:0; z-index:20; background:var(--surface-1);
-    border-bottom:1px solid var(--border); padding:10px 20px;
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  header.top h1 { font-size:15px; margin:0; font-weight:600; white-space:nowrap; }
-  header.top .home { font-size:13px; text-decoration:none; color:var(--text-secondary); white-space:nowrap; }
-  header.top .home:hover { color:var(--text-primary); }
-  nav.tabs { display:flex; gap:4px; flex-wrap:wrap; margin-left:auto; }
-  nav.tabs a { text-decoration:none; color:var(--text-secondary); font-size:13px; padding:7px 10px; border-radius:6px; }
-  nav.tabs a:hover { background:var(--grid); color:var(--text-primary); }
-  #themeToggle { border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary);
-    border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
-
-  main { max-width:1080px; margin:0 auto; padding:24px 20px 80px; }
-  section { margin-bottom:40px; scroll-margin-top:60px; }
-  h2 { font-size:20px; margin:0 0 4px; letter-spacing:-0.01em; }
-  h3 { font-size:14px; margin:0 0 10px; font-weight:600; }
-  .sub { color:var(--text-secondary); font-size:13px; margin:0 0 14px; }
-
-  .card { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
-  .card > h3:first-child { margin-top:0; }
-  .grid { display:grid; gap:12px; }
-  .g3 { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
-  .g2 { grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); }
-
-  .tile { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
-  .tile .k { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
-  .tile .v { font-size:26px; font-weight:650; letter-spacing:-0.02em; margin:2px 0; font-variant-numeric:tabular-nums; }
-  .tile .d { font-size:12px; color:var(--text-secondary); }
-
-  .tblwrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
-  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--grid); vertical-align:top; }
-  th { font-weight:600; color:var(--text-secondary); font-size:12px; white-space:nowrap; }
-  td.num, th.num, td.c, th.c { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  tbody tr:hover { background:var(--grid); }
-  caption { caption-side:bottom; text-align:left; color:var(--text-muted); font-size:11.5px; padding-top:8px; }
-  .yes { color:var(--status-good); font-weight:700; }
-  .no  { color:var(--text-muted); }
-  .na  { color:var(--status-critical); font-weight:600; }
-
-  .note { font-size:12.5px; color:var(--text-secondary); border-left:3px solid var(--baseline); padding:6px 0 6px 12px; margin:10px 0; }
-  .warn { border-left-color:var(--status-warning); }
-  .crit { border-left-color:var(--status-critical); }
-  .good { border-left-color:var(--status-good); }
-  .note b { color:var(--text-primary); }
-
-  .fc-wrap { overflow-x:auto; }
+  td.num, th.num { text-align:center; }
+  .yes { color:var(--ok); font-weight:700; }
+  .no  { color:var(--mute); }
+  .na  { color:var(--red); font-weight:700; }
   svg.flow { width:100%; min-width:640px; height:auto; display:block; }
-  .n   { fill:var(--surface-1); stroke:var(--series-1); stroke-width:1.5; }
+  .n   { fill:var(--card); stroke:var(--series-1); stroke-width:1.5; }
   .n.alt { stroke:var(--series-2); }
-  .out { fill:var(--surface-1); stroke:var(--border); stroke-width:1; }
+  svg .out { fill:var(--card); stroke:var(--line); stroke-width:1; }
   .acc { stroke-width:0; }
   .acc.g { fill:var(--status-good); } .acc.w { fill:var(--status-warning); }
   .acc.c { fill:var(--status-critical); } .acc.b { fill:var(--series-1); }
-  .t1 { fill:var(--text-primary); font-size:12.5px; font-weight:600; }
-  .t2 { fill:var(--text-secondary); font-size:11px; }
-  .ed { stroke:var(--baseline); stroke-width:1.5; fill:none; }
-  .el { fill:var(--text-muted); font-size:10.5px; }
-
-  ol.tl { list-style:none; margin:0; padding:0 0 0 22px; border-left:2px solid var(--grid); }
-  ol.tl li { position:relative; padding:0 0 14px 14px; }
-  ol.tl li::before { content:""; position:absolute; left:-21px; top:5px; width:8px; height:8px; border-radius:50%;
-                     background:var(--series-1); box-shadow:0 0 0 2px var(--surface-1); }
+  .t1 { fill:var(--ink); font-size:12.5px; font-weight:600; }
+  .t2 { fill:var(--mute); font-size:11px; }
+  .ed { stroke:var(--field); stroke-width:1.5; fill:none; }
+  .el { fill:var(--mute); font-size:10.5px; }
   ol.tl li.alt::before { background:var(--status-critical); }
-  ol.tl .yr { font-size:12px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
-  ol.tl .ti { font-size:13.5px; font-weight:600; }
-  ol.tl .de { font-size:12.5px; color:var(--text-secondary); }
-
-  footer { color:var(--text-muted); font-size:12px; border-top:1px solid var(--border); padding-top:14px; }
 </style>
 </head>
 <body data-palette="#2a78d6,#eb6834,#1baf7a,#eda100">
 
-<header class="top">
-  <a class="home" href="index.html">← 목차</a>
-  <h1>한국 폐동맥고혈압 급여기준</h1>
-  <nav class="tabs">
-    <a href="#overview">개요</a>
-    <a href="#structure">급여 구조</a>
-    <a href="#criteria">판단 지표</a>
-    <a href="#early">초기 병용</a>
-    <a href="#drugs">약제별 범위</a>
-    <a href="#gap">국제 표준과의 거리</a>
-    <a href="#pending">등재 대기</a>
-    <a href="#sources">원출처 확인</a>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">폐고혈압</span>
+  <nav class="sitetabs" aria-label="폐고혈압 페이지">
+    <a href="index.html">개요</a>
+    <a href="pah-policy.html">PAH 치료</a>
+    <a href="korea.html" aria-current="page">한국 급여</a>
+    <a href="transplantation.html">폐이식</a>
+    <a href="wsph2024.html">WSPH 2024</a>
+    <a href="out-of-proportion.html">Out-of-proportion</a>
+    <a href="ckd-ph.html">신장질환</a>
+    <a href="sotatercept.html">Sotatercept</a>
+    <a href="riociguat.html">Riociguat</a>
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">폐고혈압 · 국내 제도</div>
+  <h1>한국 폐동맥고혈압 급여기준</h1>
+  <p class="lead">보건복지부 고시 제2026-69호 정리. 순차적 병용투여 구조 흐름도, 임상 반응 판단 지표 9개, 약제별 허가·급여·기능분류 인정 범위, 국제 표준과의 거리.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#overview">개요</a><a href="#structure">급여 구조</a><a href="#criteria">판단 지표</a><a href="#early">초기 병용</a><a href="#drugs">약제별 범위</a><a href="#gap">국제 표준과의 거리</a><a href="#pending">등재 대기</a><a href="#sources">원출처 확인</a></nav>
 
 <main>
 
@@ -154,7 +83,7 @@
       <svg class="flow" viewBox="0 0 800 430" role="img" aria-label="한국 폐동맥고혈압 급여 상승 구조 흐름도">
         <defs>
           <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--baseline)"/>
+            <path d="M 0 1 L 7 4 L 0 7 z" fill="var(--field)"/>
           </marker>
         </defs>
 
@@ -252,7 +181,7 @@
       <div>
         <h3>인정 가능 조합 (3가지)</h3>
         <div class="tblwrap"><table style="min-width:auto"><tbody>
-          <tr><td>PDE5i계 + ERA계 <span style="color:var(--text-secondary)">(Tadalafil+Macitentan 복합제 포함)</span></td></tr>
+          <tr><td>PDE5i계 + ERA계 <span style="color:var(--mute)">(Tadalafil+Macitentan 복합제 포함)</span></td></tr>
           <tr><td>Treprostinil 주사제 + ERA계</td></tr>
           <tr><td>Treprostinil 주사제 + PDE5i계</td></tr>
         </tbody></table></div>
@@ -270,39 +199,39 @@
         </table></div>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--text-muted);margin:10px 0 0;">우심도자가 불가능한 경우, 심초음파상 <b>peak TR velocity &gt;3.4 m/s</b> 등 확실히 의심할 수 있는 경우를 포함합니다.</p>
+    <p style="font-size:14px;color:var(--mute);margin:10px 0 0;">우심도자가 불가능한 경우, 심초음파상 <b>peak TR velocity &gt;3.4 m/s</b> 등 확실히 의심할 수 있는 경우를 포함합니다.</p>
   </div>
 
   <div class="card">
     <h3>열린 구간과 권고되는 구간이 서로 어긋난다</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 12px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 12px;">
       위 중증 지표의 숫자는 2022 ESC/ERS 3단계 위험도표의 <b>고위험 열을 그대로 옮긴 것</b>입니다. 즉 고시가 초기 병용을 허용한 구간은 고위험군인데, 국제 지침이 초기 2제를 권고하는 구간은 그 반대편입니다.
     </p>
     <div class="tblwrap"><table style="min-width:auto">
       <thead><tr><th>위험도</th><th>2022 ESC/ERS 권고</th><th>국내 급여</th></tr></thead>
       <tbody>
-        <tr><td>저·중등도</td><td><b>초기 ERA + PDE5i</b> (Class I)</td><td><span style="color:var(--status-critical)">불인정</span> — 단독요법 3개월 필수</td></tr>
-        <tr><td>고위험</td><td><b>초기 3제</b> (IV/SC 프로스타사이클린 포함)</td><td><span style="color:var(--status-warning)">2제까지</span> — 초기 3제 조항 없음</td></tr>
+        <tr><td>저·중등도</td><td><b>초기 ERA + PDE5i</b> (Class I)</td><td><span style="color:var(--red)">불인정</span> — 단독요법 3개월 필수</td></tr>
+        <tr><td>고위험</td><td><b>초기 3제</b> (IV/SC 프로스타사이클린 포함)</td><td><span style="color:var(--warn)">2제까지</span> — 초기 3제 조항 없음</td></tr>
       </tbody>
     </table></div>
-    <p style="font-size:12.5px;color:var(--text-secondary);margin:12px 0 0;">
+    <p style="font-size:14px;color:var(--mute);margin:12px 0 0;">
       학회와 언론이 요구해 온 것은 위쪽 칸이고, 고시가 열어둔 것은 아래쪽 칸입니다. 두 칸 모두 국제 표준과는 한 단계씩 어긋나 있습니다.
     </p>
   </div>
 
   <div class="card">
     <h3 style="margin-bottom:6px;">원문만으로 풀리지 않는 대목 — 기능분류 충돌</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 12px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 12px;">
       초기 2제는 <b>WHO FC Ⅳ</b>를 요구하는데, 정작 인정 조합에 들어가는 약제들의 <b>개별 급여기준은 대부분 FC Ⅳ를 포함하지 않습니다.</b>
     </p>
     <div class="tblwrap"><table style="min-width:auto">
       <thead><tr><th>약제</th><th>계열</th><th>개별 기준 기능분류</th><th class="c">FC Ⅳ 포함</th></tr></thead>
       <tbody>
-        <tr><td>Sildenafil <span style="color:var(--text-muted)">(고시상 유일한 PDE5i)</span></td><td>PDE5i</td><td>Ⅱ, Ⅲ</td><td class="c"><span style="color:var(--status-critical)">✗</span></td></tr>
-        <tr><td>Ambrisentan</td><td>ERA</td><td>Ⅲ</td><td class="c"><span style="color:var(--status-critical)">✗</span></td></tr>
-        <tr><td>Macitentan</td><td>ERA</td><td>Ⅲ</td><td class="c"><span style="color:var(--status-critical)">✗</span></td></tr>
-        <tr><td><b>Bosentan</b></td><td>ERA</td><td>Ⅲ, <b>Ⅳ</b></td><td class="c"><span style="color:var(--status-good)">○</span></td></tr>
-        <tr><td><b>Treprostinil 주사</b></td><td>Prostacyclin</td><td>NYHA Ⅲ, <b>Ⅳ</b></td><td class="c"><span style="color:var(--status-good)">○</span></td></tr>
+        <tr><td>Sildenafil <span style="color:var(--mute)">(고시상 유일한 PDE5i)</span></td><td>PDE5i</td><td>Ⅱ, Ⅲ</td><td class="c"><span style="color:var(--red)">✗</span></td></tr>
+        <tr><td>Ambrisentan</td><td>ERA</td><td>Ⅲ</td><td class="c"><span style="color:var(--red)">✗</span></td></tr>
+        <tr><td>Macitentan</td><td>ERA</td><td>Ⅲ</td><td class="c"><span style="color:var(--red)">✗</span></td></tr>
+        <tr><td><b>Bosentan</b></td><td>ERA</td><td>Ⅲ, <b>Ⅳ</b></td><td class="c"><span style="color:var(--ok)">○</span></td></tr>
+        <tr><td><b>Treprostinil 주사</b></td><td>Prostacyclin</td><td>NYHA Ⅲ, <b>Ⅳ</b></td><td class="c"><span style="color:var(--ok)">○</span></td></tr>
       </tbody>
     </table></div>
     <div class="note warn" style="margin-bottom:0;">
@@ -395,7 +324,7 @@
       <thead><tr><th style="width:30%">기관 · 서비스</th><th>무엇을 확인하나</th></tr></thead>
       <tbody>
         <tr>
-          <td><a href="http://rulesvc.hira.or.kr/lmxsrv/main/main.srv" target="_blank" rel="noopener noreferrer"><b>심평원 요양급여 적용기준 조회</b></a><br><span style="color:var(--text-muted);font-size:12px">rulesvc.hira.or.kr</span></td>
+          <td><a href="http://rulesvc.hira.or.kr/lmxsrv/main/main.srv" target="_blank" rel="noopener noreferrer"><b>심평원 요양급여 적용기준 조회</b></a><br><span style="color:var(--mute);font-size:14px">rulesvc.hira.or.kr</span></td>
           <td><b>현행 급여기준의 정본.</b> 고시 본문과 심사 질의응답을 항목별로 검색합니다. "폐동맥고혈압"으로 찾으면 이 페이지가 정리한 일반원칙이 나옵니다. <b>이 페이지와 내용이 다르면 이쪽이 맞습니다.</b></td>
         </tr>
         <tr>
@@ -429,7 +358,7 @@
         <div class="note" style="border-left-color:var(--status-good);margin-top:0">
           <b>보건복지부 고시 — RSS 있음</b><br>
           훈령·예규·고시 게시판이 RSS를 제공합니다. 폐동맥고혈압 일반원칙을 담은 <b>「요양급여의 적용기준 및 방법에 관한 세부사항」</b> 개정이 여기로 올라오므로, 이 피드를 약제명으로 걸러 두면 개정을 놓치지 않습니다.
-          <div style="margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;word-break:break-all;color:var(--text-secondary)">https://www.mohw.go.kr/rss/board.es?mid=a10409020000&amp;bid=0026</div>
+          <div style="margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;word-break:break-all;color:var(--mute)">https://www.mohw.go.kr/rss/board.es?mid=a10409020000&amp;bid=0026</div>
         </div>
       </div>
       <div>
@@ -439,7 +368,7 @@
         </div>
       </div>
     </div>
-    <p style="font-size:12.5px;color:var(--text-muted);margin:12px 0 0;">
+    <p style="font-size:14px;color:var(--mute);margin:12px 0 0;">
       RSS는 최근 30건만 보관합니다 — 개정 고시가 월 수 건씩 올라오므로 <b>월 1회 이상</b> 확인해야 누락이 없습니다.
     </p>
   </div>
@@ -452,47 +381,31 @@
 
 </main>
 
+<script src="../assets/site.js"></script>
 <script>
 (function () {
   "use strict";
-  var btn = document.getElementById('themeToggle');
-  var stored = null;
-  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
-  if (stored) document.documentElement.setAttribute('data-theme', stored);
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
-  btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ph-theme', next); } catch (e) {}
-    paint();
-  });
-  paint();
 
   // 약제 표
   var Y = '<span class="yes">○</span>', N = '<span class="no">✗</span>', X = '<span class="na">미도입</span>';
   var rows = [
-    ['ERA','Ambrisentan <span style="color:var(--text-secondary)">(볼리브리스)</span>','경구',Y,Y,N,Y,N],
-    ['ERA','Bosentan <span style="color:var(--text-secondary)">(트라클리어)</span>','경구',Y,Y,N,Y,Y],
-    ['ERA','Macitentan <span style="color:var(--text-secondary)">(옵서미트)</span>','경구',Y,Y,N,Y,N],
-    ['ERA + PDE5i','Macitentan + Tadalafil 복합제','경구',Y,Y,'<span style="color:var(--text-muted)">복합제 규정 적용 (2성분)</span>','',''],
-    ['PDE5i','Sildenafil <span style="color:var(--text-secondary)">(파텐션)</span>','경구',Y,Y,Y,Y,N],
+    ['ERA','Ambrisentan <span style="color:var(--mute)">(볼리브리스)</span>','경구',Y,Y,N,Y,N],
+    ['ERA','Bosentan <span style="color:var(--mute)">(트라클리어)</span>','경구',Y,Y,N,Y,Y],
+    ['ERA','Macitentan <span style="color:var(--mute)">(옵서미트)</span>','경구',Y,Y,N,Y,N],
+    ['ERA + PDE5i','Macitentan + Tadalafil 복합제','경구',Y,Y,'<span style="color:var(--mute)">복합제 규정 적용 (2성분)</span>','',''],
+    ['PDE5i','Sildenafil <span style="color:var(--mute)">(파텐션)</span>','경구',Y,Y,Y,Y,N],
     ['PDE5i','Tadalafil 단일제','경구',Y,N,N,N,N],
     ['PDE5i','Vardenafil','경구',X,N,N,N,N],
-    ['sGC','Riociguat <span style="color:var(--text-secondary)">(아뎀파스)</span>','경구',Y,'<span class="yes">○</span> <span style="color:var(--text-muted);font-size:11px">2025-06</span>',Y,Y,N],
-    ['Prostacyclin','Iloprost <span style="color:var(--text-secondary)">(벤타비스)</span>','흡입',Y,Y,N,Y,Y],
+    ['sGC','Riociguat <span style="color:var(--mute)">(아뎀파스)</span>','경구',Y,'<span class="yes">○</span> <span style="color:var(--mute);font-size:13.5px">2025-06</span>',Y,Y,N],
+    ['Prostacyclin','Iloprost <span style="color:var(--mute)">(벤타비스)</span>','흡입',Y,Y,N,Y,Y],
     ['Prostacyclin','Iloprost','정맥',X,N,N,N,N],
-    ['Prostacyclin','Treprostinil <span style="color:var(--text-secondary)">(레모둘린)</span>','피하',Y,Y,N,Y,Y],
+    ['Prostacyclin','Treprostinil <span style="color:var(--mute)">(레모둘린)</span>','피하',Y,Y,N,Y,Y],
     ['Prostacyclin','Treprostinil','정맥',Y,Y,N,Y,Y],
     ['Prostacyclin','Treprostinil','흡입 · 경구',X,N,N,N,N],
-    ['Prostacyclin','Beraprost','경구',Y,'<span style="color:var(--status-warning)">인정범위 불분명</span>','','',''],
-    ['Prostacyclin','<b>Epoprostenol</b> <span style="color:var(--text-secondary)">(플로란/벨레트리)</span>','정맥',X,N,N,N,N],
-    ['IP agonist','Selexipag <span style="color:var(--text-secondary)">(업트라비)</span>','경구',Y,Y,N,Y,N],
-    ['ASI','<b>Sotatercept</b> <span style="color:var(--text-secondary)">(윈레브에어)</span>','피하',Y+' <span style="color:var(--text-muted);font-size:11px">2025-07</span>','<span class="na">비급여</span>','','','']
+    ['Prostacyclin','Beraprost','경구',Y,'<span style="color:var(--warn)">인정범위 불분명</span>','','',''],
+    ['Prostacyclin','<b>Epoprostenol</b> <span style="color:var(--mute)">(플로란/벨레트리)</span>','정맥',X,N,N,N,N],
+    ['IP agonist','Selexipag <span style="color:var(--mute)">(업트라비)</span>','경구',Y,Y,N,Y,N],
+    ['ASI','<b>Sotatercept</b> <span style="color:var(--mute)">(윈레브에어)</span>','피하',Y+' <span style="color:var(--mute);font-size:13.5px">2025-07</span>','<span class="na">비급여</span>','','','']
   ];
   var tb = document.getElementById('drugBody');
   rows.forEach(function (r) {

@@ -1,134 +1,43 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="ph">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sotatercept (Winrevair) — 근거 요약</title>
-<style>
-  :root, .viz-root {
-    color-scheme: light;
-    --surface-1:#fcfcfb; --plane:#f9f9f7;
-    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
-    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
-    --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a; --series-4:#eda100;
-    --seq-100:#cde2fb; --seq-150:#b7d3f6; --seq-200:#9ec5f4; --seq-250:#86b6ef;
-    --seq-300:#6da7ec; --seq-350:#5598e7; --seq-400:#3987e5; --seq-450:#2a78d6;
-    --seq-500:#256abf; --seq-550:#1c5cab; --seq-600:#184f95; --seq-650:#104281;
-    --status-good:#0ca30c; --status-warning:#fab219; --status-serious:#ec835a; --status-critical:#d03b3b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --surface-1:#1a1a19; --plane:#0d0d0d;
-      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-      --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-      --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-      --status-good:#0ca30c;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --surface-1:#1a1a19; --plane:#0d0d0d;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-    --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-    --status-good:#0ca30c;
-  }
-  * { box-sizing:border-box; }
-  html, body { margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-         background:var(--plane); color:var(--text-primary); line-height:1.55; }
-  a { color:var(--series-1); }
-
-  header.top { position:sticky; top:0; z-index:20; background:var(--surface-1);
-    border-bottom:1px solid var(--border); padding:10px 20px;
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  header.top h1 { font-size:15px; margin:0; font-weight:600; white-space:nowrap; }
-  header.top .home { font-size:13px; text-decoration:none; color:var(--text-secondary); }
-  header.top .home:hover { color:var(--text-primary); }
-  nav.tabs { display:flex; gap:4px; flex-wrap:wrap; margin-left:auto; }
-  nav.tabs a { text-decoration:none; color:var(--text-secondary); font-size:13px; padding:7px 10px; border-radius:6px; }
-  nav.tabs a:hover { background:var(--grid); color:var(--text-primary); }
-  #themeToggle { border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary);
-    border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
-
-  main { max-width:1080px; margin:0 auto; padding:24px 20px 80px; }
-  section { margin-bottom:40px; scroll-margin-top:60px; }
-  h2 { font-size:20px; margin:0 0 4px; letter-spacing:-0.01em; }
-  h3 { font-size:14px; margin:0 0 10px; font-weight:600; }
-  .sub { color:var(--text-secondary); font-size:13px; margin:0 0 14px; }
-
-  .card { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
-  .card > h3:first-child { margin-top:0; }
-  .grid { display:grid; gap:12px; }
-  .g3 { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
-  .g2 { grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
-
-  .tile { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
-  .tile .k { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
-  .tile .v { font-size:26px; font-weight:650; letter-spacing:-0.02em; margin:2px 0; font-variant-numeric:tabular-nums; }
-  .tile .d { font-size:12px; color:var(--text-secondary); }
-
-  table { border-collapse:collapse; width:100%; font-size:13px; }
-  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--grid); vertical-align:top; }
-  th { font-weight:600; color:var(--text-secondary); font-size:12px; white-space:nowrap; }
-  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  tbody tr:hover { background:var(--grid); }
-  caption { caption-side:bottom; text-align:left; color:var(--text-muted); font-size:11.5px; padding-top:8px; }
-
-  .note { font-size:12.5px; color:var(--text-secondary); border-left:3px solid var(--baseline); padding:6px 0 6px 12px; margin:10px 0; }
-  .warn { border-left-color:var(--status-warning); }
-  .crit { border-left-color:var(--status-critical); }
-  .note b { color:var(--text-primary); }
-
-  .chart-wrap { position:relative; }
-  svg.viz { width:100%; height:auto; display:block; overflow:visible; }
-  .tt { position:absolute; pointer-events:none; background:var(--surface-1); border:1px solid var(--border);
-        border-radius:6px; padding:7px 9px; font-size:12px; box-shadow:0 2px 10px rgba(0,0,0,.12);
-        opacity:0; transition:opacity .08s; z-index:10; white-space:nowrap; }
-  .tt b { display:block; margin-bottom:3px; }
-  .tt .r { color:var(--text-secondary); }
-  .tt .r span { color:var(--text-primary); font-variant-numeric:tabular-nums; }
-
-  td.cell { text-align:center; font-variant-numeric:tabular-nums; font-size:12px; border-radius:3px;
-            border:2px solid var(--surface-1); cursor:default; }
-  td.cell.na { color:var(--text-muted); }
-
-  ol.tl { list-style:none; margin:0; padding:0 0 0 22px; border-left:2px solid var(--grid); }
-  ol.tl li { position:relative; padding:0 0 16px 14px; }
-  ol.tl li::before { content:""; position:absolute; left:-21px; top:5px; width:8px; height:8px; border-radius:50%;
-                     background:var(--series-1); box-shadow:0 0 0 2px var(--surface-1); }
-  ol.tl li.alt::before { background:var(--series-2); }
-  ol.tl .yr { font-size:12px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
-  ol.tl .ti { font-size:13.5px; font-weight:600; }
-  ol.tl .de { font-size:12.5px; color:var(--text-secondary); }
-
-  ul.files { list-style:none; margin:0; padding:0; font-size:13px; }
-  ul.files li { padding:6px 0; border-bottom:1px solid var(--grid); display:flex; gap:10px; flex-wrap:wrap; align-items:baseline; }
-  .tag { font-size:11px; border:1px solid var(--border); border-radius:4px; padding:1px 6px; color:var(--text-secondary); white-space:nowrap; }
-
-  details.tbl { margin-top:10px; }
-  details.tbl summary { font-size:12.5px; color:var(--text-secondary); cursor:pointer; }
-  footer { color:var(--text-muted); font-size:12px; border-top:1px solid var(--border); padding-top:14px; }
-</style>
+<meta name="description" content="논문 6편 정리. 사망·임상악화 위험비 forest plot, 중증도별 환자군 비교, 표적 관련 이상반응 히트맵, SOTERIA 장기 데이터.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-palette="#2a78d6,#eb6834,#1baf7a,#eda100">
 
-<header class="top">
-  <a class="home" href="index.html">← 목차</a>
-  <h1>Sotatercept (Winrevair) — 근거 요약</h1>
-  <nav class="tabs">
-    <a href="#overview">개요</a>
-    <a href="#program">임상 프로그램</a>
-    <a href="#outcome">핵심 결과</a>
-    <a href="#safety">안전성</a>
-    <a href="#longterm">장기 데이터</a>
-    <a href="#timeline">타임라인</a>
-    <a href="#docs">원문</a>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">폐고혈압</span>
+  <nav class="sitetabs" aria-label="폐고혈압 페이지">
+    <a href="index.html">개요</a>
+    <a href="pah-policy.html">PAH 치료</a>
+    <a href="korea.html">한국 급여</a>
+    <a href="transplantation.html">폐이식</a>
+    <a href="wsph2024.html">WSPH 2024</a>
+    <a href="out-of-proportion.html">Out-of-proportion</a>
+    <a href="ckd-ph.html">신장질환</a>
+    <a href="sotatercept.html" aria-current="page">Sotatercept</a>
+    <a href="riociguat.html">Riociguat</a>
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">폐고혈압 · 약물 근거 요약</div>
+  <h1>Sotatercept (Winrevair)</h1>
+  <p class="lead">논문 6편 정리. 사망·임상악화 위험비 forest plot, 중증도별 환자군 비교, 표적 관련 이상반응 히트맵, SOTERIA 장기 데이터.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#overview">개요</a><a href="#program">임상 프로그램</a><a href="#outcome">핵심 결과</a><a href="#safety">안전성</a><a href="#longterm">장기 데이터</a><a href="#timeline">타임라인</a><a href="#docs">원문</a></nav>
 
 <main>
 
@@ -144,7 +53,8 @@
 
   <div class="card" style="margin-top:14px;">
     <h3>작용기전 — 기존 약물과 다른 축</h3>
-    <p style="font-size:13.5px;margin:0 0 10px;">인간 <b>액티빈 수용체 IIA형(ActRIIA)</b>의 세포외 영역을 IgG1 Fc에 융합한 단백질. TGF-β 상위계열 리간드(액티빈 A, GDF8, GDF11)를 붙잡는 <b>리간드 트랩</b>으로 작용합니다.</p>
+    <p style="font-size:15px;margin:0 0 10px;">인간 <b>액티빈 수용체 IIA형(ActRIIA)</b>의 세포외 영역을 IgG1 Fc에 융합한 단백질. TGF-β 상위계열 리간드(액티빈 A, GDF8, GDF11)를 붙잡는 <b>리간드 트랩</b>으로 작용합니다.</p>
+    <div class="scrollx">
     <table>
       <thead><tr><th>신호 경로</th><th>방향</th><th>PAH에서의 상태</th></tr></thead>
       <tbody>
@@ -153,6 +63,7 @@
       </tbody>
       <caption>Sotatercept은 과잉 리간드를 격리해 이 불균형을 되돌립니다.</caption>
     </table>
+    </div>
     <div class="note"><b>기존 약물과의 위치 차이.</b> ERA·PDE5i/sGC 자극제·프로스타사이클린 세 계열은 혈관 <i>긴장도</i>에 작용하며, sotatercept은 그 위에 <b>추가</b>됩니다(대체가 아님). 같은 볼트의 <a href="riociguat.html">riociguat</a>은 NO 경로 <i>안에서</i> PDE5 억제제와 교체되는 약물로, 논리적 위치가 다릅니다.</div>
   </div>
 </section>
@@ -162,6 +73,7 @@
   <p class="sub">중증도 스펙트럼 전체를 덮도록 설계됨 — 신규진단(HYPERION), 장기 중등도(PULSAR·STELLAR), 진행성 고위험(ZENITH).</p>
 
   <div class="card">
+    <div class="scrollx">
     <table>
       <thead><tr><th>시험 (연도)</th><th>상</th><th>대상</th><th class="num">N</th><th>1차 평가변수</th><th>핵심 결과</th></tr></thead>
       <tbody>
@@ -173,10 +85,12 @@
         <tr><td><b>SOTERIA</b> (2025)</td><td>3 (개방)</td><td>위 시험 완료자 롤오버</td><td class="num">426</td><td>장기 안전성</td><td>523 환자-년; 1년까지 효과 유지</td></tr>
       </tbody>
     </table>
+    </div>
   </div>
 
   <div class="card">
     <h3>같은 약, 다른 환자군 — 기저 중증도 비교</h3>
+    <div class="scrollx">
     <table>
       <thead><tr><th>항목</th><th class="num">STELLAR</th><th class="num">ZENITH</th><th class="num">HYPERION</th></tr></thead>
       <tbody>
@@ -189,6 +103,7 @@
       </tbody>
       <caption>HYPERION 환자군은 더 고령이고 동반질환(당뇨 22.5%, 고혈압 43.1%, 비만 31.6%)이 많아, 저자들은 실제 진료 레지스트리에 더 가깝다고 기술했습니다.</caption>
     </table>
+    </div>
   </div>
 </section>
 
@@ -203,6 +118,7 @@
     </div>
     <div class="note crit"><b>가로로 비교하면 안 되는 이유.</b> 네 시험의 복합 종료점 <b>정의가 서로 다릅니다.</b> ZENITH는 사망·폐이식·입원만 포함한 <b>hard outcome</b>인 반면, STELLAR와 HYPERION은 기능 악화(6MWD 감소 등)를 포함합니다. HR 수치가 비슷하다고 같은 것을 측정한 것이 아닙니다.</div>
     <details class="tbl"><summary>복합 종료점 정의 표로 보기</summary>
+      <div class="scrollx">
       <table>
         <thead><tr><th>시험</th><th>모집단</th><th class="num">HR (95% CI)</th><th class="num">RRR</th><th>복합 종료점 정의</th></tr></thead>
         <tbody>
@@ -212,40 +128,45 @@
           <tr><td>HYPERION</td><td>WHO FC II/III, 진단 1년 이내</td><td class="num">0.24 (0.14–0.41)</td><td class="num">76%</td><td>사망, PAH 입원 ≥24h, 심방중격절개, 폐이식, 운동능력 악화</td></tr>
         </tbody>
       </table>
+      </div>
     </details>
   </div>
 
   <div class="grid g2">
     <div class="card">
       <h3>무엇이 위험 감소를 이끌었나</h3>
+      <div class="scrollx">
       <table>
         <thead><tr><th>구성요소</th><th class="num">Sotatercept</th><th class="num">위약</th></tr></thead>
         <tbody>
-          <tr><td colspan="3" style="color:var(--text-muted);font-size:12px;padding-top:10px"><b>ZENITH</b> (고위험)</td></tr>
+          <tr><td colspan="3" style="color:var(--mute);font-size:14px;padding-top:10px"><b>ZENITH</b> (고위험)</td></tr>
           <tr><td>사망</td><td class="num">8.1%</td><td class="num">15.1%</td></tr>
           <tr><td>폐이식</td><td class="num">1.2%</td><td class="num">7.0%</td></tr>
           <tr><td><b>PAH 입원</b></td><td class="num"><b>9.3%</b></td><td class="num"><b>50.0%</b></td></tr>
-          <tr><td colspan="3" style="color:var(--text-muted);font-size:12px;padding-top:10px"><b>HYPERION</b> (신규진단)</td></tr>
+          <tr><td colspan="3" style="color:var(--mute);font-size:14px;padding-top:10px"><b>HYPERION</b> (신규진단)</td></tr>
           <tr><td>사망</td><td class="num">4.4%</td><td class="num">3.8%</td></tr>
           <tr><td>PAH 입원</td><td class="num">1.9%</td><td class="num">8.8%</td></tr>
           <tr><td><b>운동능력 악화</b></td><td class="num"><b>5.0%</b></td><td class="num"><b>28.8%</b></td></tr>
         </tbody>
       </table>
+      </div>
       <div class="note"><b>중증도에 따라 이득의 성격이 다릅니다.</b> 고위험군(ZENITH)에서는 입원과 이식 회피가, 신규진단군(HYPERION)에서는 운동능력 유지가 주된 동력입니다. HYPERION에서 사망률이 양군 동일한 것은 이 단계 환자의 단기 사망 위험 자체가 낮기 때문입니다.</div>
     </div>
 
     <div class="card">
       <h3>운동능력·혈역학</h3>
+      <div class="scrollx">
       <table>
         <thead><tr><th>시험</th><th class="num">Δ6MWD</th><th class="num">ΔPVR</th></tr></thead>
         <tbody>
-          <tr><td>PULSAR (0.7 mg)</td><td class="num">+21.4 m<span style="color:var(--text-muted)"> (ns)</span></td><td class="num"><b>−239.5</b></td></tr>
+          <tr><td>PULSAR (0.7 mg)</td><td class="num">+21.4 m<span style="color:var(--mute)"> (ns)</span></td><td class="num"><b>−239.5</b></td></tr>
           <tr><td>STELLAR</td><td class="num"><b>+40.8 m</b></td><td class="num">−234.6</td></tr>
           <tr><td>ZENITH</td><td class="num">+63.0 m</td><td class="num">−339.6</td></tr>
-          <tr><td>HYPERION</td><td class="num">+21.4 m<span style="color:var(--text-muted)"> (기술적)</span></td><td class="num">—</td></tr>
+          <tr><td>HYPERION</td><td class="num">+21.4 m<span style="color:var(--mute)"> (기술적)</span></td><td class="num">—</td></tr>
         </tbody>
         <caption>위약 대비 차이. ZENITH의 큰 수치는 약효가 더 커서가 아니라 <b>위약군의 악화가 가팔랐기 때문</b>일 수 있다고 저자들이 명시했습니다.</caption>
       </table>
+      </div>
       <div class="note warn"><b>계층검정이 멈춘 지점.</b> ZENITH에서는 <b>전체 생존(HR 0.42, 0.17–1.07)이 유의성 경계를 넘지 못해</b> 이후 종료점이 모두 기술적입니다. HYPERION에서는 <b>French 위험점수</b>가 유의하지 않아 거기서 멈췄습니다(6MWD 440 m 기준이 고령·동반질환 환자군에 불리했을 가능성). STELLAR에서는 PAH-SYMPACT 인지/정서 영역만 실패(P=0.16).</div>
     </div>
   </div>
@@ -256,39 +177,43 @@
 
   <div class="card">
     <h3>표적 관련 이상반응 (%) — sotatercept 투여군</h3>
-    <div class="legend" style="font-size:12px;color:var(--text-muted);margin-bottom:10px">색이 진할수록 발생률 높음 · 셀에 마우스를 올리면 상세 표시</div>
+    <div class="legend" style="font-size:14px;color:var(--mute);margin-bottom:10px">색이 진할수록 발생률 높음 · 셀에 마우스를 올리면 상세 표시</div>
+    <div class="scrollx">
     <table id="heatTable">
       <thead>
         <tr><th>이상반응</th>
-          <th class="num">PULSAR<br><span style="font-weight:400;color:var(--text-muted)">0.7 mg · 24주</span></th>
-          <th class="num">STELLAR<br><span style="font-weight:400;color:var(--text-muted)">24주</span></th>
-          <th class="num">ZENITH<br><span style="font-weight:400;color:var(--text-muted)">고위험군</span></th>
-          <th class="num">HYPERION<br><span style="font-weight:400;color:var(--text-muted)">신규진단</span></th>
-          <th class="num">SOTERIA<br><span style="font-weight:400;color:var(--text-muted)">523 환자-년</span></th></tr>
+          <th class="num">PULSAR<br><span style="font-weight:400;color:var(--mute)">0.7 mg · 24주</span></th>
+          <th class="num">STELLAR<br><span style="font-weight:400;color:var(--mute)">24주</span></th>
+          <th class="num">ZENITH<br><span style="font-weight:400;color:var(--mute)">고위험군</span></th>
+          <th class="num">HYPERION<br><span style="font-weight:400;color:var(--mute)">신규진단</span></th>
+          <th class="num">SOTERIA<br><span style="font-weight:400;color:var(--mute)">523 환자-년</span></th></tr>
       </thead>
       <tbody></tbody>
       <caption>노출기간이 24주에서 1년 이상까지 다르므로 행 방향 비교는 주의. 빈 칸은 해당 문헌에서 별도로 보고되지 않은 항목입니다.</caption>
     </table>
+    </div>
     <div class="note"><b>모두 표적 관련(on-target) 반응입니다.</b> 혈색소 상승은 sotatercept의 알려진 조혈 작용이고, 모세혈관확장증·비출혈은 혈관 관련 반응입니다. PULSAR에서 혈색소 &gt;18 g/dl로 3명이 프로토콜에 따라 중단되었고, 혈소판감소는 가역적이며 출혈과 연관되지 않았습니다.</div>
   </div>
 
   <div class="grid g2">
     <div class="card">
       <h3>출혈 — 맥락이 필요한 항목</h3>
+      <div class="scrollx">
       <table>
         <thead><tr><th>시험</th><th class="num">중대 출혈 (약/위약)</th></tr></thead>
         <tbody>
-          <tr><td>ZENITH</td><td class="num">5.8% / 4.7% <span style="color:var(--status-good)">균형</span></td></tr>
+          <tr><td>ZENITH</td><td class="num">5.8% / 4.7% <span style="color:var(--ok)">균형</span></td></tr>
           <tr><td>HYPERION</td><td class="num">3.8% / 1.9%</td></tr>
           <tr><td>SOTERIA</td><td class="num">5.2% (단일군)</td></tr>
         </tbody>
       </table>
-      <p style="font-size:12.5px;color:var(--text-secondary);margin:10px 0 0;">전체 출혈 건수의 불균형은 대부분 <b>비중대 비출혈·치은출혈</b>에서 나옵니다. SOTERIA의 중대 출혈 22건은 <b>동시 위험인자가 겹친 환자</b>에 집중되었습니다 — 프로스타사이클린 정주 63.6%, 항응고제 50.0%, NSAID 13.6%. 이 양상이 Winrevair 허가사항의 출혈 경고에 반영되어 있습니다.</p>
+      </div>
+      <p style="font-size:14px;color:var(--mute);margin:10px 0 0;">전체 출혈 건수의 불균형은 대부분 <b>비중대 비출혈·치은출혈</b>에서 나옵니다. SOTERIA의 중대 출혈 22건은 <b>동시 위험인자가 겹친 환자</b>에 집중되었습니다 — 프로스타사이클린 정주 63.6%, 항응고제 50.0%, NSAID 13.6%. 이 양상이 Winrevair 허가사항의 출혈 경고에 반영되어 있습니다.</p>
     </div>
 
     <div class="card">
       <h3>모세혈관확장증 — 언제 생기나</h3>
-      <p style="font-size:13px;margin:0 0 10px;">SOTERIA에서 롤오버 시점에 이미 12.7%가 보유, 추적 중 16.9%가 신규 발생했습니다. Kaplan-Meier 분석 결과 <b>기존 투여군이 위약 교차군보다 무발생 생존이 길었습니다</b> — 즉 위험이 누적 노출에 비례해 쌓이는 것이 아니라 <b>투여 초기에 몰려 있습니다.</b></p>
+      <p style="font-size:15px;margin:0 0 10px;">SOTERIA에서 롤오버 시점에 이미 12.7%가 보유, 추적 중 16.9%가 신규 발생했습니다. Kaplan-Meier 분석 결과 <b>기존 투여군이 위약 교차군보다 무발생 생존이 길었습니다</b> — 즉 위험이 누적 노출에 비례해 쌓이는 것이 아니라 <b>투여 초기에 몰려 있습니다.</b></p>
       <div class="note"><b>발견 경위.</b> PULSAR 개방표지 연장에서 처음 관찰되었고, STELLAR에서 처음으로 1차 논문에 특별관심 이상반응으로 명시되었습니다.</div>
     </div>
   </div>
@@ -308,14 +233,16 @@
 
   <div class="card">
     <h3>효과는 유지되는가</h3>
+    <div class="scrollx">
     <table>
       <thead><tr><th>코호트</th><th class="num">n</th><th>결과</th></tr></thead>
       <tbody>
-        <tr><td><b>위약 교차군</b><br><span style="font-size:12px;color:var(--text-secondary)">여기서 처음 sotatercept 투여</span></td><td class="num">143</td><td>24주에 6MWD·NT-proBNP 유의 개선, <b>1년까지 유지</b> (P&lt;0.0001) — 기존 투여군 수준으로 <b>따라잡음</b></td></tr>
+        <tr><td><b>위약 교차군</b><br><span style="font-size:14px;color:var(--mute)">여기서 처음 sotatercept 투여</span></td><td class="num">143</td><td>24주에 6MWD·NT-proBNP 유의 개선, <b>1년까지 유지</b> (P&lt;0.0001) — 기존 투여군 수준으로 <b>따라잡음</b></td></tr>
         <tr><td><b>계속 투여군</b></td><td class="num">259</td><td>SOTERIA 기저 대비 유의한 변화 없음 — 원 시험에서 얻은 이득이 <b>소실되지 않고 유지</b></td></tr>
         <tr><td>맹검 유지군</td><td class="num">24</td><td>모시험(ZENITH·HYPERION)이 맹검 상태여서 배정 미상</td></tr>
       </tbody>
     </table>
+    </div>
     <div class="note"><b>부수적 관찰.</b> 기저에 프로스타사이클린을 쓰던 환자의 약 17.5%가 sotatercept 투여 중 이를 감량·중단하거나 경구/흡입으로 전환할 수 있었습니다. 다만 SOTERIA는 프로스타사이클린 중단을 검증하도록 설계된 연구가 아니며 기술적 관찰입니다.</div>
   </div>
 </section>
@@ -342,36 +269,22 @@
     <ul class="files" id="fileList"></ul>
   </div>
 
-  <footer>
-    <p style="margin:0 0 8px"><b>면책</b> — 이 페이지는 공개된 논문 6편의 내용을 요약·정리한 학습용 자료이며, 진료 지침이나 의학적 조언이 아닙니다. 임상 판단은 원문과 최신 진료지침을 직접 확인하십시오. 수치 인용 시 DOI 원문 대조를 권합니다.</p>
-    <p style="margin:0">작성 2026-09-12 · 관련 페이지: <a href="pah-policy.html">PAH 치료 방침</a> · <a href="riociguat.html">Riociguat</a></p>
-  </footer>
 </section>
+
+<footer>
+  <p style="margin:0 0 8px"><b>면책</b> — 이 페이지는 공개된 논문 6편의 내용을 요약·정리한 학습용 자료이며, 진료 지침이나 의학적 조언이 아닙니다. 임상 판단은 원문과 최신 진료지침을 직접 확인하십시오. 수치 인용 시 DOI 원문 대조를 권합니다.</p>
+  <p style="margin:0">작성 2026-09-12 · 관련 페이지: <a href="pah-policy.html">PAH 치료 방침</a> · <a href="riociguat.html">Riociguat</a></p>
+</footer>
 
 </main>
 
+<script src="../assets/site.js"></script>
 <script>
 (function () {
   "use strict";
 
-  var btn = document.getElementById('themeToggle');
-  var stored = null;
-  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
-  if (stored) document.documentElement.setAttribute('data-theme', stored);
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
-  btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ph-theme', next); } catch (e) {}
-    paint(); drawForest();
-  });
-  paint();
-  function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  document.getElementById('themeToggle').addEventListener('click', function () { drawForest(); });
+  function cssv(n) { var p = document.createElement('i'); p.style.color = 'var(' + n + ')'; document.body.appendChild(p); var c = getComputedStyle(p).color; p.remove(); return c; }
 
   /* ---------- forest plot ---------- */
   var fd = [
@@ -389,8 +302,8 @@
 
   function drawForest(){
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var grid=cssv('--grid'), base=cssv('--baseline'), muted=cssv('--text-muted'),
-        sec=cssv('--text-secondary'), pri=cssv('--text-primary'), surf=cssv('--surface-1'), col=cssv('--series-1');
+    var grid=cssv('--line'), base=cssv('--field'), muted=cssv('--mute'),
+        sec=cssv('--mute'), pri=cssv('--ink'), surf=cssv('--card'), col=cssv('--series-1');
     var rowH=(H-MT-MB)/fd.length;
 
     [0.05,0.1,0.2,0.5,1,2].forEach(function(t){
@@ -436,7 +349,7 @@
     });
   }
   drawForest();
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){ paint(); drawForest(); });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function () { drawForest(); });
 
   /* ---------- safety heatmap ---------- */
   var studies=['PULSAR 0.7mg','STELLAR','ZENITH','HYPERION','SOTERIA'];
@@ -459,7 +372,7 @@
       else{
         td.textContent=r[i]+'%';
         td.style.background=seqFor(r[i]);
-        td.style.color = r[i]>=22 ? '#ffffff' : 'var(--text-primary)';
+        td.style.color = r[i]>=22 ? '#ffffff' : 'var(--ink)';
         td.title=studies[i-1]+' — '+r[0]+' '+r[i]+'%';
       }
       tr.appendChild(td);
@@ -481,7 +394,7 @@
     var li=document.createElement('li');
     li.innerHTML='<span class="tag">'+f[0]+'</span>'+
       '<a href="https://doi.org/'+f[3]+'" target="_blank" rel="noopener">'+f[2]+'</a>'+
-      '<span style="color:var(--text-secondary);margin-left:auto">'+f[1]+'</span>';
+      '<span style="color:var(--mute);margin-left:auto">'+f[1]+'</span>';
     ul.appendChild(li);
   });
 })();

@@ -1,155 +1,72 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="ph">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Out-of-Proportion PH — 개념, 역사, 그리고 현재</title>
 <meta name="description" content="Out-of-proportion 폐고혈압: Group 2와 Group 3에서 서로 다른 두 계보, 각각의 치료 성적, 그리고 현재 쓰이는 용어">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root, .viz-root {
-    color-scheme: light;
-    --surface-1:#fcfcfb; --plane:#f9f9f7;
-    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
-    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
-    --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a; --series-4:#eda100;
-    --status-good:#0ca30c; --status-warning:#fab219; --status-serious:#ec835a; --status-critical:#d03b3b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --surface-1:#1a1a19; --plane:#0d0d0d;
-      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-      --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-      --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --surface-1:#1a1a19; --plane:#0d0d0d;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-    --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-  }
-  * { box-sizing:border-box; }
-  html, body { margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-         background:var(--plane); color:var(--text-primary); line-height:1.55; }
-  a { color:var(--series-1); }
-
-  header.top { position:sticky; top:0; z-index:20; background:var(--surface-1);
-    border-bottom:1px solid var(--border); padding:10px 20px;
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-  header.top h1 { font-size:15px; margin:0; font-weight:600; white-space:nowrap; }
-  header.top .home { font-size:13px; text-decoration:none; color:var(--text-secondary); white-space:nowrap; }
-  header.top .home:hover { color:var(--text-primary); }
-  nav.tabs { display:flex; gap:2px; flex-wrap:wrap; margin-left:auto; }
-  nav.tabs a { text-decoration:none; color:var(--text-secondary); font-size:12.5px; padding:6px 8px; border-radius:6px; }
-  nav.tabs a:hover { background:var(--grid); color:var(--text-primary); }
-  nav.tabs a.g2 { color:var(--series-2); }
-  #themeToggle { border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary);
-    border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
-
-  main { max-width:1080px; margin:0 auto; padding:24px 20px 80px; }
-  section { margin-bottom:40px; scroll-margin-top:64px; }
-  h2 { font-size:20px; margin:0 0 4px; letter-spacing:-0.01em; }
-  h2 .tag { font-size:11px; font-weight:600; padding:2px 7px; border-radius:20px; vertical-align:3px; margin-right:7px; }
+  h2 .tag { font:700 13px/1.4 var(--font-body); padding:2px 9px; border:0; border-radius:20px; vertical-align:.3em; margin-right:8px; }
   .tag.t3 { background:color-mix(in srgb, var(--series-1) 16%, transparent); color:var(--series-1); }
   .tag.t2 { background:color-mix(in srgb, var(--series-2) 16%, transparent); color:var(--series-2); }
-  h3 { font-size:14px; margin:0 0 10px; font-weight:600; }
-  .sub { color:var(--text-secondary); font-size:13px; margin:0 0 14px; }
-
-  .card { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
-  .card > h3:first-child { margin-top:0; }
-  .card.a2 { border-left:3px solid var(--series-2); }
-  .card.a3 { border-left:3px solid var(--series-1); }
-  .grid { display:grid; gap:12px; }
-  .g3 { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
-  .g2 { grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); }
-
-  .tile { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
-  .tile .k { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
-  .tile .v { font-size:25px; font-weight:650; letter-spacing:-0.02em; margin:2px 0; font-variant-numeric:tabular-nums; }
-  .tile .d { font-size:12px; color:var(--text-secondary); }
-
-  .tblwrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
-  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--grid); vertical-align:top; }
-  th { font-weight:600; color:var(--text-secondary); font-size:12px; white-space:nowrap; }
-  td.num, th.num, td.c, th.c { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  tbody tr:hover { background:var(--grid); }
-  caption { caption-side:bottom; text-align:left; color:var(--text-muted); font-size:11.5px; padding-top:8px; }
-  .ok   { color:var(--status-good); font-weight:600; }
-  .bad  { color:var(--status-critical); font-weight:600; }
-  .mid  { color:var(--status-warning); font-weight:600; }
-
-  .note { font-size:12.5px; color:var(--text-secondary); border-left:3px solid var(--baseline); padding:6px 0 6px 12px; margin:10px 0; }
-  .warn { border-left-color:var(--status-warning); }
-  .crit { border-left-color:var(--status-critical); }
-  .good { border-left-color:var(--status-good); }
-  .note b { color:var(--text-primary); }
-  blockquote.q { margin:12px 0; padding:10px 14px; border-left:3px solid var(--series-1);
-    background:color-mix(in srgb, var(--series-1) 5%, transparent); font-size:13px; color:var(--text-secondary); border-radius:0 6px 6px 0; }
-  blockquote.q.o { border-left-color:var(--series-2); background:color-mix(in srgb, var(--series-2) 5%, transparent); }
-
-  .chartwrap { overflow-x:auto; }
+  .card.a2 { border-left:4px solid var(--series-2); }
+  .card.a3 { border-left:4px solid var(--series-1); }
+  td.num, th.num { text-align:center; }
+  .ok  { color:var(--ok); font-weight:700; }
+  .bad { color:var(--red); font-weight:700; }
+  .mid { color:var(--warn); font-weight:700; }
   svg.chart { width:100%; min-width:560px; height:auto; display:block; font-family:inherit; }
   svg.flow { width:100%; min-width:620px; height:auto; display:block; }
-  .ax { stroke:var(--baseline); stroke-width:1; }
-  .gl { stroke:var(--grid); stroke-width:1; }
-  .lbl { fill:var(--text-secondary); font-size:11px; }
-  .lblm { fill:var(--text-muted); font-size:10.5px; }
-  .lbp { fill:var(--text-primary); font-size:11.5px; font-weight:600; }
-  .bar { transition:opacity .12s; }
+  .ax { stroke:var(--field); stroke-width:1; }
+  .gl { stroke:var(--line); stroke-width:1; }
+  .lbl { fill:var(--mute); font-size:11px; }
+  .lblm { fill:var(--mute); font-size:10.5px; }
+  .lbp { fill:var(--ink); font-size:11.5px; font-weight:600; }
   .bar:hover { opacity:.75; }
-  .n   { fill:var(--surface-1); stroke:var(--series-1); stroke-width:1.5; }
+  .n   { fill:var(--card); stroke:var(--series-1); stroke-width:1.5; }
   .n.alt { stroke:var(--series-2); }
-  .n.no { stroke:var(--baseline); }
-  .t1 { fill:var(--text-primary); font-size:12.5px; font-weight:600; }
-  .t2 { fill:var(--text-secondary); font-size:11px; }
-  .ed { stroke:var(--baseline); stroke-width:1.5; fill:none; }
-
-  .legend { display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--text-secondary); margin:8px 0 0; }
+  .n.no { stroke:var(--field); }
+  .t1 { fill:var(--ink); font-size:12.5px; font-weight:600; }
+  .t2 { fill:var(--mute); font-size:11px; }
+  .ed { stroke:var(--field); stroke-width:1.5; fill:none; }
   .legend span { display:inline-flex; align-items:center; gap:6px; }
   .legend i { width:11px; height:11px; border-radius:3px; display:inline-block; }
-
-  ol.tl { list-style:none; margin:0; padding:0 0 0 20px; border-left:2px solid var(--grid); }
-  ol.tl li { position:relative; padding:0 0 13px 12px; }
-  ol.tl li::before { content:""; position:absolute; left:-19px; top:5px; width:8px; height:8px; border-radius:50%;
-                     background:var(--series-1); box-shadow:0 0 0 2px var(--surface-1); }
   ol.tl.o li::before { background:var(--series-2); }
   ol.tl li.kill::before { background:var(--status-critical); }
-  ol.tl .yr { font-size:11.5px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
-  ol.tl .ti { font-size:13px; font-weight:600; }
-  ol.tl .de { font-size:12.5px; color:var(--text-secondary); }
-
-  #tip { position:fixed; pointer-events:none; opacity:0; transition:opacity .1s; z-index:50;
-    background:var(--surface-1); border:1px solid var(--border); border-radius:7px; padding:7px 10px;
-    font-size:12px; color:var(--text-primary); box-shadow:0 4px 14px rgba(0,0,0,.13); max-width:260px; }
-  #tip b { display:block; margin-bottom:2px; }
-  #tip .s { color:var(--text-secondary); font-size:11.5px; }
-
-  footer { color:var(--text-muted); font-size:12px; border-top:1px solid var(--border); padding-top:14px; }
 </style>
 </head>
 <body data-palette="#2a78d6,#eb6834,#1baf7a,#eda100">
 
-<header class="top">
-  <a class="home" href="index.html">← 목차</a>
-  <h1>Out-of-Proportion PH</h1>
-  <nav class="tabs">
-    <a href="#overview">개요</a>
-    <a href="#history">역사</a>
-    <a href="#g3">Group 3</a>
-    <a href="#g3tx">Group 3 치료</a>
-    <a href="#ild">ILD-PH</a>
-    <a class="g2" href="#g2">Group 2</a>
-    <a class="g2" href="#g2tx">Group 2 치료</a>
-    <a href="#now">현재 용어</a>
-    <a href="#use">정리</a>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">폐고혈압</span>
+  <nav class="sitetabs" aria-label="폐고혈압 페이지">
+    <a href="index.html">개요</a>
+    <a href="pah-policy.html">PAH 치료</a>
+    <a href="korea.html">한국 급여</a>
+    <a href="transplantation.html">폐이식</a>
+    <a href="wsph2024.html">WSPH 2024</a>
+    <a href="out-of-proportion.html" aria-current="page">Out-of-proportion</a>
+    <a href="ckd-ph.html">신장질환</a>
+    <a href="sotatercept.html">Sotatercept</a>
+    <a href="riociguat.html">Riociguat</a>
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">폐고혈압 · 개념 · 용어사</div>
+  <h1>Out-of-Proportion PH</h1>
+  <p class="lead">“기저질환이 설명하는 것보다 심한 폐고혈압”. Group 2와 Group 3에서 서로 다른 두 계보, 각각의 치료 성적, DPG의 흥망, 그리고 현재 쓰이는 후계 용어.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#overview">개요</a><a href="#history">역사</a><a href="#g3">Group 3</a><a href="#g3tx">Group 3 치료</a><a href="#ild">ILD-PH</a><a href="#g2">Group 2</a><a href="#g2tx">Group 2 치료</a><a href="#now">현재 용어</a><a href="#use">정리</a></nav>
 
 <div id="tip"></div>
 
@@ -161,7 +78,7 @@
 
   <div class="card">
     <blockquote class="q" style="margin-top:0">
-      <b style="color:var(--text-primary)">이 용어의 가장 중요한 사실</b> — <b style="color:var(--text-primary)">서로 다른 두 WHO 군에서 서로 다른 두 가지를 가리켰고, 둘 다 폐기됐으며, 각각 PVR 역치로 대체되었습니다.</b>
+      <b style="color:var(--ink)">이 용어의 가장 중요한 사실</b> — <b style="color:var(--ink)">서로 다른 두 WHO 군에서 서로 다른 두 가지를 가리켰고, 둘 다 폐기됐으며, 각각 PVR 역치로 대체되었습니다.</b>
       옛 문헌을 읽을 때는 반드시 어느 계보인지부터 확인해야 합니다 — 컷오프가 호환되지 않습니다.
     </blockquote>
 
@@ -173,9 +90,9 @@
         <tbody>
           <tr><td><b>묻는 질문</b></td><td>실질 폐질환이 설명하는 것보다 PH가 심한가?</td><td>좌방압이 설명하는 것보다 PH가 심한가?</td></tr>
           <tr><td><b>정의 수치</b></td><td><b style="color:var(--series-1)">mPAP &gt;35 mmHg</b></td><td><b style="color:var(--series-2)">TPG &gt;12 mmHg</b> (2009 ESC/ERS)</td></tr>
-          <tr><td><b>1차 대체</b></td><td>“severe PH” — mPAP ≥35, 또는 &gt;25 + CI &lt;2.0 <span style="color:var(--text-muted)">(5차 WSPH 2013 / 2015 ESC/ERS)</span></td><td><b>DPG ≥7 mmHg</b> → Cpc-PH <span style="color:var(--text-muted)">(5차 WSPH 2013)</span></td></tr>
+          <tr><td><b>1차 대체</b></td><td>“severe PH” — mPAP ≥35, 또는 &gt;25 + CI &lt;2.0 <span style="color:var(--mute)">(5차 WSPH 2013 / 2015 ESC/ERS)</span></td><td><b>DPG ≥7 mmHg</b> → Cpc-PH <span style="color:var(--mute)">(5차 WSPH 2013)</span></td></tr>
           <tr><td><b>현재 (2022)</b></td><td><b class="ok">PVR &gt;5 WU</b> = 중증 Group 3 PH</td><td><b class="ok">PVR &gt;2 WU</b> = Cpc-PH · <b class="bad">DPG 삭제</b></td></tr>
-          <tr><td><b>후계 용어</b></td><td><b>pulmonary vascular phenotype</b><br><span style="color:var(--text-muted)">거울상: iPAH with a lung phenotype</span></td><td><b>Cpc-PH</b><br><span style="color:var(--text-muted)">서술적 분류이지 기전이 아님</span></td></tr>
+          <tr><td><b>후계 용어</b></td><td><b>pulmonary vascular phenotype</b><br><span style="color:var(--mute)">거울상: iPAH with a lung phenotype</span></td><td><b>Cpc-PH</b><br><span style="color:var(--mute)">서술적 분류이지 기전이 아님</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -201,7 +118,7 @@
   <div class="card">
     <div class="chartwrap"><svg id="cUse" class="chart" viewBox="0 0 900 250" role="img"
       aria-label="연도별 out-of-proportion 폐고혈압 용어 사용 논문 수. 2008년 5편에서 2013년 16편으로 정점에 이른 뒤 2020년대에는 연 0–3편으로 감소."></svg></div>
-    <p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">
+    <p style="font-size:14px;color:var(--mute);margin:6px 0 0;">
       PubMed 전문 검색 <code>"out of proportion" AND pulmonary hypertension</code>, 연도별 건수(2026-09-12 조회). 부수적 용례를 포함하므로 절대값보다 추세로 읽을 것.
     </p>
   </div>
@@ -276,10 +193,10 @@
 
   <div class="card">
     <h3>병태생리 — 화살표가 반대일 수 있다</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 10px;">
       Olsson 2023은 <b>혈관 소실이 실질 손상의 결과가 아니라 병렬 또는 상류 과정</b>이라는 증거를 모읍니다.
     </p>
-    <ul style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:20px;">
+    <ul style="font-size:15px;color:var(--mute);margin:0;padding-left:20px;">
       <li><b>IPF 적출폐</b>에서 혈관 리모델링이 <b>폐 구조가 보존된 부위</b>에서 발견된다</li>
       <li><b>Framingham Heart Study</b> CT — 혈관 가지치기(pruning)가 간질성 이상을 예측했고 <b>객관적 간질 리모델링보다 먼저 검출</b>됐다</li>
       <li>흡연 경험자에서 pruning이 <b>폐기종의 더 빠른 발생·진행</b>을 예측했다</li>
@@ -290,7 +207,7 @@
       “폐질환이 설명하는 것보다 심한 PH”는 설명해야 할 역설이 아니라 <b>생물학이 예측하는 소견</b>입니다.
       2022년 <b>“due to” → “associated with”</b> 변경이 정확히 이 논리입니다.
     </div>
-    <p style="font-size:12.5px;color:var(--text-muted);margin:10px 0 0;">
+    <p style="font-size:14px;color:var(--mute);margin:10px 0 0;">
       조직 소견: 퇴행성과 증식성 변화가 공존해 중막 비후와 내막 경화를 만든다. COPD 적출폐에서 중증 PH의 표지는 <b>현저한 근육화 + 모세혈관 밀도 감소</b>.
       <b>총상병변(plexiform lesion)은 대개 없다</b> — IPAH와의 결정적 차이이며, 대부분의 COPD가 급속진행 PH로 가지 않는 이유일 수 있다.
     </p>
@@ -333,9 +250,9 @@
       </div>
     </div>
     <blockquote class="q">
-      <b style="color:var(--text-primary)">왜 PAH에서 듣는 약이 여기서는 안 듣나</b> — <b style="color:var(--text-primary)">환기–관류 불균형의 악화</b>가 유력한 설명입니다.
-      흡입 경로는 이를 줄일 수 있습니다. 실제로 흡입 NO는 mPAP를 내리면서 <b style="color:var(--text-primary)">PaO₂도 함께 떨어뜨립니다</b> — 단락이 아니라 V/Q 악화 때문입니다.
-      그리고 ILD의 음성 실데나필 시험들은 <b style="color:var(--text-primary)">등록 전 PH 여부를 체계적으로 선별하지 않았습니다.</b>
+      <b style="color:var(--ink)">왜 PAH에서 듣는 약이 여기서는 안 듣나</b> — <b style="color:var(--ink)">환기–관류 불균형의 악화</b>가 유력한 설명입니다.
+      흡입 경로는 이를 줄일 수 있습니다. 실제로 흡입 NO는 mPAP를 내리면서 <b style="color:var(--ink)">PaO₂도 함께 떨어뜨립니다</b> — 단락이 아니라 V/Q 악화 때문입니다.
+      그리고 ILD의 음성 실데나필 시험들은 <b style="color:var(--ink)">등록 전 PH 여부를 체계적으로 선별하지 않았습니다.</b>
     </blockquote>
   </div>
 
@@ -355,8 +272,8 @@
       <b>PERFECT</b>의 해는 <b>DLCO &lt;25% 예측치</b>에서 가장 컸습니다. <b>두 약제, 두 시험에서 같은 축입니다.</b>
     </div>
     <blockquote class="q">
-      <b style="color:var(--text-primary)">따라서 나온 규칙</b> — 흡입 트레프로스티닐은 <b style="color:var(--text-primary)">섬유화 우세 표현형이고 폐기종이 제한적인 CPFE</b>에만 쓰고,
-      <b style="color:var(--text-primary)">폐기종 부담이 큰 환자에게는 피합니다.</b> INCREASE의 CPFE 하위군은 사전 규정 분석에서 6MWD 이득이 없었지만,
+      <b style="color:var(--ink)">따라서 나온 규칙</b> — 흡입 트레프로스티닐은 <b style="color:var(--ink)">섬유화 우세 표현형이고 폐기종이 제한적인 CPFE</b>에만 쓰고,
+      <b style="color:var(--ink)">폐기종 부담이 큰 환자에게는 피합니다.</b> INCREASE의 CPFE 하위군은 사전 규정 분석에서 6MWD 이득이 없었지만,
       사후분석에서는 질병 진행 사건이 더 적었습니다 — 그래서 “금기”가 아니라 “개별 판단”입니다.
     </blockquote>
   </div>
@@ -402,10 +319,10 @@
 
   <div class="card">
     <h3>우심도자 — 쐐기압이 문제입니다</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 10px;">
       ILD는 흉강내압의 호흡 변동이 커서 PCWP를 믿기 어렵습니다. 그리고 <b>약 20%의 ILD-PH가 후모세혈관 또는 복합 전·후모세혈관 PH</b>라 좌심을 반드시 따져야 합니다.
     </p>
-    <ul style="font-size:13px;color:var(--text-secondary);margin:0 0 10px;padding-left:20px;line-height:1.75;">
+    <ul style="font-size:15px;color:var(--mute);margin:0 0 10px;padding-left:20px;line-height:1.75;">
       <li><b>쐐기 위치의 폐동맥 카테터 혈액 산소포화도</b>로 카테터 위치를 확인</li>
       <li><b>호기말 측정 대신 여러 호흡주기에 걸쳐 PCWP를 평균</b> — 일반 권고와 반대 방향입니다</li>
       <li>그래도 정확성이 의심되면 <b>좌심실 확장기말압(LVEDP)</b>을 측정</li>
@@ -446,7 +363,7 @@
 
   <div class="card">
     <h3>왜 TPG를 의심했나 — 타당한 출발점</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 10px;">
       PVR 방정식은 압력–유량 관계가 선형이고 원점을 지나며 좌방압과 무관하다고 가정하지만, <b>셋 다 성립하지 않습니다.</b>
       폐혈관은 확장하기 때문입니다 — 정상적으로 <b>압력 1 mmHg당 직경 2%</b>.
     </p>
@@ -460,11 +377,11 @@
       </table>
     </div>
     <blockquote class="q o">
-      심장이식 전후 혈류역학이 있는 <b style="color:var(--text-primary)">20명</b>에서 mPAP와 PAWP가 나란히 떨어졌습니다(18과 17 mmHg) — <b style="color:var(--text-primary)">순수 수동성 PH</b>의 서명입니다.
+      심장이식 전후 혈류역학이 있는 <b style="color:var(--ink)">20명</b>에서 mPAP와 PAWP가 나란히 떨어졌습니다(18과 17 mmHg) — <b style="color:var(--ink)">순수 수동성 PH</b>의 서명입니다.
       그런데 이식 전 TPG는 평균 &gt;12, 범위 6–20이었습니다.<br><br>
-      <b style="color:var(--text-primary)">“A TPG &gt;12 mmHg did not predict ‘out of proportion’ pulmonary hypertension better than flipping a coin.”</b>
+      <b style="color:var(--ink)">“A TPG &gt;12 mmHg did not predict ‘out of proportion’ pulmonary hypertension better than flipping a coin.”</b>
     </blockquote>
-    <p style="font-size:12.5px;color:var(--text-muted);margin:10px 0 0;">
+    <p style="font-size:14px;color:var(--mute);margin:10px 0 0;">
       DPG를 대안으로 제시한 논거: 정상 순환에서 <b>확장기 PAP ≈ 좌방압</b>이며 정상 상한은 <b>0–5 mmHg</b>(17–83세 건강인 44명에서 확립).
       그리고 좌심질환에서는 좌방압 상승이 폐동맥을 경직시켜 <b>유순도가 저항보다 비례적으로 더 떨어지므로 TPG만 거짓 상승</b>한다 — “이것이 TPG를 거짓으로 올리지만 DPG에는 영향을 주지 않는다.”
     </p>
@@ -476,10 +393,10 @@
       <table>
         <thead><tr><th style="width:15%">단계</th><th style="width:28%">문헌</th><th>결과</th></tr></thead>
         <tbody>
-          <tr><td><b class="ok">이론 · 찬성</b></td><td><b>Naeije 2013</b><br><span style="color:var(--text-muted);font-size:12px">Eur Respir J 41:217</span></td><td>TPG는 유량·쐐기압에 오염됨; DPG는 아니다</td></tr>
-          <tr><td><b class="ok">결과 · 찬성</b></td><td><b>Gerges 2013</b><br><span style="color:var(--text-muted);font-size:12px">Chest 143:758</span></td><td>n=1094. DPG ≥7 → 생존 중앙값 <b>78 vs 101개월</b> (P=0.010). 조직에서 중막비후 혈관 <b>86.3% vs 35.1%</b></td></tr>
-          <tr><td><b class="bad">결과 · 반대</b></td><td><b>Tampakakis 2015</b><br><span style="color:var(--text-muted);font-size:12px">JACC HF 3:9</span></td><td>n=469. <b>어떤 컷오프에서도 예측 실패</b>(보정 HR 1.02, p=0.10). <b>PVR은 성공</b>(HR 1.11, p=0.002)</td></tr>
-          <tr><td><b class="bad">이론 · 반대</b></td><td><b>Handoko 2016</b><br><span style="color:var(--text-muted);font-size:12px">Physiol Rep 4:e12910</span></td><td>n=1054. <b>dPAP = 0.62 × mPAP</b> → DPG도 쐐기압·심박출량에 똑같이 의존</td></tr>
+          <tr><td><b class="ok">이론 · 찬성</b></td><td><b>Naeije 2013</b><br><span style="color:var(--mute);font-size:14px">Eur Respir J 41:217</span></td><td>TPG는 유량·쐐기압에 오염됨; DPG는 아니다</td></tr>
+          <tr><td><b class="ok">결과 · 찬성</b></td><td><b>Gerges 2013</b><br><span style="color:var(--mute);font-size:14px">Chest 143:758</span></td><td>n=1094. DPG ≥7 → 생존 중앙값 <b>78 vs 101개월</b> (P=0.010). 조직에서 중막비후 혈관 <b>86.3% vs 35.1%</b></td></tr>
+          <tr><td><b class="bad">결과 · 반대</b></td><td><b>Tampakakis 2015</b><br><span style="color:var(--mute);font-size:14px">JACC HF 3:9</span></td><td>n=469. <b>어떤 컷오프에서도 예측 실패</b>(보정 HR 1.02, p=0.10). <b>PVR은 성공</b>(HR 1.11, p=0.002)</td></tr>
+          <tr><td><b class="bad">이론 · 반대</b></td><td><b>Handoko 2016</b><br><span style="color:var(--mute);font-size:14px">Physiol Rep 4:e12910</span></td><td>n=1054. <b>dPAP = 0.62 × mPAP</b> → DPG도 쐐기압·심박출량에 똑같이 의존</td></tr>
           <tr><td><b>판정</b></td><td><b>2022 ESC/ERS</b></td><td><b class="bad">DPG 삭제</b>. Cpc-PH는 <b class="ok">PVR &gt;2 WU</b>로만 정의</td></tr>
         </tbody>
       </table>
@@ -491,11 +408,11 @@
     <div class="chartwrap"><svg id="cForest" class="chart" viewBox="0 0 900 260" role="img"
       aria-label="좌심질환 폐고혈압에서 사망 위험비 forest plot. DPG는 두 코호트 모두 신뢰구간이 1을 포함해 비유의. TPG는 경계. PVR은 두 코호트 모두 1보다 크고 유의."></svg></div>
     <div class="legend">
-      <span><i style="background:var(--baseline)"></i> DPG</span>
+      <span><i style="background:var(--field)"></i> DPG</span>
       <span><i style="background:var(--series-4)"></i> TPG</span>
       <span><i style="background:var(--series-1)"></i> PVR</span>
     </div>
-    <p style="font-size:12px;color:var(--text-muted);margin:8px 0 0;">
+    <p style="font-size:14px;color:var(--mute);margin:8px 0 0;">
       Tampakakis는 사분위수 범위당 보정 위험비(지표 간 비교를 위해 저자들이 재모수화한 값), Assad는 정의별 보정 위험비.
       세로선은 HR = 1. <b>가로선이 1을 지나면 비유의</b>입니다.
       이식 대기 심부전 약 6000명 코호트에서도 DPG는 어떤 컷오프에서도 생존 차이를 만들지 못했습니다.
@@ -540,9 +457,9 @@
       </div>
     </div>
     <blockquote class="q o">
-      <b style="color:var(--text-primary)">제안자들 본인이 인정했습니다</b> (Naeije 2017) — “DPG는 작은 숫자이고 불안정성에 노출돼 있다 …
-      정상 PVR인데 높은 DPG가 나오거나 DPG가 음수로 보고되는 것은 <b style="color:var(--text-primary)">둘 다 생리학적으로 불가능</b>하다 …
-      한편 <b style="color:var(--text-primary)">예후에 미치는 영향은 PH의 중증도와 우심실 기능부전의 정도가 지배적일 수 있다.</b>”
+      <b style="color:var(--ink)">제안자들 본인이 인정했습니다</b> (Naeije 2017) — “DPG는 작은 숫자이고 불안정성에 노출돼 있다 …
+      정상 PVR인데 높은 DPG가 나오거나 DPG가 음수로 보고되는 것은 <b style="color:var(--ink)">둘 다 생리학적으로 불가능</b>하다 …
+      한편 <b style="color:var(--ink)">예후에 미치는 영향은 PH의 중증도와 우심실 기능부전의 정도가 지배적일 수 있다.</b>”
     </blockquote>
     <div class="note good">
       <b>PVR이 이긴 개념적 이유</b> — “심박출량을 오차의 원천으로 볼 게 아니라 계산에 포함시켜라.”
@@ -553,15 +470,15 @@
 
   <div class="card">
     <h3>그런데 Cpc-PH는 단순한 Ipc-PH의 진행형이 아닐 수 있습니다</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 10px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 10px;">
       Assad 2016 (Vanderbilt BioVU, PH 환자 <b>2817명</b> — Cpc-PH 13%, Ipc-PH 52%, PAH 20%):
     </p>
-    <ul style="font-size:13px;color:var(--text-secondary);margin:0 0 10px;padding-left:20px;">
+    <ul style="font-size:15px;color:var(--mute);margin:0 0 10px;padding-left:20px;">
       <li>Cpc-PH 환자는 <b>평균 6년 젊은데 폐혈관질환은 더 중증</b>입니다 — 동반질환과 좌심질환의 유병률·중증도·만성도는 비슷한데도.</li>
       <li><b>Cpc-PH와 PAH가 75개 엑손 SNP를 공유</b>합니다. 세포 구조·세포외기질·면역 기능 경로에 농축되고, 이 유전자들은 <b>폐에서 평균 32% 더 높게 발현</b>됩니다.</li>
       <li>후보 유전자 — <b>COL18A1</b>(엔도스타틴, PAH와 연관 보고), <b>SMCR7</b>(미토콘드리아 분열 조절).</li>
     </ul>
-    <blockquote class="q o">“좌심실 질환의 중증도와 만성도가 이 환자들의 중증 폐혈관질환 발생을 <b style="color:var(--text-primary)">완전히 설명하지는 못한다.</b>”</blockquote>
+    <blockquote class="q o">“좌심실 질환의 중증도와 만성도가 이 환자들의 중증 폐혈관질환 발생을 <b style="color:var(--ink)">완전히 설명하지는 못한다.</b>”</blockquote>
     <div class="note">
       유전 분석은 <b>Cpc-PH 36명</b>, 백인, 엑손 SNP에 한정된 <b>탐색적</b> 분석입니다.
       그래도 두 읽기를 함께 쥐고 있을 만합니다 — <b>Cpc-PH는 서술적 혈류역학 범주</b>이지만 그 안에 <b>생물학적으로 구분되는 집단</b>이 들어 있을 수 있습니다.
@@ -587,11 +504,11 @@
   <div class="grid g2">
     <div class="card" style="margin-bottom:0">
       <h3>가장 관대한 요약조차 치료 근거가 되지 못합니다</h3>
-      <p style="font-size:13px;color:var(--text-secondary);margin:0 0 10px;">
+      <p style="font-size:15px;color:var(--mute);margin:0 0 10px;">
         PAH 약제 <b>10개 RCT 메타분석</b>(PDE5i 6, ERA 3, sGC 1)에서 <b>사망 증가는 없었고 혈류역학은 개선</b>됐습니다. 그럼에도:
       </p>
       <blockquote class="q o" style="margin:0">
-        “대부분의 무작위 시험이 중립적이거나 오히려 해로웠으며, 따라서 <b style="color:var(--text-primary)">좌심질환 PH에서 PAH 약제 치료는 권고되지 않는다
+        “대부분의 무작위 시험이 중립적이거나 오히려 해로웠으며, 따라서 <b style="color:var(--ink)">좌심질환 PH에서 PAH 약제 치료는 권고되지 않는다
         (권고 수준 III-C).</b>”
       </blockquote>
       <div class="note warn">
@@ -603,7 +520,7 @@
 
     <div class="card" style="margin-bottom:0">
       <h3>급성 가역성도 치료 대상을 골라주지 못합니다</h3>
-      <p style="font-size:13px;color:var(--text-secondary);margin:0 0 10px;">
+      <p style="font-size:15px;color:var(--mute);margin:0 0 10px;">
         Ghio 2017이 <b>HFrEF-PH 156명</b>에게 급성 혈관확장제를 투여하고 세 정의를 비교했습니다.
         <b>PVR이 2.5 WU 미만으로 떨어진 비율:</b>
       </p>
@@ -624,7 +541,7 @@
 
   <div class="card">
     <h3>그래서 대안은 — 단발 측정에서 벗어나기</h3>
-    <p style="font-size:13.5px;color:var(--text-secondary);margin:0 0 8px;">
+    <p style="font-size:15px;color:var(--mute);margin:0 0 8px;">
       Chatterjee &amp; Lewis가 제안한 후계자는 또 하나의 기울기가 아니라 <b>우심실–폐혈관(RV–PV) 단위</b>입니다.
       통합 지표가 어떤 단일 압력보다 결과를 잘 예측하며, 그들의 순위표에서 <b>운동 중 ΔPAP/ΔWork와 RV 탈커플링</b>, <b>mPAP + RVEF 조합</b>이 가장 큰 위험비를 보이고
       <b>DPG 단독이 맨 아래에서 유일하게 비유의</b>합니다.
@@ -642,22 +559,22 @@
 
   <div class="grid g2">
     <div class="card a3" style="margin-bottom:0">
-      <h3>Pulmonary vascular phenotype <span style="font-weight:400;color:var(--text-muted)">— 직계 후손</span></h3>
+      <h3>Pulmonary vascular phenotype <span style="font-weight:400;color:var(--mute)">— 직계 후손</span></h3>
       <blockquote class="q" style="margin-top:0">
-        “<b style="color:var(--text-primary)">PVR &gt;5 Wood units</b>로 정의되는 중증 폐고혈압의 존재는 <b style="color:var(--text-primary)">더 나쁜 예후,
+        “<b style="color:var(--ink)">PVR &gt;5 Wood units</b>로 정의되는 중증 폐고혈압의 존재는 <b style="color:var(--ink)">더 나쁜 예후,
         운동 시 순환 제한, 그리고 이른바 pulmonary vascular phenotype</b>을 가진 환자를 식별한다.”
       </blockquote>
       <div class="note">
         <b>역치가 단독으로 서 있지 않습니다.</b> PVR &gt;5 WU는 <b>진입 기준</b>이고, 그것이 식별하는 것은
         <b>Boerrigter의 운동생리를 명시적으로 포함한 묶음</b>입니다. 관계적 내용이 표현형 안에 살아남았습니다.
       </div>
-      <p style="font-size:12.5px;color:var(--text-muted);margin:8px 0 0;">
+      <p style="font-size:14px;color:var(--mute);margin:8px 0 0;">
         다만 저자들 본인의 단서 — 이 컷오프는 <b>“추가 검증이 필요”</b>하며 COPD 관리에서의 의의는 <b>“아직 불분명”</b>합니다.
       </p>
     </div>
 
     <div class="card a3" style="margin-bottom:0">
-      <h3>Idiopathic PAH with a lung phenotype <span style="font-weight:400;color:var(--text-muted)">— 거울상</span></h3>
+      <h3>Idiopathic PAH with a lung phenotype <span style="font-weight:400;color:var(--mute)">— 거울상</span></h3>
       <div class="tblwrap"><table style="min-width:auto">
         <tbody>
           <tr><td>혈류역학</td><td><b>중증 전모세혈관 PH</b></td></tr>
@@ -692,14 +609,14 @@
       Group 3 명칭이 <b style="color:var(--series-2)">“PH <i>due to</i> lung disease”</b> → <b style="color:var(--series-1)">“PH <i>associated with</i> lung disease”</b>로 바뀌었습니다.
     </p>
     <blockquote class="q">
-      “폐혈관질환은 기저 폐질환의 결과이기만 한 것이 아니라 <b style="color:var(--text-primary)">독립적으로 발생하고 진행할 수 있다.</b>
+      “폐혈관질환은 기저 폐질환의 결과이기만 한 것이 아니라 <b style="color:var(--ink)">독립적으로 발생하고 진행할 수 있다.</b>
       일부 환자에서는 폐고혈압이 임상상을 지배한다.”
     </blockquote>
     <div class="note good">
       <b>“due to”를 버린 것이 별도의 “불균형” 딱지를 불필요하게 만들었습니다.</b>
       폐질환이 PH를 <i>일으킨다</i>는 인과 주장을 포기하면, PH가 폐질환을 앞지르는 환자는 예외가 아니라 <b>예상되는 경우</b>가 됩니다.
     </div>
-    <p style="font-size:13px;color:var(--text-secondary);margin:10px 0 0;">
+    <p style="font-size:15px;color:var(--mute);margin:10px 0 0;">
       그리고 질문 자체가 지침의 검사 트리거 목록에 들어가 있습니다 —
       <b>“호흡곤란이 폐질환의 범위로 예상되는 것보다 심할 때”</b> 폐고혈압 평가를 고려하라.
       2023년 Lancet 시리즈에 문장만 바뀌어 실려 있습니다.
@@ -732,7 +649,7 @@
   <div class="grid g2">
     <div class="card" style="margin-bottom:0">
       <h3>옛 표현 아래에 있는 방어 가능한 질문 다섯 개</h3>
-      <ol style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:20px;line-height:1.7;">
+      <ol style="font-size:15px;color:var(--mute);margin:0;padding-left:20px;line-height:1.7;">
         <li><b>PVR이 높은가?</b> 폐질환 &gt;5 WU / 좌심질환은 PAWP &gt;15에 PVR &gt;2</li>
         <li><b>폐기능이 상대적으로 보존됐는가?</b> FEV₁ &gt;60%, CT 파괴 최소, &lt;40갑년, &lt;55세</li>
         <li><b>운동이 순환 때문에 멈추는가, 환기 때문인가?</b> CPET</li>
@@ -751,7 +668,7 @@
 
   <div class="card">
     <h3>남은 숙제</h3>
-    <ul style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:20px;line-height:1.75;">
+    <ul style="font-size:15px;color:var(--mute);margin:0;padding-left:20px;line-height:1.75;">
       <li><b>PVR &gt;5 WU 컷오프 자체가 미검증</b>입니다 — Olsson 본인이 “추가 검증 필요”, COPD에서의 의의는 “불분명”이라고 씁니다.</li>
       <li><b>CPET 기반 정의</b>(순환 제한이 환기 제한에 선행)가 가장 좋은 조작적 정의일 수 있으나 <b>전향적으로 검증된 적이 없습니다.</b></li>
       <li><b>“경증 ILD”의 표준 정의가 없습니다</b> — 제안된 &lt;20% 섬유화 / FVC &gt;70%는 미검증 후보입니다.</li>
@@ -774,27 +691,11 @@
 
 </main>
 
+<script src="../assets/site.js"></script>
 <script>
 (function () {
   "use strict";
 
-  /* ---------- theme ---------- */
-  var btn = document.getElementById('themeToggle'), stored = null;
-  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
-  if (stored) document.documentElement.setAttribute('data-theme', stored);
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
-  btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ph-theme', next); } catch (e) {}
-    paint();
-  });
-  paint();
 
   /* ---------- tooltip ---------- */
   var tip = document.getElementById('tip');
@@ -862,10 +763,10 @@
   /* ---------- chart 2: forest ---------- */
   (function () {
     var rows = [
-      { g: 'Tampakakis 2015 (n=469)', m: 'DPG', hr: 1.14, lo: 0.98, hi: 1.34, p: 'p = 0.10', sig: false, c: 'var(--baseline)' },
+      { g: 'Tampakakis 2015 (n=469)', m: 'DPG', hr: 1.14, lo: 0.98, hi: 1.34, p: 'p = 0.10', sig: false, c: 'var(--field)' },
       { g: 'Tampakakis 2015 (n=469)', m: 'TPG', hr: 1.19, lo: 1.00, hi: 1.40, p: 'p = 0.046', sig: true, c: 'var(--series-4)' },
       { g: 'Tampakakis 2015 (n=469)', m: 'PVR', hr: 1.25, lo: 1.09, hi: 1.44, p: 'p = 0.002', sig: true, c: 'var(--series-1)' },
-      { g: 'Assad 2016 (n=2817)', m: 'DPG', hr: 1.14, lo: 0.96, hi: 1.35, p: 'p = 0.15', sig: false, c: 'var(--baseline)' },
+      { g: 'Assad 2016 (n=2817)', m: 'DPG', hr: 1.14, lo: 0.96, hi: 1.35, p: 'p = 0.15', sig: false, c: 'var(--field)' },
       { g: 'Assad 2016 (n=2817)', m: 'PVR >3 WU', hr: 1.35, lo: 1.18, hi: 1.55, p: 'p < 0.001', sig: true, c: 'var(--series-1)' }
     ];
     var svg = document.getElementById('cForest');
@@ -899,14 +800,14 @@
       svg.appendChild(el('line', { x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: r.c, 'stroke-width': 2 }));
       svg.appendChild(el('line', { x1: x(r.lo), x2: x(r.lo), y1: cy - 5, y2: cy + 5, stroke: r.c, 'stroke-width': 2 }));
       svg.appendChild(el('line', { x1: x(r.hi), x2: x(r.hi), y1: cy - 5, y2: cy + 5, stroke: r.c, 'stroke-width': 2 }));
-      var dot = el('circle', { cx: x(r.hr), cy: cy, r: 5.5, fill: r.c, stroke: 'var(--surface-1)', 'stroke-width': 2 });
+      var dot = el('circle', { cx: x(r.hr), cy: cy, r: 5.5, fill: r.c, stroke: 'var(--card)', 'stroke-width': 2 });
       hook(dot, '<b>' + r.m + ' — ' + r.g + '</b><span class="s">HR ' + r.hr.toFixed(2) +
         ' (95% CI ' + r.lo.toFixed(2) + '–' + r.hi.toFixed(2) + ')<br>' + r.p +
         (r.sig ? '' : ' · <b>비유의</b>') + '</span>');
       svg.appendChild(dot);
 
       var pl = el('text', { x: W - R + 12, y: cy + 4, 'class': r.sig ? 'lbp' : 'lbl' });
-      pl.textContent = r.p; if (!r.sig) pl.setAttribute('fill', 'var(--text-muted)');
+      pl.textContent = r.p; if (!r.sig) pl.setAttribute('fill', 'var(--mute)');
       svg.appendChild(pl);
     });
   })();
@@ -932,14 +833,14 @@
       var t = el('text', { x: L - 8, y: y(v) + 4, 'class': 'lblm', 'text-anchor': 'end' });
       t.textContent = v.toFixed(2); svg.appendChild(t);
     });
-    var rl = el('text', { x: W - R, y: y(1) - 6, 'class': 'lbp', 'text-anchor': 'end', fill: 'var(--text-muted)' });
+    var rl = el('text', { x: W - R, y: y(1) - 6, 'class': 'lbp', 'text-anchor': 'end', fill: 'var(--mute)' });
     rl.textContent = 'HR = 1'; svg.appendChild(rl);
 
     var path = '';
     d.forEach(function (r, i) {
       var cx = L + step * i + step / 2;
       path += (i ? 'L' : 'M') + cx + ' ' + y(r.hr) + ' ';
-      var c = r.hr >= 1 ? 'var(--baseline)' : 'var(--status-critical)';
+      var c = r.hr >= 1 ? 'var(--field)' : 'var(--status-critical)';
       svg.appendChild(el('line', { x1: cx, x2: cx, y1: y(r.lo), y2: y(r.hi), stroke: c, 'stroke-width': 2, opacity: .55 }));
       svg.appendChild(el('line', { x1: cx - 5, x2: cx + 5, y1: y(r.lo), y2: y(r.lo), stroke: c, 'stroke-width': 2, opacity: .55 }));
       svg.appendChild(el('line', { x1: cx - 5, x2: cx + 5, y1: y(r.hi), y2: y(r.hi), stroke: c, 'stroke-width': 2, opacity: .55 }));
@@ -950,7 +851,7 @@
     d.forEach(function (r, i) {
       var cx = L + step * i + step / 2;
       var c = r.hr >= 1 ? 'var(--series-2)' : 'var(--status-critical)';
-      var dot = el('circle', { cx: cx, cy: y(r.hr), r: 5.5, fill: c, stroke: 'var(--surface-1)', 'stroke-width': 2 });
+      var dot = el('circle', { cx: cx, cy: y(r.hr), r: 5.5, fill: c, stroke: 'var(--card)', 'stroke-width': 2 });
       hook(dot, '<b>DPG ' + r.k + ' mmHg</b><span class="s">HR ' + r.hr.toFixed(2) +
         ' (95% CI ' + r.lo.toFixed(2) + '–' + r.hi.toFixed(2) + ')<br>모두 비유의</span>');
       svg.appendChild(dot);
@@ -980,14 +881,14 @@
     bands.forEach(function (b, i) {
       var y = 42 + i * 70;
       var r0 = el('rect', { x: x0, y: y, width: bw, height: 54, rx: 8, 'class': 'out' });
-      r0.setAttribute('fill', 'var(--surface-1)'); r0.setAttribute('stroke', 'var(--baseline)'); r0.setAttribute('stroke-width', '1');
+      r0.setAttribute('fill', 'var(--card)'); r0.setAttribute('stroke', 'var(--field)'); r0.setAttribute('stroke-width', '1');
       svg.appendChild(r0);
       var t0 = el('text', { x: x0 + bw / 2, y: y + 32, 'class': 't1', 'text-anchor': 'middle' });
       t0.textContent = b.k; svg.appendChild(t0);
 
       [[b.ild, b.ic, colX], [b.copd, b.cc, colX + colW + gap]].forEach(function (c) {
-        var stroke = c[1] === 'ok' ? 'var(--series-1)' : 'var(--baseline)';
-        var r = el('rect', { x: c[2], y: y, width: colW, height: 54, rx: 8, fill: 'var(--surface-1)', stroke: stroke, 'stroke-width': c[1] === 'ok' ? 1.8 : 1 });
+        var stroke = c[1] === 'ok' ? 'var(--series-1)' : 'var(--field)';
+        var r = el('rect', { x: c[2], y: y, width: colW, height: 54, rx: 8, fill: 'var(--card)', stroke: stroke, 'stroke-width': c[1] === 'ok' ? 1.8 : 1 });
         svg.appendChild(r);
         var t = el('text', { x: c[2] + colW / 2, y: y + 32, 'class': c[1] === 'ok' ? 't1' : 't2', 'text-anchor': 'middle' });
         t.textContent = c[0];
@@ -1003,7 +904,7 @@
 
   /* ---------- tables ---------- */
   var G3 = [
-    ['<b>흡입 트레프로스티닐</b> — INCREASE<br><span style="color:var(--text-muted);font-size:12px">IPF ~50% · CTD-ILD ~25% · CPFE ~25%</span>', 'RHC', '<b class="ok">ILD-PH에서 양성</b> · 위약보정 Δ6MWD <b>+31 m</b>, BNP 개선, 임상악화 감소. 사후분석에서 <b>FVC 안정화</b>와 ILD 악화 감소.<br><b class="ok">최대 이득 조건 — 1일 4회 9흡입 이상 도달 <i>그리고</i> 기저 PVR ≥4 WU</b>'],
+    ['<b>흡입 트레프로스티닐</b> — INCREASE<br><span style="color:var(--mute);font-size:14px">IPF ~50% · CTD-ILD ~25% · CPFE ~25%</span>', 'RHC', '<b class="ok">ILD-PH에서 양성</b> · 위약보정 Δ6MWD <b>+31 m</b>, BNP 개선, 임상악화 감소. 사후분석에서 <b>FVC 안정화</b>와 ILD 악화 감소.<br><b class="ok">최대 이득 조건 — 1일 4회 9흡입 이상 도달 <i>그리고</i> 기저 PVR ≥4 WU</b>'],
     ['흡입 트레프로스티닐 — <b>PERFECT</b>', 'RHC', '<b class="bad">COPD-PH에서 조기 중단</b> · 중대 이상반응 17 vs 6, 사망 5 vs 1. <b class="bad">특히 DLCO &lt;25% 예측치인 환자에서</b>'],
     ['리오시구앗 — <b>RISE-IIP</b>', 'RHC (IIP, <b>CTD-ILD 제외</b>)', '<b class="bad">조기 중단</b> — 중대 이상반응과 치료군 사망 증가.<br>사후분석: <b class="bad">사망이 CPFE 환자, 그리고 섬유화 대비 폐기종이 많은 환자에 의해 주도</b>'],
     ['암브리센탄 — <b>ARTEMIS</b>', 'IPF', '<b class="bad">조기 중단</b> — 호흡기 입원과 질병 진행 증가. IPF-PH 하위군도 같은 해 신호'],

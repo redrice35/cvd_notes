@@ -1,0 +1,81 @@
+/* 폐고혈압 전용 컴포넌트 (DESIGN.md). ../assets/kit.css 다음에 읽습니다.
+   색은 kit 토큰과 아래 PH 토큰으로만 씁니다. 페이지에만 있는 규칙은 각 페이지의 <style>에 남깁니다. */
+
+/* PH tokens: chart categories and the heatmap ramp (validated dataviz order), the four
+   ESC/ERS risk strata as fills (always shown with their label), and an amber for caution text. */
+:root[data-field=ph]{
+ --series-1:light-dark(#2a78d6,#3987e5);--series-2:light-dark(#eb6834,#d95926);
+ --series-3:light-dark(#1baf7a,#199e70);--series-4:light-dark(#eda100,#c98500);--series-6:#008300;
+ --seq-100:#cde2fb;--seq-150:#b7d3f6;--seq-200:#9ec5f4;--seq-250:#86b6ef;--seq-300:#6da7ec;--seq-350:#5598e7;
+ --seq-400:#3987e5;--seq-450:#2a78d6;--seq-500:#256abf;--seq-550:#1c5cab;--seq-600:#184f95;--seq-650:#104281;--seq-700:#0d366b;
+ --status-good:#0ca30c;--status-warning:light-dark(#fab219,#e3a008);--status-serious:#ec835a;--status-critical:#d03b3b;
+ --status-ink:#ffffff;--status-warning-ink:#1b1416;--on-series:#ffffff;
+ --warn:light-dark(#8a5300,#f0b84a);--warnf:light-dark(#fdf1d8,#35270c)}
+
+/* section text */
+.sub{color:var(--mute);font-size:16px;margin:0 0 18px}
+main section>h3:first-child{margin-top:0}
+code{background:var(--panel);padding:1px 5px;border-radius:4px}
+
+/* cards, grids, stat tiles */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2vw,22px);margin-bottom:16px}
+.card>h3:first-child,.card>h4:first-child{margin-top:0}
+.card h3{font-size:18px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.grid+.card,.card+.grid{margin-top:16px}
+div.tile{padding:16px 18px}
+.tile .v{font:800 28px/1.15 var(--font-display);margin:2px 0 4px;font-variant-numeric:tabular-nums;word-break:keep-all}
+.tile .d{font-size:14px;color:var(--mute)}
+.tile .d b{color:var(--ink)}
+
+/* tables */
+.tblwrap{overflow-x:auto}
+.tblwrap>table{min-width:520px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:color-mix(in srgb,var(--line) 45%,transparent)}
+caption{caption-side:bottom;text-align:left;color:var(--mute);font-size:13.5px;padding-top:8px}
+
+/* notes: .note is the kit's left-rule note; the modifiers colour the rule */
+.note b{color:var(--ink)}
+.note.warn{background:none;border-radius:0;padding:8px 0 8px 14px;font-size:15px;border-left-color:var(--status-warning)}
+.note.crit{border-left-color:var(--red)}
+.note.good{border-left-color:var(--ok)}
+blockquote.q{font-weight:400;margin:14px 0;padding:10px 16px;border-left:4px solid var(--series-1);background:color-mix(in srgb,var(--series-1) 6%,transparent);font-size:15px;color:var(--mute);border-radius:0 10px 10px 0}
+blockquote.q b{color:var(--ink)}
+blockquote.q.o{border-left-color:var(--series-2);background:color-mix(in srgb,var(--series-2) 6%,transparent)}
+
+/* charts: wrappers, legends, tooltips, heatmap cells */
+.chart-wrap{position:relative}
+.chartwrap,.fc-wrap,.algo{overflow-x:auto}
+svg.viz{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 0 10px}
+.tt{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;box-shadow:var(--shadow-card);opacity:0;transition:opacity .08s;z-index:10;white-space:nowrap}
+.tt b{display:block;margin-bottom:3px}
+.tt .r{color:var(--mute)}
+.tt .r span{color:var(--ink);font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .1s;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;color:var(--ink);box-shadow:var(--shadow-card);max-width:280px}
+#tip b{display:block;margin-bottom:2px}
+#tip .s{color:var(--mute);font-size:13.5px}
+td.cell{text-align:center;font-variant-numeric:tabular-nums;font-size:14px;border-radius:3px;border:2px solid var(--card);cursor:default}
+td.cell.na{color:var(--mute)}
+
+/* timeline */
+ol.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+ol.tl li{position:relative;padding:0 0 16px 14px}
+ol.tl li::before{content:"";position:absolute;left:-21px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--series-1);box-shadow:0 0 0 2px var(--card)}
+ol.tl li.alt::before{background:var(--series-2)}
+ol.tl .yr{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+ol.tl .ti{font-size:16px;font-weight:700}
+ol.tl .de{font-size:15px;color:var(--mute)}
+
+/* source lists and tags */
+ul.files{list-style:none;margin:0;padding:0;font-size:15px}
+ul.files li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--mute);white-space:nowrap}
+details.tbl summary{font-size:15px;color:var(--mute)}
+
+/* hero badge (WSPH: not a guideline) */
+.hero .badge{display:inline-block;font:700 15px/1.3 var(--font-body);padding:3px 10px;border-radius:6px;background:var(--warnf);color:var(--warn);vertical-align:.4em;margin-left:10px;white-space:nowrap}

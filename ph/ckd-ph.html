@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>신장질환과 폐고혈압</title>
+<meta name="description" content="만성콩팥병·투석 환자의 폐고혈압. 좌심·우심 심신증후군, 동정맥루, 투석 중 초여과에 따라 압력과 흐름이 바뀌는 순환도와 혈역학 분류기. 투석 환자의 심초음파 시점, 예후, 동정맥루 결찰, 투석 처방, 신장이식, CKD에서의 PAH 약물 용량.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -104,16 +105,32 @@ footer{border-top:1px solid var(--line)}
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>
 .sitebar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;font:14px/1.4 "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif}
-.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px}
+.sitebar .home{text-decoration:none;color:var(--mute);white-space:nowrap;font-size:13px;font-weight:400}
 .sitebar .home:hover{color:var(--ink)}
 .sitebar .ttl{font-size:15px;font-weight:700;white-space:nowrap}
-.sitebar #themeToggle{margin-left:auto;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+.sitebar .sitetabs{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.sitebar .sitetabs a{text-decoration:none;color:var(--mute);font-size:13px;font-weight:400;padding:7px 9px;border-radius:6px}
+.sitebar .sitetabs a:hover{background:var(--panel);color:var(--ink)}
+.sitebar .sitetabs a[aria-current=page]{color:var(--ink);font-weight:700;background:var(--panel)}
+.sitebar #themeToggle{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;font:12px "Source Sans 3","Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;cursor:pointer;min-height:32px}
+@media(max-width:700px){.sitebar{position:static}.sitebar .sitetabs{order:3;flex:1 0 100%;margin-left:0}.sitebar #themeToggle{margin-left:auto}}
 </style>
 </head>
 <body>
 <header class="sitebar">
-  <a class="home" href="index.html">← 목차</a>
-  <span class="ttl">폐고혈압 노트</span>
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">폐고혈압</span>
+  <nav class="sitetabs" aria-label="폐고혈압 페이지">
+    <a href="index.html">개요</a>
+    <a href="pah-policy.html">PAH 치료</a>
+    <a href="korea.html">한국 급여</a>
+    <a href="transplantation.html">폐이식</a>
+    <a href="wsph2024.html">WSPH 2024</a>
+    <a href="out-of-proportion.html">Out-of-proportion</a>
+    <a href="ckd-ph.html" aria-current="page">신장질환</a>
+    <a href="sotatercept.html">Sotatercept</a>
+    <a href="riociguat.html">Riociguat</a>
+  </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
 
@@ -560,25 +577,6 @@ bars('sonar',[['Atrasentan',36.6,'','36.6%'],['위약',32.3,'c','32.3%']],40);
 document.querySelector('#sil').insertAdjacentHTML('beforeend','<p class="small" style="margin:0">단위 ml/min/1.73 m².</p>');
 }
 </script>
-<script>
-(function () {
-  var btn = document.getElementById('themeToggle'), stored = null;
-  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
-  if (stored) document.documentElement.setAttribute('data-theme', stored);
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
-  btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ph-theme', next); } catch (e) {}
-    paint();
-  });
-  paint();
-})();
-</script>
+<script src="../assets/site.js"></script>
 </body>
 </html>

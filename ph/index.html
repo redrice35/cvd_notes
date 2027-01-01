@@ -1,180 +1,127 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="ph">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>폐고혈압 노트 — Pulmonary Hypertension Notes</title>
-<meta name="description" content="폐고혈압(PAH·CTEPH) 관련 논문 요약 및 인터랙티브 참고자료">
-<style>
-  :root {
-    color-scheme: light;
-    --surface-1:#fcfcfb; --plane:#f9f9f7;
-    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
-    --grid:#e1e0d9; --border:rgba(11,11,11,0.10);
-    --series-1:#2a78d6; --series-2:#eb6834;
-    --status-warning:#fab219;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --surface-1:#1a1a19; --plane:#0d0d0d;
-      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-      --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
-      --series-1:#3987e5; --series-2:#d95926;
-    --status-warning:#e3a008;
-      --status-warning:#e3a008;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --surface-1:#1a1a19; --plane:#0d0d0d;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-    --grid:#2c2c2a; --border:rgba(255,255,255,0.10);
-    --series-1:#3987e5; --series-2:#d95926;
-  }
-  * { box-sizing:border-box; }
-  html, body { margin:0; padding:0; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-    background:var(--plane); color:var(--text-primary); line-height:1.6;
-  }
-  header.top {
-    background:var(--surface-1); border-bottom:1px solid var(--border);
-    padding:10px 20px; display:flex; align-items:center; gap:16px;
-  }
-  header.top h1 { font-size:15px; margin:0; font-weight:600; }
-  #themeToggle { margin-left:auto; border:1px solid var(--border); background:var(--surface-1);
-    color:var(--text-primary); border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
-  main { max-width:820px; margin:0 auto; padding:40px 20px 80px; }
-  h2 { font-size:26px; margin:0 0 6px; letter-spacing:-0.02em; }
-  .lede { color:var(--text-secondary); font-size:14.5px; margin:0 0 32px; }
-  .cards { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
-  a.card {
-    display:block; text-decoration:none; color:inherit;
-    background:var(--surface-1); border:1px solid var(--border); border-radius:10px;
-    padding:18px 20px; transition:border-color .12s, transform .12s;
-  }
-  a.card:hover { border-color:var(--series-1); transform:translateY(-1px); }
-  a.card .k { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
-  a.card h3 { font-size:17px; margin:4px 0 6px; }
-  a.card p { font-size:13.5px; color:var(--text-secondary); margin:0 0 10px; }
-  a.card .meta { font-size:12px; color:var(--text-muted); }
-  .note { font-size:12.5px; color:var(--text-secondary); border-left:3px solid var(--grid);
-          padding:8px 0 8px 14px; margin:34px 0 0; }
-  footer { color:var(--text-muted); font-size:12px; border-top:1px solid var(--border);
-           margin-top:34px; padding-top:14px; }
-</style>
+<meta name="description" content="폐동맥고혈압(PAH)과 만성혈전색전성 폐고혈압(CTEPH): 2022 ESC/ERS 치료 방침, 한국 급여기준, 폐이식, 7th WSPH 2024, 개념 정리, 약물 근거 요약.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="top">
-  <a href="../index.html" style="font-size:13px;text-decoration:none;color:var(--text-secondary)">← CVD 노트</a>
-  <h1>폐고혈압 노트</h1>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">폐고혈압</span>
+  <nav class="sitetabs" aria-label="폐고혈압 페이지">
+    <a href="index.html" aria-current="page">개요</a>
+    <a href="pah-policy.html">PAH 치료</a>
+    <a href="korea.html">한국 급여</a>
+    <a href="transplantation.html">폐이식</a>
+    <a href="wsph2024.html">WSPH 2024</a>
+    <a href="out-of-proportion.html">Out-of-proportion</a>
+    <a href="ckd-ph.html">신장질환</a>
+    <a href="sotatercept.html">Sotatercept</a>
+    <a href="riociguat.html">Riociguat</a>
+  </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">폐고혈압 · 개요</div>
+  <h1>Pulmonary Hypertension</h1>
+  <p class="lead">폐동맥고혈압(PAH)과 만성혈전색전성 폐고혈압(CTEPH) 관련 논문을 정리한 인터랙티브 참고자료입니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#pages">페이지</a><a href="#read">읽기 전에</a></nav>
 
 <main>
-  <h2>Pulmonary Hypertension Notes</h2>
-  <p class="lede">폐동맥고혈압(PAH)과 만성혈전색전성 폐고혈압(CTEPH) 관련 논문을 정리한 인터랙티브 참고자료입니다.</p>
 
-  <div class="cards">
-    <a class="card" href="pah-policy.html">
+  <section id="pages">
+    <h2>페이지</h2>
+    <div class="cards two">
+    <a class="tile" href="pah-policy.html">
       <div class="k">치료 방침</div>
       <h3>PAH 치료 방침</h3>
       <p>2022 ESC/ERS 지침 기반. 4단계 위험도 계산기, 치료 알고리즘, 약물 계열 비교, sotatercept 임상 근거, 안전성 히트맵.</p>
       <div class="meta">위험도 평가 · 치료 알고리즘 · Sotatercept</div>
     </a>
 
-    <a class="card" href="korea.html">
+    <a class="tile" href="korea.html">
       <div class="k">국내 제도</div>
       <h3>한국 급여기준</h3>
       <p>보건복지부 고시 제2026-69호 정리. 순차적 병용투여 구조 흐름도, 임상 반응 판단 지표 9개, 약제별 허가·급여·기능분류 인정 범위, 국제 표준과의 거리.</p>
       <div class="meta">고시 원문 · 교체투여 · 등재 대기</div>
     </a>
 
-    <a class="card" href="transplantation.html">
+    <a class="tile" href="transplantation.html">
       <div class="k">이식</div>
       <h3>폐고혈압에서의 폐이식</h3>
       <p>의뢰·등재 기준, 양측 폐이식 대 심폐이식, ECMO 브리징과 수술전후 관리, 이식 후 성적. <b>무작위 근거가 없는 분야</b>라 근거 층위를 구분해 정리했습니다.</p>
       <div class="meta">ESC/ERS · WSPH · PVRI Delphi · 레지스트리</div>
     </a>
 
-    <a class="card" href="wsph2024.html">
+    <a class="tile" href="wsph2024.html">
       <div class="k">차기 지침 전망</div>
       <h3>7th WSPH 2024</h3>
       <p>Barcelona 2024 프로시딩 12편. 2022 지침과의 차이, 4제 요법·early PH·확장된 치료 목표, 개발 중인 약제. <b>지침이 아닌 전문가 합의</b>로 읽어야 합니다.</p>
       <div class="meta">2027 개정 예고 · 신약 파이프라인</div>
     </a>
 
-    <a class="card" href="out-of-proportion.html">
+    <a class="tile" href="out-of-proportion.html">
       <div class="k">개념 · 용어사</div>
       <h3>Out-of-Proportion PH</h3>
       <p>“기저질환이 설명하는 것보다 심한 폐고혈압”. Group 2와 Group 3에서 서로 다른 두 계보, 각각의 치료 성적, DPG의 흥망, 그리고 현재 쓰이는 후계 용어.</p>
       <div class="meta">TPG · DPG · PVR · 치료 성적</div>
     </a>
 
-    <a class="card" href="ckd-ph.html">
+    <a class="tile" href="ckd-ph.html">
       <div class="k">개념 · 인터랙티브</div>
       <h3>신장질환과 폐고혈압</h3>
       <p>만성콩팥병·투석 환자의 폐고혈압. 좌심·우심 심신증후군, 동정맥루, 투석 중 초여과에 따라 압력과 흐름이 바뀌는 순환도와 혈역학 분류기. 투석 환자의 심초음파 시점, 예후, 동정맥루 결찰, 투석 처방, 신장이식, CKD에서의 PAH 약물 용량.</p>
       <div class="meta">신장내과 종설 3편 · 심신증후군 · 투석</div>
     </a>
 
-    <a class="card" href="sotatercept.html">
+    <a class="tile" href="sotatercept.html">
       <div class="k">약물 근거 요약</div>
       <h3>Sotatercept (Winrevair)</h3>
       <p>논문 6편 정리. 사망·임상악화 위험비 forest plot, 중증도별 환자군 비교, 표적 관련 이상반응 히트맵, SOTERIA 장기 데이터.</p>
       <div class="meta">PULSAR · STELLAR · ZENITH · HYPERION · SOTERIA</div>
     </a>
 
-    <a class="card" href="riociguat.html">
+    <a class="tile" href="riociguat.html">
       <div class="k">약물 근거 요약</div>
       <h3>Riociguat (Adempas)</h3>
       <p>논문 11편 정리. 6분 보행거리 치료효과 비교, 코호트별 생존곡선, PDE5i 전환 근거, 이상반응 히트맵, 객혈 노출보정 발생률.</p>
       <div class="meta">PATENT · CHEST · REPLACE · EXPERT</div>
     </a>
-  </div>
+    </div>
+  </section>
 
-  <div class="note" style="border-left-color:var(--status-warning)">
-    <b>국내에서 실제로 쓸 수 있는가는 별개의 문제입니다</b> — 아래 약물들의 국내 허가·급여 상태와 기능분류별 인정 범위는
-    <a href="korea.html">한국 급여기준</a> 페이지에서 확인하세요. 소타터셉트는 2025년 허가됐으나 아직 비급여입니다.
-  </div>
+  <section id="read">
+    <h2>읽기 전에</h2>
+    <div class="note" style="border-left-color:var(--status-warning)">
+      <b>국내에서 실제로 쓸 수 있는가는 별개의 문제입니다</b> — 약물들의 국내 허가·급여 상태와 기능분류별 인정 범위는
+      <a href="korea.html">한국 급여기준</a> 페이지에서 확인하세요. 소타터셉트는 2025년 허가됐으나 아직 비급여입니다.
+    </div>
+    <div class="note" style="border-left-color:var(--series-1)">
+      <b>두 약물의 위치 차이</b> — sotatercept은 기존 배경치료 <b>위에 추가</b>하는 약물이고(작용 축이 다름),
+      riociguat은 NO 경로 <b>안에서</b> PDE5 억제제와 교체하는 약물입니다(병용 금기). 적응증도 각각 PAH 단독, PAH+CTEPH로 다릅니다.
+    </div>
+    <div class="note">
+      <b>면책</b> — 공개된 논문을 요약·정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다.
+      임상 판단은 원문과 최신 진료지침을 직접 확인하십시오. 각 페이지의 수치는 원문에서 추출했으며,
+      원문 간 불일치가 있는 항목은 페이지 안에 표시해 두었습니다.
+    </div>
+  </section>
 
-  <div class="note" style="border-left-color:var(--series-1)">
-    <b>두 약물의 위치 차이</b> — sotatercept은 기존 배경치료 <b>위에 추가</b>하는 약물이고(작용 축이 다름),
-    riociguat은 NO 경로 <b>안에서</b> PDE5 억제제와 교체하는 약물입니다(병용 금기). 적응증도 각각 PAH 단독, PAH+CTEPH로 다릅니다.
-  </div>
-
-  <div class="note">
-    <b>면책</b> — 공개된 논문을 요약·정리한 학습용 자료이며 진료 지침이나 의학적 조언이 아닙니다.
-    임상 판단은 원문과 최신 진료지침을 직접 확인하십시오. 각 페이지의 수치는 원문에서 추출했으며,
-    원문 간 불일치가 있는 항목은 페이지 안에 표시해 두었습니다.
-  </div>
-
-  <footer>최종 업데이트 2026-09-13 · 7개 페이지</footer>
+  <footer>최종 업데이트 2027-01-01 · 8개 페이지</footer>
 </main>
 
-<script>
-(function () {
-  var btn = document.getElementById('themeToggle');
-  var stored = null;
-  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
-  if (stored) document.documentElement.setAttribute('data-theme', stored);
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
-  btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ph-theme', next); } catch (e) {}
-    paint();
-  });
-  paint();
-})();
-</script>
+<script src="../assets/site.js"></script>
 </body>
 </html>

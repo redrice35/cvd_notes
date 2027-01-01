@@ -1,143 +1,63 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="ph">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>폐고혈압에서의 폐이식 — 현재까지의 근거</title>
 <meta name="description" content="PH/PAH에서 폐·심폐이식: 의뢰와 등재, 양측 폐이식 대 심폐이식, ECMO 브리징과 수술전후 관리, 이식 후 성적. 근거 층위를 구분해 정리.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root, .viz-root {
-    color-scheme: light;
-    --surface-1:#fcfcfb; --plane:#f9f9f7;
-    --text-primary:#0b0b0b; --text-secondary:#52514e; --text-muted:#898781;
-    --grid:#e1e0d9; --baseline:#c3c2b7; --border:rgba(11,11,11,0.10);
-    --series-1:#2a78d6; --series-2:#eb6834; --series-3:#1baf7a; --series-4:#eda100;
-    --status-good:#0ca30c; --status-warning:#fab219; --status-serious:#ec835a; --status-critical:#d03b3b;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:where(:not([data-theme="light"])) {
-      color-scheme: dark;
-      --surface-1:#1a1a19; --plane:#0d0d0d;
-      --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-      --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-      --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-    }
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --surface-1:#1a1a19; --plane:#0d0d0d;
-    --text-primary:#ffffff; --text-secondary:#c3c2b7; --text-muted:#898781;
-    --grid:#2c2c2a; --baseline:#383835; --border:rgba(255,255,255,0.10);
-    --series-1:#3987e5; --series-2:#d95926; --series-3:#199e70; --series-4:#c98500;
-  }
-  * { box-sizing:border-box; }
-  html, body { margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
-         background:var(--plane); color:var(--text-primary); line-height:1.55; }
-  a { color:var(--series-1); }
-
-  header.top { position:sticky; top:0; z-index:20; background:var(--surface-1);
-    border-bottom:1px solid var(--border); padding:10px 20px;
-    display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
-  header.top h1 { font-size:15px; margin:0; font-weight:600; white-space:nowrap; }
-  header.top .home { font-size:13px; text-decoration:none; color:var(--text-secondary); white-space:nowrap; }
-  header.top .home:hover { color:var(--text-primary); }
-  nav.tabs { display:flex; gap:2px; flex-wrap:wrap; margin-left:auto; }
-  nav.tabs a { text-decoration:none; color:var(--text-secondary); font-size:12.5px; padding:6px 8px; border-radius:6px; }
-  nav.tabs a:hover { background:var(--grid); color:var(--text-primary); }
-  #themeToggle { border:1px solid var(--border); background:var(--surface-1); color:var(--text-primary);
-    border-radius:6px; padding:6px 10px; font-size:12px; cursor:pointer; }
-
-  main { max-width:1080px; margin:0 auto; padding:24px 20px 80px; }
-  section { margin-bottom:40px; scroll-margin-top:64px; }
-  h2 { font-size:20px; margin:0 0 4px; letter-spacing:-0.01em; }
-  h3 { font-size:14px; margin:0 0 10px; font-weight:600; }
-  .sub { color:var(--text-secondary); font-size:13px; margin:0 0 14px; }
-
-  .card { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin-bottom:14px; }
-  .card > h3:first-child { margin-top:0; }
-  .grid { display:grid; gap:12px; }
-  .g3 { grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
-  .g2 { grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); }
-
-  .tile { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
-  .tile .k { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
-  .tile .v { font-size:25px; font-weight:650; letter-spacing:-0.02em; margin:2px 0; font-variant-numeric:tabular-nums; }
-  .tile .d { font-size:12px; color:var(--text-secondary); }
-
-  .tblwrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:13px; min-width:520px; }
-  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--grid); vertical-align:top; }
-  th { font-weight:600; color:var(--text-secondary); font-size:12px; white-space:nowrap; }
-  td.c, th.c { text-align:center; font-variant-numeric:tabular-nums; white-space:nowrap; }
-  tbody tr:hover { background:var(--grid); }
-  caption { caption-side:bottom; text-align:left; color:var(--text-muted); font-size:11.5px; padding-top:8px; }
-  .ok  { color:var(--status-good); font-weight:600; }
-  .no  { color:var(--status-critical); font-weight:600; }
-  .mid { color:var(--status-warning); font-weight:600; }
-
-  .lv { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.03em; padding:2px 7px; border-radius:20px; white-space:nowrap; }
-  .lv.g  { background:color-mix(in srgb, var(--status-good) 18%, transparent); color:var(--status-good); }
-  .lv.c  { background:color-mix(in srgb, var(--series-1) 18%, transparent); color:var(--series-1); }
-  .lv.d  { background:color-mix(in srgb, var(--status-warning) 20%, transparent); color:var(--status-warning); }
-  .lv.o  { background:color-mix(in srgb, var(--text-muted) 22%, transparent); color:var(--text-secondary); }
-
-  .note { font-size:12.5px; color:var(--text-secondary); border-left:3px solid var(--baseline); padding:6px 0 6px 12px; margin:10px 0; }
-  .warn { border-left-color:var(--status-warning); }
-  .crit { border-left-color:var(--status-critical); }
-  .good { border-left-color:var(--status-good); }
-  .note b { color:var(--text-primary); }
-  blockquote.q { margin:12px 0; padding:10px 14px; border-left:3px solid var(--series-1);
-    background:color-mix(in srgb, var(--series-1) 5%, transparent); font-size:13px; color:var(--text-secondary); border-radius:0 6px 6px 0; }
-  blockquote.q b { color:var(--text-primary); }
-
-  .chartwrap { overflow-x:auto; }
+  .ok  { color:var(--ok); font-weight:700; }
+  .no  { color:var(--red); font-weight:700; }
+  .mid { color:var(--warn); font-weight:700; }
+  .lv { display:inline-block; font-size:12.5px; font-weight:700; padding:2px 8px; border-radius:20px; white-space:nowrap; }
+  .lv.g { background:var(--okf); color:var(--ok); }
+  .lv.c { background:color-mix(in srgb, var(--series-1) 16%, transparent); color:var(--series-1); }
+  .lv.d { background:var(--warnf); color:var(--warn); }
+  .lv.o { background:var(--panel); color:var(--mute); }
   svg.chart, svg.flow { width:100%; min-width:640px; height:auto; display:block; font-family:inherit; }
-  .lbl { fill:var(--text-secondary); font-size:11px; }
-  .lblm { fill:var(--text-muted); font-size:10.5px; }
-  .lbp { fill:var(--text-primary); font-size:11.5px; font-weight:600; }
-  .gl { stroke:var(--grid); stroke-width:1; }
-  .ax { stroke:var(--baseline); stroke-width:1; }
-  .t1 { fill:var(--text-primary); font-size:12.5px; font-weight:600; }
-  .t2 { fill:var(--text-secondary); font-size:11px; }
-  .ed { stroke:var(--baseline); stroke-width:1.5; fill:none; }
-
-  ol.tl { list-style:none; margin:0; padding:0 0 0 20px; border-left:2px solid var(--grid); }
-  ol.tl li { position:relative; padding:0 0 13px 12px; }
-  ol.tl li::before { content:""; position:absolute; left:-19px; top:5px; width:8px; height:8px; border-radius:50%;
-                     background:var(--series-1); box-shadow:0 0 0 2px var(--surface-1); }
+  .lbl { fill:var(--mute); font-size:11px; }
+  .lblm { fill:var(--mute); font-size:10.5px; }
+  .lbp { fill:var(--ink); font-size:11.5px; font-weight:600; }
+  .gl { stroke:var(--line); stroke-width:1; }
+  .ax { stroke:var(--field); stroke-width:1; }
+  .t1 { fill:var(--ink); font-size:12.5px; font-weight:600; }
+  .t2 { fill:var(--mute); font-size:11px; }
+  .ed { stroke:var(--field); stroke-width:1.5; fill:none; }
   ol.tl li.hot::before { background:var(--status-critical); }
-  ol.tl .yr { font-size:11.5px; color:var(--text-muted); }
-  ol.tl .ti { font-size:13px; font-weight:600; }
-  ol.tl .de { font-size:12.5px; color:var(--text-secondary); }
-
-  #tip { position:fixed; pointer-events:none; opacity:0; transition:opacity .1s; z-index:50;
-    background:var(--surface-1); border:1px solid var(--border); border-radius:7px; padding:7px 10px;
-    font-size:12px; color:var(--text-primary); box-shadow:0 4px 14px rgba(0,0,0,.13); max-width:250px; }
-  #tip b { display:block; margin-bottom:2px; }
-  #tip .s { color:var(--text-secondary); font-size:11.5px; }
-
-  footer { color:var(--text-muted); font-size:12px; border-top:1px solid var(--border); padding-top:14px; }
 </style>
 </head>
 <body data-palette="#2a78d6,#eb6834,#1baf7a,#eda100">
 
-<header class="top">
-  <a class="home" href="index.html">← 목차</a>
-  <h1>폐고혈압에서의 폐이식</h1>
-  <nav class="tabs">
-    <a href="#evidence">근거 층위</a>
-    <a href="#when">언제</a>
-    <a href="#who">누구를</a>
-    <a href="#which">어떤 수술</a>
-    <a href="#periop">수술전후</a>
-    <a href="#outcome">성적</a>
-    <a href="#access">접근성</a>
-    <a href="#gaps">미해결</a>
+<header class="sitebar">
+  <a class="home" href="../index.html">← CVD 노트</a>
+  <span class="ttl">폐고혈압</span>
+  <nav class="sitetabs" aria-label="폐고혈압 페이지">
+    <a href="index.html">개요</a>
+    <a href="pah-policy.html">PAH 치료</a>
+    <a href="korea.html">한국 급여</a>
+    <a href="transplantation.html" aria-current="page">폐이식</a>
+    <a href="wsph2024.html">WSPH 2024</a>
+    <a href="out-of-proportion.html">Out-of-proportion</a>
+    <a href="ckd-ph.html">신장질환</a>
+    <a href="sotatercept.html">Sotatercept</a>
+    <a href="riociguat.html">Riociguat</a>
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">폐고혈압 · 이식</div>
+  <h1>폐고혈압에서의 폐이식</h1>
+  <p class="lead">의뢰·등재 기준, 양측 폐이식 대 심폐이식, ECMO 브리징과 수술전후 관리, 이식 후 성적. <b>무작위 근거가 없는 분야</b>라 근거 층위를 구분해 정리했습니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#evidence">근거 층위</a><a href="#when">언제</a><a href="#who">누구를</a><a href="#which">어떤 수술</a><a href="#periop">수술전후</a><a href="#outcome">성적</a><a href="#access">접근성</a><a href="#gaps">미해결</a></nav>
 
 <div id="tip"></div>
 
@@ -186,7 +106,7 @@
   <div class="grid g3">
     <div class="card" style="margin-bottom:0">
       <h3><span class="lv d">Delphi</span> 대화 시작</h3>
-      <ul style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:18px;line-height:1.75;">
+      <ul style="font-size:15px;color:var(--mute);margin:0;padding-left:18px;line-height:1.75;">
         <li><b>진단 시 또는 직후</b> — ESC/ERS 3단계 또는 REVEAL 2.0으로 <b>고위험</b></li>
         <li><b>진단 시점</b> — <b>PVOD/PCH</b> 의심·확진</li>
         <li><b>추적 중</b> — 적절한 치료에도 <b>중등도-고위험</b>일 때</li>
@@ -197,8 +117,8 @@
     </div>
     <div class="card" style="margin-bottom:0">
       <h3><span class="lv g">지침</span> + <span class="lv d">Delphi</span> 의뢰</h3>
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><b>2022 ESC/ERS</b> — 중등도-고위험 또는 고위험, 또는 <b>REVEAL &gt;7</b> (Class I, Level C)</p>
-      <ul style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:18px;line-height:1.75;">
+      <p style="font-size:14px;color:var(--mute);margin:0 0 6px;"><b>2022 ESC/ERS</b> — 중등도-고위험 또는 고위험, 또는 <b>REVEAL &gt;7</b> (Class I, Level C)</p>
+      <ul style="font-size:15px;color:var(--mute);margin:0;padding-left:18px;line-height:1.75;">
         <li>Delphi가 더한 구체 기준 — <b>REVEAL 2.0 ≥8</b> · <b>WHO FC III–IV 지속</b></li>
         <li>우심실 기능이상·확장 · 질병 진행 · PAH 입원 · 객혈</li>
         <li><b>심낭삼출</b> · <b>심계수 &lt;2 L/min/m²</b> · 신·간 기능이상</li>
@@ -207,8 +127,8 @@
     </div>
     <div class="card" style="margin-bottom:0">
       <h3><span class="lv g">지침</span> + <span class="lv d">Delphi</span> 등재</h3>
-      <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 6px;"><b>2022 ESC/ERS</b> — 고위험 또는 <b>REVEAL ≥10</b>, 비경구 프로스타사이클린 포함 최적 치료에도 (Class I, Level C)</p>
-      <ul style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:18px;line-height:1.75;">
+      <p style="font-size:14px;color:var(--mute);margin:0 0 6px;"><b>2022 ESC/ERS</b> — 고위험 또는 <b>REVEAL ≥10</b>, 비경구 프로스타사이클린 포함 최적 치료에도 (Class I, Level C)</p>
+      <ul style="font-size:15px;color:var(--mute);margin:0;padding-left:18px;line-height:1.75;">
         <li>Delphi — 4단계 <b>중등도-고위험</b> 또는 <b>REVEAL 2.0 ≥9</b></li>
         <li>중증 우심실 확장·기능이상</li>
         <li>진행 중이나 <b>말기는 아닌</b> 신·간 기능이상</li>
@@ -367,9 +287,9 @@
     <h3>현대 술기에서의 조기 성적 — 단일기관 시리즈</h3>
     <p class="sub" style="margin-bottom:10px">멜버른, 2006–2019, PAH 폐이식 <b>50명 연속</b></p>
     <div class="grid g3">
-      <div class="tile"><div class="k">12개월 생존</div><div class="v ok" style="color:var(--status-good)">96%</div><div class="d">48/50</div></div>
+      <div class="tile"><div class="k">12개월 생존</div><div class="v ok" style="color:var(--ok)">96%</div><div class="d">48/50</div></div>
       <div class="tile"><div class="k">ECMO 사용</div><div class="v">52%</div><div class="d">26명 · <b>예방적 VA-ECMO가 기간 중 증가</b></div></div>
-      <div class="tile"><div class="k">술후 좌심실 기능이상</div><div class="v mid" style="color:var(--status-warning)">42%</div><div class="d">21명 · <b>12개월 생존에 차이 없음</b></div></div>
+      <div class="tile"><div class="k">술후 좌심실 기능이상</div><div class="v mid" style="color:var(--warn)">42%</div><div class="d">21명 · <b>12개월 생존에 차이 없음</b></div></div>
     </div>
     <div class="note good">
       <b>★ 이것이 권고의 근거입니다.</b> 거의 절반에서 술후 좌심실 기능이상이 생겼지만 <b>12개월 생존과 좌심실 기능 모두 차이가 없었습니다.</b>
@@ -455,7 +375,7 @@
   <div class="grid g2">
     <div class="card" style="margin-bottom:0">
       <h3>합의조차 이루지 못한 항목</h3>
-      <ul style="font-size:13px;color:var(--text-secondary);margin:0;padding-left:18px;line-height:1.8;">
+      <ul style="font-size:15px;color:var(--mute);margin:0;padding-left:18px;line-height:1.8;">
         <li><b>선제적 술후 VA-ECMO</b>의 일상적 사용</li>
         <li><b>술후 흡입 산화질소</b>, 기계환기·진정 기간, 발관 전략</li>
         <li>성인에서의 <b>Potts 단락</b></li>
@@ -489,25 +409,10 @@
 
 </main>
 
+<script src="../assets/site.js"></script>
 <script>
 (function () {
   "use strict";
-  var btn = document.getElementById('themeToggle'), stored = null;
-  try { stored = localStorage.getItem('ph-theme'); } catch (e) {}
-  if (stored) document.documentElement.setAttribute('data-theme', stored);
-  function isDark() {
-    var t = document.documentElement.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function paint() { btn.textContent = isDark() ? '☀️ 라이트모드' : '🌙 다크모드'; }
-  btn.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('ph-theme', next); } catch (e) {}
-    paint();
-  });
-  paint();
 
   var tip = document.getElementById('tip');
   function showTip(e, html) {
@@ -559,7 +464,7 @@
   (function () {
     var svg = document.getElementById('cTree');
     function box(x, y, w, h, stroke, fill) {
-      return el('rect', { x: x, y: y, width: w, height: h, rx: 8, fill: fill || 'var(--surface-1)', stroke: stroke, 'stroke-width': 1.8 });
+      return el('rect', { x: x, y: y, width: w, height: h, rx: 8, fill: fill || 'var(--card)', stroke: stroke, 'stroke-width': 1.8 });
     }
     function txt(x, y, s, cls, fill, anchor) {
       var t = el('text', { x: x, y: y, 'class': cls, 'text-anchor': anchor || 'middle' });
@@ -570,11 +475,11 @@
     svg.appendChild(txt(110, 122, 'PH로 이식이 필요한 환자', 't1'));
     svg.appendChild(txt(110, 140, '우심실 기능이상 정도와 무관', 't2'));
 
-    svg.appendChild(box(300, 22, 250, 52, 'var(--status-good)', 'color-mix(in srgb, var(--status-good) 8%, var(--surface-1))'));
+    svg.appendChild(box(300, 22, 250, 52, 'var(--status-good)', 'color-mix(in srgb, var(--status-good) 8%, var(--card))'));
     svg.appendChild(txt(425, 44, '양측 폐이식', 't1', 'var(--status-good)'));
     svg.appendChild(txt(425, 62, '기본 선택 — 대부분의 환자', 't2'));
 
-    svg.appendChild(box(300, 178, 250, 52, 'var(--status-warning)', 'color-mix(in srgb, var(--status-warning) 8%, var(--surface-1))'));
+    svg.appendChild(box(300, 178, 250, 52, 'var(--status-warning)', 'color-mix(in srgb, var(--status-warning) 8%, var(--card))'));
     svg.appendChild(txt(425, 200, '심폐이식', 't1', 'var(--status-warning)'));
     svg.appendChild(txt(425, 218, '아래 세 조건에 한정', 't2'));
 
