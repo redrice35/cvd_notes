@@ -435,7 +435,7 @@
 
   /* ---------------- line chart: survival ---------------- */
   var surv = [
-    { name:'CHEST-2 (CTEPH, n=237)',    slot:1, pts:[[0,100],[12,97],[24,93]] },
+    { name:'CHEST-2 (CTEPH, n=237)',    slot:1, pts:[[0,100],[12,97],[24,93]], ldx:12, ldy:-17 },
     { name:'2상 LTE (n=68)',            slot:2, pts:[[0,100],[9,97],[36,91],[72,81]] },
     { name:'EXPERT (PAH 실사용, n=326)', slot:3, pts:[[0,100],[12,94.2],[24,82.2],[36,71.0]] },
     { name:'ERJ 2021 (단일기관, n=37)',  slot:4, pts:[[0,100],[12,97],[36,86],[60,72],[96,61]] }
@@ -484,7 +484,10 @@
         svg.appendChild(el('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 4.5, fill: col, stroke: surf, 'stroke-width': 2 }));
       });
       var last = s.pts[s.pts.length - 1];
-      var lab = el('text', { x: sx(last[0]) + 10, y: sy(last[1]) + 4, fill: sec, 'font-size': 12 });
+      if (s.ldx != null) {  /* label moved off its point: a leader in the series colour ties them */
+        svg.appendChild(el('line', { x1: sx(last[0]) + 3, y1: sy(last[1]) - 5, x2: sx(last[0]) + s.ldx - 2, y2: sy(last[1]) + s.ldy + 2, stroke: col, 'stroke-width': 1.5 }));
+      }
+      var lab = el('text', { x: sx(last[0]) + (s.ldx != null ? s.ldx : 10), y: sy(last[1]) + (s.ldy != null ? s.ldy : 4), fill: sec, 'font-size': 12 });
       lab.textContent = s.name.split(' (')[0] + '  ' + last[1] + '%';
       svg.appendChild(lab);
     });
