@@ -2,14 +2,18 @@
    색은 kit 토큰과 아래 PH 토큰으로만 씁니다. 페이지에만 있는 규칙은 각 페이지의 <style>에 남깁니다. */
 
 /* PH tokens: chart categories and the heatmap ramp (validated dataviz order), the four
-   ESC/ERS risk strata as fills (always shown with their label), and an amber for caution text. */
+   ESC/ERS risk strata as fills (always shown with their label), and an amber for caution text.
+   Text on a fill: --on-light on good, warning, serious, series 2-4 and seq-100..400;
+   --on-dark on critical, series-6 and seq-500..700. Chart blue and orange used as text
+   take the -text steps (4.5:1 on card and panel in both themes). */
 :root[data-field=ph]{
  --series-1:light-dark(#2a78d6,#3987e5);--series-2:light-dark(#eb6834,#d95926);
  --series-3:light-dark(#1baf7a,#199e70);--series-4:light-dark(#eda100,#c98500);--series-6:#008300;
  --seq-100:#cde2fb;--seq-150:#b7d3f6;--seq-200:#9ec5f4;--seq-250:#86b6ef;--seq-300:#6da7ec;--seq-350:#5598e7;
  --seq-400:#3987e5;--seq-450:#2a78d6;--seq-500:#256abf;--seq-550:#1c5cab;--seq-600:#184f95;--seq-650:#104281;--seq-700:#0d366b;
  --status-good:#0ca30c;--status-warning:light-dark(#fab219,#e3a008);--status-serious:#ec835a;--status-critical:#d03b3b;
- --status-ink:#ffffff;--status-warning-ink:#1b1416;--on-series:#ffffff;
+ --on-light:#1b1416;--on-dark:#ffffff;
+ --series-1-text:light-dark(#1f64b8,#6ea8f2);--series-2-text:light-dark(#b84a17,#f08a5d);
  --warn:light-dark(#8a5300,#f0b84a);--warnf:light-dark(#fdf1d8,#35270c)}
 
 /* section text */

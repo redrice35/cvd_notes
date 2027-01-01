@@ -16,7 +16,7 @@
   .yes { color:var(--ok); font-weight:700; }
   .no  { color:var(--mute); }
   .na  { color:var(--red); font-weight:700; }
-  svg.flow { width:100%; min-width:640px; height:auto; display:block; }
+  svg.flow { width:100%; min-width:800px; height:auto; display:block; }
   .n   { fill:var(--card); stroke:var(--series-1); stroke-width:1.5; }
   .n.alt { stroke:var(--series-2); }
   svg .out { fill:var(--card); stroke:var(--line); stroke-width:1; }
@@ -24,9 +24,9 @@
   .acc.g { fill:var(--status-good); } .acc.w { fill:var(--status-warning); }
   .acc.c { fill:var(--status-critical); } .acc.b { fill:var(--series-1); }
   .t1 { fill:var(--ink); font-size:12.5px; font-weight:600; }
-  .t2 { fill:var(--mute); font-size:11px; }
+  .t2 { fill:var(--mute); font-size:12px; }
   .ed { stroke:var(--field); stroke-width:1.5; fill:none; }
-  .el { fill:var(--mute); font-size:10.5px; }
+  .el { fill:var(--mute); font-size:12px; }
   ol.tl li.alt::before { background:var(--status-critical); }
 </style>
 </head>
@@ -112,7 +112,7 @@
         <g><rect class="n alt" x="350" y="150" width="410" height="60" rx="8"/>
            <text class="t1" x="366" y="176">PDE5i → sGC 교체투여</text>
            <text class="t2" x="366" y="194">PDE5i 포함 병용 3개월 후 반응 불충분 시 · 2026년 신설</text></g>
-        <path class="ed" d="M 270 143 H 344" marker-end="url(#ar)"/>
+        <path class="ed" d="M 270 143 H 310 V 180 H 344" marker-end="url(#ar)"/>
 
         <g><rect class="out" x="350" y="228" width="410" height="40" rx="7"/>
            <rect class="acc c" x="350" y="229" width="4" height="38" rx="2"/>

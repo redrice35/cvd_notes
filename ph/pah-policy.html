@@ -21,11 +21,11 @@
   .seg button[aria-selected="true"] { background:var(--ink); color:var(--bg); }
   .panel { display:none; }
   .panel.active { display:block; }
-  .badge { display:inline-flex; align-items:center; gap:6px; font:700 14px/1.3 var(--font-body); padding:4px 12px; border-radius:999px; color:var(--status-ink); }
+  .badge { display:inline-flex; align-items:center; gap:6px; font:700 14px/1.3 var(--font-body); padding:4px 12px; border-radius:999px; color:var(--on-light); }
   .badge.good { background:var(--status-good); }
-  .badge.warning { background:var(--status-warning); color:var(--status-warning-ink); }
+  .badge.warning { background:var(--status-warning); }
   .badge.serious { background:var(--status-serious); }
-  .badge.critical { background:var(--status-critical); }
+  .badge.critical { background:var(--status-critical); color:var(--on-dark); }
   .calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:16px; margin-bottom:16px; }
   .field label { display:block; font-size:15px; font-weight:700; margin-bottom:6px; }
   .calc-result { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
@@ -39,14 +39,14 @@
   .choice-row button.active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
   .outcome { margin-top:16px; padding:14px 16px; border-radius:10px; background:var(--panel); border:1px dashed var(--line); font-size:16px; display:none; }
   .outcome.show { display:block; }
-  .outcome .tag { display:inline-block; font-size:13px; font-weight:700; padding:2px 8px; border:0; border-radius:6px; margin-right:8px; color:var(--status-ink); }
+  .outcome .tag { display:inline-block; font-size:13px; font-weight:700; padding:2px 8px; border:0; border-radius:6px; margin-right:8px; color:var(--on-light); }
   .hidden-step { display:none; }
   .hidden-step.show { display:block; }
   .drug-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; }
   .drug-card { border-radius:14px; border:1px solid var(--line); background:var(--card); overflow:hidden; }
-  .drug-card .head { padding:14px 16px; color:var(--on-series); }
+  .drug-card .head { padding:14px 16px; color:var(--on-light); }
   .drug-card .head .name { font-size:17px; font-weight:700; }
-  .drug-card .head .eng { font-size:13.5px; opacity:.9; }
+  .drug-card .head .eng { font-size:13.5px; }
   .drug-card .body { padding:14px 16px; font-size:15px; }
   .drug-card .body ul { margin:0; padding-left:18px; }
   .drug-card .body li { margin-bottom:6px; }
@@ -71,7 +71,7 @@
   .heat-cell { position:relative; cursor:default; }
   .heat-sub { font-size:12px; color:var(--mute); display:block; }
   .fc-wrap { position:relative; }
-  svg.flowchart { width:100%; min-width:660px; height:auto; display:block; font-family:inherit; }
+  svg.flowchart { width:100%; min-width:920px; height:auto; display:block; font-family:inherit; }
   .fc-node { fill:var(--card); stroke:var(--series-1); stroke-width:1.5; }
   .fc-node.entry { stroke-dasharray:5 3; }
   .fc-out { fill:var(--card); stroke:var(--line); stroke-width:1; }
@@ -82,11 +82,12 @@
   .fc-accent.critical { fill:var(--status-critical); }
   .fc-accent.neutral { fill:var(--series-1); }
   .fc-t { fill:var(--ink); font-size:13px; font-weight:600; }
-  .fc-t2 { fill:var(--mute); font-size:11.5px; font-weight:400; }
+  .fc-t2 { fill:var(--mute); font-size:12px; font-weight:400; }
   .fc-edge { stroke:var(--field); stroke-width:1.5; fill:none; }
   .fc-edge.loop { stroke-dasharray:4 3; }
-  .fc-el { fill:var(--mute); font-size:11px; }
-  .fc-badge-t { fill:var(--status-ink); font-size:10px; font-weight:600; }
+  .fc-el { fill:var(--mute); font-size:12px; }
+  .fc-badge-t { fill:var(--on-light); font-size:12px; font-weight:600; }
+  .fc-accent.critical + .fc-badge-t { fill:var(--on-dark); }
   .fc-g { cursor:default; }
   .fc-g.link { cursor:pointer; }
   .fc-g.link:hover .fc-node, .fc-g.link:hover .fc-out { stroke:var(--series-2); stroke-width:2; }
@@ -338,7 +339,7 @@
 
   <div class="card">
     <div class="fc-wrap">
-      <svg class="flowchart" viewBox="0 0 800 575" role="img"
+      <svg class="flowchart" viewBox="0 0 920 575" role="img"
            aria-label="폐동맥고혈압 치료 알고리즘 흐름도 — 혈관반응성 검사부터 추적 위험도 기반 치료 조정까지">
         <defs>
           <marker id="fcArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -351,28 +352,28 @@
     <text class="fc-t2" x="155.0" y="60.0" text-anchor="middle">IPAH · HPAH · 약물유발 PAH</text>
   </g>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="20" width="430" height="54" rx="7"/>
-    <rect class="fc-accent good" x="340" y="21" width="4" height="52" rx="2"/>
-    <text class="fc-t" x="356" y="44.0">칼슘통로차단제 (CCB)</text>
-    <text class="fc-t2" x="356" y="60.0">반응자에 한함 — 비반응자에는 권고되지 않음</text>
+    <rect class="fc-out" x="470" y="20" width="430" height="54" rx="7"/>
+    <rect class="fc-accent good" x="470" y="21" width="4" height="52" rx="2"/>
+    <text class="fc-t" x="486" y="44.0">칼슘통로차단제 (CCB)</text>
+    <text class="fc-t2" x="486" y="60.0">반응자에 한함 — 비반응자에는 권고되지 않음</text>
   </g>
-  <path class="fc-edge" d="M 280 47 H 314 V 47 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="41">양성</text>
+  <path class="fc-edge" d="M 280 47 H 296 V 47 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="41">양성</text>
   <g class="fc-g">
     <rect class="fc-node" x="30" y="130" width="250" height="54" rx="8"/>
     <text class="fc-t" x="155.0" y="154.0" text-anchor="middle">심폐 동반질환 동반?</text>
     <text class="fc-t2" x="155.0" y="170.0" text-anchor="middle">비만·고혈압·당뇨·관상동맥질환·저 DLCO</text>
   </g>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="130" width="430" height="54" rx="7"/>
-    <rect class="fc-accent warning" x="340" y="131" width="4" height="52" rx="2"/>
-    <text class="fc-t" x="356" y="154.0">경구 단일요법 — PDE5i 또는 ERA</text>
-    <text class="fc-t2" x="356" y="170.0">위험도와 무관하게 시작 후 개별화</text>
-    <rect class="fc-accent warning" x="694" y="139" width="66" height="17" rx="8"/>
-    <text class="fc-badge-t" x="727.0" y="151" text-anchor="middle">Class IIa</text>
+    <rect class="fc-out" x="470" y="130" width="430" height="54" rx="7"/>
+    <rect class="fc-accent warning" x="470" y="131" width="4" height="52" rx="2"/>
+    <text class="fc-t" x="486" y="154.0">경구 단일요법 — PDE5i 또는 ERA</text>
+    <text class="fc-t2" x="486" y="170.0">위험도와 무관하게 시작 후 개별화</text>
+    <rect class="fc-accent warning" x="812" y="137" width="78" height="20" rx="10"/>
+    <text class="fc-badge-t" x="851" y="152" text-anchor="middle">Class IIa</text>
   </g>
-  <path class="fc-edge" d="M 280 157 H 314 V 157 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="151">예</text>
+  <path class="fc-edge" d="M 280 157 H 296 V 157 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="151">예</text>
   <path class="fc-edge" d="M 155.0 74 V 130" marker-end="url(#fcArrow)"/>
   <text class="fc-el" x="163.0" y="106">음성</text>
   <g class="fc-g link" data-target="#risk">
@@ -381,24 +382,24 @@
     <text class="fc-t2" x="155.0" y="280.0" text-anchor="middle">Low / Intermediate / High</text>
   </g>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="222" width="430" height="44" rx="7"/>
-    <rect class="fc-accent good" x="340" y="223" width="4" height="42" rx="2"/>
-    <text class="fc-t" x="356" y="249.0">ERA + PDE5i (이중요법)</text>
-    <rect class="fc-accent good" x="716" y="231" width="44" height="17" rx="8"/>
-    <text class="fc-badge-t" x="738.0" y="243" text-anchor="middle">Class I</text>
+    <rect class="fc-out" x="470" y="222" width="430" height="44" rx="7"/>
+    <rect class="fc-accent good" x="470" y="223" width="4" height="42" rx="2"/>
+    <text class="fc-t" x="486" y="249.0">ERA + PDE5i (이중요법)</text>
+    <rect class="fc-accent good" x="832" y="229" width="58" height="20" rx="10"/>
+    <text class="fc-badge-t" x="861" y="244" text-anchor="middle">Class I</text>
   </g>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="278" width="430" height="54" rx="7"/>
-    <rect class="fc-accent critical" x="340" y="279" width="4" height="52" rx="2"/>
-    <text class="fc-t" x="356" y="302.0">ERA + PDE5i + IV/SC 프로스타사이클린</text>
-    <text class="fc-t2" x="356" y="318.0">삼중요법</text>
-    <rect class="fc-accent critical" x="694" y="287" width="66" height="17" rx="8"/>
-    <text class="fc-badge-t" x="727.0" y="299" text-anchor="middle">Class IIa</text>
+    <rect class="fc-out" x="470" y="278" width="430" height="54" rx="7"/>
+    <rect class="fc-accent critical" x="470" y="279" width="4" height="52" rx="2"/>
+    <text class="fc-t" x="486" y="302.0">ERA + PDE5i + IV/SC 프로스타사이클린</text>
+    <text class="fc-t2" x="486" y="318.0">삼중요법</text>
+    <rect class="fc-accent critical" x="812" y="285" width="78" height="20" rx="10"/>
+    <text class="fc-badge-t" x="851" y="300" text-anchor="middle">Class IIa</text>
   </g>
-  <path class="fc-edge" d="M 280 267 H 314 V 244 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="238">Low / Intermediate</text>
-  <path class="fc-edge" d="M 280 267 H 314 V 305 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="299">High</text>
+  <path class="fc-edge" d="M 280 267 H 296 V 244 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="238">Low / Intermediate</text>
+  <path class="fc-edge" d="M 280 267 H 296 V 305 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="299">High</text>
   <path class="fc-edge" d="M 155.0 184 V 240" marker-end="url(#fcArrow)"/>
   <text class="fc-el" x="163.0" y="216">아니오</text>
   <g class="fc-g link" data-target="#risk">
@@ -408,34 +409,34 @@
   </g>
   <path class="fc-edge" d="M 155.0 294 V 410" marker-end="url(#fcArrow)"/>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="356" width="430" height="40" rx="7"/>
-    <rect class="fc-accent good" x="340" y="357" width="4" height="38" rx="2"/>
-    <text class="fc-t" x="356" y="381.0">현행 요법 유지</text>
-    <rect class="fc-accent good" x="716" y="365" width="44" height="17" rx="8"/>
-    <text class="fc-badge-t" x="738.0" y="377" text-anchor="middle">Class I</text>
+    <rect class="fc-out" x="470" y="356" width="430" height="40" rx="7"/>
+    <rect class="fc-accent good" x="470" y="357" width="4" height="38" rx="2"/>
+    <text class="fc-t" x="486" y="381.0">현행 요법 유지</text>
+    <rect class="fc-accent good" x="832" y="363" width="58" height="20" rx="10"/>
+    <text class="fc-badge-t" x="861" y="378" text-anchor="middle">Class I</text>
   </g>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="408" width="430" height="54" rx="7"/>
-    <rect class="fc-accent warning" x="340" y="409" width="4" height="52" rx="2"/>
-    <text class="fc-t" x="356" y="432.0">PRA 추가 또는 PDE5i → 리오시구앗 전환</text>
-    <text class="fc-t2" x="356" y="448.0">prostacyclin receptor agonist 추가는 IIa</text>
-    <rect class="fc-accent warning" x="694" y="417" width="66" height="17" rx="8"/>
-    <text class="fc-badge-t" x="727.0" y="429" text-anchor="middle">Class IIb</text>
+    <rect class="fc-out" x="470" y="408" width="430" height="54" rx="7"/>
+    <rect class="fc-accent warning" x="470" y="409" width="4" height="52" rx="2"/>
+    <text class="fc-t" x="486" y="432.0">PRA 추가 또는 PDE5i → 리오시구앗 전환</text>
+    <text class="fc-t2" x="486" y="448.0">prostacyclin receptor agonist 추가는 IIa</text>
+    <rect class="fc-accent warning" x="812" y="415" width="78" height="20" rx="10"/>
+    <text class="fc-badge-t" x="851" y="430" text-anchor="middle">Class IIb</text>
   </g>
   <g class="fc-g">
-    <rect class="fc-out" x="340" y="474" width="430" height="54" rx="7"/>
-    <rect class="fc-accent critical" x="340" y="475" width="4" height="52" rx="2"/>
-    <text class="fc-t" x="356" y="498.0">IV/SC 프로스타사이클린 추가 ± 폐이식 평가</text>
-    <text class="fc-t2" x="356" y="514.0">sotatercept add-on 근거 검토</text>
-    <rect class="fc-accent critical" x="694" y="483" width="66" height="17" rx="8"/>
-    <text class="fc-badge-t" x="727.0" y="495" text-anchor="middle">Class IIa</text>
+    <rect class="fc-out" x="470" y="474" width="430" height="54" rx="7"/>
+    <rect class="fc-accent critical" x="470" y="475" width="4" height="52" rx="2"/>
+    <text class="fc-t" x="486" y="498.0">IV/SC 프로스타사이클린 추가 ± 폐이식 평가</text>
+    <text class="fc-t2" x="486" y="514.0">sotatercept add-on 근거 검토</text>
+    <rect class="fc-accent critical" x="812" y="481" width="78" height="20" rx="10"/>
+    <text class="fc-badge-t" x="851" y="496" text-anchor="middle">Class IIa</text>
   </g>
-  <path class="fc-edge" d="M 280 437 H 314 V 376 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="370">Low</text>
-  <path class="fc-edge" d="M 280 437 H 314 V 435 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="429">Intermediate-low</text>
-  <path class="fc-edge" d="M 280 437 H 314 V 501 H 334" marker-end="url(#fcArrow)"/>
-  <text class="fc-el" x="320" y="495">Intermediate-high / High</text>
+  <path class="fc-edge" d="M 280 437 H 296 V 376 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="370">Low</text>
+  <path class="fc-edge" d="M 280 437 H 296 V 435 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="429">Intermediate-low</text>
+  <path class="fc-edge" d="M 280 437 H 296 V 501 H 464" marker-end="url(#fcArrow)"/>
+  <text class="fc-el" x="306" y="495">Intermediate-high / High</text>
   <path class="fc-edge loop" d="M 155.0 464 V 552 H 14 V 437 H 24" marker-end="url(#fcArrow)"/>
   <text class="fc-el" x="163.0" y="546">3–6개월마다 재평가</text>
       </svg>
@@ -444,7 +445,7 @@
       <span><b>Class I</b> 권고됨</span>
       <span><b>Class IIa</b> 고려해야 함</span>
       <span><b>Class IIb</b> 고려할 수 있음</span>
-      <span style="color:var(--series-2)">위험도 상자를 누르면 계산기로 이동</span>
+      <span style="color:var(--series-2-text)">위험도 상자를 누르면 계산기로 이동</span>
     </div>
     <p style="font-size:13.5px;color:var(--mute);margin:10px 0 0;">
       2022 ESC/ERS 지침의 근거 기반 치료 알고리즘을 이 페이지 형식에 맞춰 <b>직접 작성한 도식</b>입니다
@@ -483,7 +484,7 @@
           초기 <b>ERA + PDE5i</b> 병용요법 (double therapy).
         </div>
         <div class="outcome show" id="q2outHigh" style="display:none;">
-          <span class="tag" style="background:var(--status-critical)">Class IIa</span>
+          <span class="tag" style="background:var(--status-critical);color:var(--on-dark)">Class IIa</span>
           초기 <b>ERA + PDE5i + 정맥/피하 prostacyclin analogue</b> 병용요법 (triple therapy).
         </div>
       </div>
@@ -509,7 +510,7 @@
 
   <div class="drug-grid">
     <div class="drug-card">
-      <div class="head" style="background:var(--series-1);">
+      <div class="head" style="background:var(--series-1-text);color:var(--on);">
         <div class="name">Endothelin Receptor Antagonists</div>
         <div class="eng">ERA</div>
       </div>
@@ -564,7 +565,7 @@
     </div>
 
     <div class="drug-card">
-      <div class="head" style="background:var(--series-6);">
+      <div class="head" style="background:var(--series-6);color:var(--on-dark);">
         <div class="name">Calcium Channel Blockers</div>
         <div class="eng">CCB — vasoreactivity responders only</div>
       </div>
@@ -785,7 +786,7 @@
     low: {tag:'Class I', color:'var(--status-good)', txt:'현재 요법 유지.'},
     ilow: {tag:'Class IIa/IIb', color:'var(--status-warning)', txt:'Prostacyclin receptor agonist 추가 또는 PDE5i→sGC stimulator 전환 고려.'},
     ihigh: {tag:'Class IIa', color:'var(--status-serious)', txt:'정맥/피하 prostacyclin 추가 및/또는 폐이식 평가; sotatercept add-on 검토.'},
-    high: {tag:'Class IIa', color:'var(--status-critical)', txt:'정맥/피하 prostacyclin 추가 및/또는 폐이식 평가; sotatercept add-on 근거(ZENITH/HYPERION) 적극 검토.'}
+    high: {tag:'Class IIa', color:'var(--status-critical)', ink:'var(--on-dark)', txt:'정맥/피하 prostacyclin 추가 및/또는 폐이식 평가; sotatercept add-on 근거(ZENITH/HYPERION) 적극 검토.'}
   };
   wireChoice('q3', function(val){
     var out = document.getElementById('q3out');
@@ -795,6 +796,7 @@
     var tag = document.createElement('span');
     tag.className = 'tag';
     tag.style.background = meta.color;
+    if (meta.ink) tag.style.color = meta.ink;
     tag.textContent = meta.tag;
     out.appendChild(tag);
     out.appendChild(document.createTextNode(meta.txt));

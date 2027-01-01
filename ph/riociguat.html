@@ -23,7 +23,7 @@
   .barval { position:absolute; top:1px; font-size:13.5px; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap; }
   .axis { position:relative; height:22px; margin-left:160px; border-top:1px solid var(--field); margin-top:4px; }
   .axis span { position:absolute; top:3px; transform:translateX(-50%); font-size:13px; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
-  svg.line { width:100%; height:auto; display:block; overflow:visible; }
+  svg.line { width:100%; min-width:760px; height:auto; display:block; overflow:visible; }
   .tt .row { display:flex; align-items:center; gap:6px; color:var(--mute); }
   .tt .row .sw { width:8px; height:8px; border-radius:2px; }
   .tt .row .vv { color:var(--ink); font-variant-numeric:tabular-nums; margin-left:auto; }
@@ -155,7 +155,7 @@
     <h3>생존율 — 코호트별 Kaplan-Meier 추정치</h3>
     <div class="legend" id="lineLegend"></div>
     <div class="chart-wrap">
-      <svg class="line" id="survChart" viewBox="0 0 760 320" role="img" aria-label="코호트별 생존율 추이"></svg>
+      <div class="scrollx"><svg class="line" id="survChart" viewBox="0 0 760 320" role="img" aria-label="코호트별 생존율 추이"></svg></div>
       <div class="tt" id="survTip"></div>
     </div>
     <p style="font-size:14px;color:var(--mute);margin:10px 0 0;">코호트마다 질환 구성·중증도·시대가 달라 <b>서로 직접 비교할 수 없다</b>. EXPERT는 실사용 레지스트리, ERJ 2021은 단일기관 소규모(n=37) 코호트다.</p>
@@ -302,7 +302,7 @@
         <caption>단위: 100 환자-년당 건수.</caption>
       </table>
       </div>
-      <div class="note warn"><b>데이터 불일치 (lint 대상).</b> EXPERT 논문은 PATENT-2의 객혈 발생률을 <b>5.5/100 환자-년</b>으로 인용하지만, PATENT-2 원문은 이상반응 6.3 / 중대 이상반응 1.8로 보고한다. 어느 쪽 정의를 쓴 것인지 원문 확인이 필요하다.</div>
+      <div class="note warn"><b>데이터 불일치.</b> EXPERT 논문은 PATENT-2의 객혈 발생률을 <b>5.5/100 환자-년</b>으로 인용하지만, PATENT-2 원문은 이상반응 6.3 / 중대 이상반응 1.8로 보고한다. 어느 쪽 정의를 쓴 것인지 원문 확인이 필요하다.</div>
       <p style="font-size:14px;color:var(--mute);margin:10px 0 0;">기전 가설: PH에서 비대·신생혈관화된 <b>기관지동맥 순환</b>을 리오시구앗이 확장시켜 혈류가 늘고 객혈이 조장된다는 설명이다(미검증). PATENT-2에서 항응고제 사용·INR 범위·용량·투여기간과 출혈 사이에 연관성은 확인되지 않았다.</p>
     </div>
 
@@ -462,15 +462,15 @@
 
     [60, 70, 80, 90, 100].forEach(function (v) {
       svg.appendChild(el('line', { x1: ML, x2: W - MR, y1: sy(v), y2: sy(v), stroke: grid, 'stroke-width': 1 }));
-      var t = el('text', { x: ML - 8, y: sy(v) + 4, 'text-anchor': 'end', fill: muted, 'font-size': 11 });
+      var t = el('text', { x: ML - 8, y: sy(v) + 4, 'text-anchor': 'end', fill: muted, 'font-size': 12 });
       t.textContent = v + '%'; svg.appendChild(t);
     });
     svg.appendChild(el('line', { x1: ML, x2: W - MR, y1: sy(YMIN), y2: sy(YMIN), stroke: base, 'stroke-width': 1 }));
     [0, 12, 24, 36, 48, 60, 72, 84, 96].forEach(function (m) {
-      var t = el('text', { x: sx(m), y: H - MB + 18, 'text-anchor': 'middle', fill: muted, 'font-size': 11 });
+      var t = el('text', { x: sx(m), y: H - MB + 18, 'text-anchor': 'middle', fill: muted, 'font-size': 12 });
       t.textContent = m; svg.appendChild(t);
     });
-    var xl = el('text', { x: (ML + W - MR) / 2, y: H - 6, 'text-anchor': 'middle', fill: sec, 'font-size': 11.5 });
+    var xl = el('text', { x: (ML + W - MR) / 2, y: H - 6, 'text-anchor': 'middle', fill: sec, 'font-size': 12 });
     xl.textContent = '추적 기간 (개월)'; svg.appendChild(xl);
 
     var crossX = el('line', { x1: 0, x2: 0, y1: MT, y2: sy(YMIN), stroke: base, 'stroke-width': 1, opacity: 0 });
@@ -484,7 +484,7 @@
         svg.appendChild(el('circle', { cx: sx(p[0]), cy: sy(p[1]), r: 4.5, fill: col, stroke: surf, 'stroke-width': 2 }));
       });
       var last = s.pts[s.pts.length - 1];
-      var lab = el('text', { x: sx(last[0]) + 10, y: sy(last[1]) + 4, fill: sec, 'font-size': 11.5 });
+      var lab = el('text', { x: sx(last[0]) + 10, y: sy(last[1]) + 4, fill: sec, 'font-size': 12 });
       lab.textContent = s.name.split(' (')[0] + '  ' + last[1] + '%';
       svg.appendChild(lab);
     });
@@ -544,10 +544,8 @@
     ['객혈/폐출혈',     null, null, 6,    5,    null, 2.5 ]
   ];
   var SEQ = ['--seq-100', '--seq-150', '--seq-200', '--seq-300', '--seq-400', '--seq-500', '--seq-600'];
-  function seqFor(v) {
-    var idx = Math.min(SEQ.length - 1, Math.floor(v / 60 * SEQ.length));
-    return 'var(' + SEQ[idx] + ')';
-  }
+  function seqIdx(v) { return Math.min(SEQ.length - 1, Math.floor(v / 60 * SEQ.length)); }
+  function seqFor(v) { return 'var(' + SEQ[seqIdx(v)] + ')'; }
   var tb = document.querySelector('#heatTable tbody');
   heat.forEach(function (r) {
     var tr = document.createElement('tr');
@@ -561,7 +559,7 @@
       else {
         td.textContent = r[i] + '%';
         td.style.background = seqFor(r[i]);
-        td.style.color = r[i] >= 26 ? '#ffffff' : 'var(--ink)';
+        td.style.color = seqIdx(r[i]) >= 5 ? 'var(--on-dark)' : 'var(--on-light)';
         td.title = studies[i - 1] + ' (' + exposure[i - 1] + ') — ' + r[0] + ' ' + r[i] + '%';
       }
       tr.appendChild(td);

@@ -13,27 +13,27 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
   h2 .tag { font:700 13px/1.4 var(--font-body); padding:2px 9px; border:0; border-radius:20px; vertical-align:.3em; margin-right:8px; }
-  .tag.t3 { background:color-mix(in srgb, var(--series-1) 16%, transparent); color:var(--series-1); }
-  .tag.t2 { background:color-mix(in srgb, var(--series-2) 16%, transparent); color:var(--series-2); }
+  .tag.t3 { background:color-mix(in srgb, var(--series-1) 16%, transparent); color:var(--series-1-text); }
+  .tag.t2 { background:color-mix(in srgb, var(--series-2) 16%, transparent); color:var(--series-2-text); }
   .card.a2 { border-left:4px solid var(--series-2); }
   .card.a3 { border-left:4px solid var(--series-1); }
   td.num, th.num { text-align:center; }
   .ok  { color:var(--ok); font-weight:700; }
   .bad { color:var(--red); font-weight:700; }
   .mid { color:var(--warn); font-weight:700; }
-  svg.chart { width:100%; min-width:560px; height:auto; display:block; font-family:inherit; }
-  svg.flow { width:100%; min-width:620px; height:auto; display:block; }
+  svg.chart { width:100%; min-width:900px; height:auto; display:block; font-family:inherit; }
+  svg.flow { width:100%; min-width:900px; height:auto; display:block; }
   .ax { stroke:var(--field); stroke-width:1; }
   .gl { stroke:var(--line); stroke-width:1; }
-  .lbl { fill:var(--mute); font-size:11px; }
-  .lblm { fill:var(--mute); font-size:10.5px; }
-  .lbp { fill:var(--ink); font-size:11.5px; font-weight:600; }
+  .lbl { fill:var(--mute); font-size:12px; }
+  .lblm { fill:var(--mute); font-size:12px; }
+  .lbp { fill:var(--ink); font-size:12px; font-weight:600; }
   .bar:hover { opacity:.75; }
   .n   { fill:var(--card); stroke:var(--series-1); stroke-width:1.5; }
   .n.alt { stroke:var(--series-2); }
   .n.no { stroke:var(--field); }
   .t1 { fill:var(--ink); font-size:12.5px; font-weight:600; }
-  .t2 { fill:var(--mute); font-size:11px; }
+  .t2 { fill:var(--mute); font-size:12px; }
   .ed { stroke:var(--field); stroke-width:1.5; fill:none; }
   .legend span { display:inline-flex; align-items:center; gap:6px; }
   .legend i { width:11px; height:11px; border-radius:3px; display:inline-block; }
@@ -89,7 +89,7 @@
         </thead>
         <tbody>
           <tr><td><b>묻는 질문</b></td><td>실질 폐질환이 설명하는 것보다 PH가 심한가?</td><td>좌방압이 설명하는 것보다 PH가 심한가?</td></tr>
-          <tr><td><b>정의 수치</b></td><td><b style="color:var(--series-1)">mPAP &gt;35 mmHg</b></td><td><b style="color:var(--series-2)">TPG &gt;12 mmHg</b> (2009 ESC/ERS)</td></tr>
+          <tr><td><b>정의 수치</b></td><td><b style="color:var(--series-1-text)">mPAP &gt;35 mmHg</b></td><td><b style="color:var(--series-2-text)">TPG &gt;12 mmHg</b> (2009 ESC/ERS)</td></tr>
           <tr><td><b>1차 대체</b></td><td>“severe PH” — mPAP ≥35, 또는 &gt;25 + CI &lt;2.0 <span style="color:var(--mute)">(5차 WSPH 2013 / 2015 ESC/ERS)</span></td><td><b>DPG ≥7 mmHg</b> → Cpc-PH <span style="color:var(--mute)">(5차 WSPH 2013)</span></td></tr>
           <tr><td><b>현재 (2022)</b></td><td><b class="ok">PVR &gt;5 WU</b> = 중증 Group 3 PH</td><td><b class="ok">PVR &gt;2 WU</b> = Cpc-PH · <b class="bad">DPG 삭제</b></td></tr>
           <tr><td><b>후계 용어</b></td><td><b>pulmonary vascular phenotype</b><br><span style="color:var(--mute)">거울상: iPAH with a lung phenotype</span></td><td><b>Cpc-PH</b><br><span style="color:var(--mute)">서술적 분류이지 기전이 아님</span></td></tr>
@@ -178,7 +178,7 @@
       <table style="min-width:auto">
         <thead><tr><th>최대운동 시</th><th>중증 PH + COPD (PAP ≥40)</th><th>PH 없는 COPD</th></tr></thead>
         <tbody>
-          <tr><td>제한 요인</td><td><b style="color:var(--series-1)">순환 (circulatory)</b></td><td><b>환기 (ventilatory)</b></td></tr>
+          <tr><td>제한 요인</td><td><b style="color:var(--series-1-text)">순환 (circulatory)</b></td><td><b>환기 (ventilatory)</b></td></tr>
           <tr><td>최고운동 SvO₂</td><td><b class="bad">30 ± 6%</b> — 붕괴</td><td>상대적으로 보존</td></tr>
           <tr><td>환기 예비력</td><td><b class="mid">37 ± 11% 남아 있음</b></td><td>소진</td></tr>
           <tr><td>PaCO₂</td><td>오르지 않음</td><td>오름</td></tr>
@@ -420,7 +420,7 @@
   </div>
 
   <div class="card">
-    <h3>컷오프를 올릴수록 위험비가 <i>내려갑니다</i></h3>
+    <h3>컷오프를 올릴수록 위험비가 내려갑니다</h3>
     <div class="chartwrap"><svg id="cCut" class="chart" viewBox="0 0 900 230" role="img"
       aria-label="DPG 컷오프별 사망 위험비. 컷오프 1에서 1.20, 3에서 1.28, 5에서 1.19, 7에서 0.93, 9에서 0.75로 감소하며 모두 비유의."></svg></div>
     <div class="note crit">
@@ -606,7 +606,7 @@
   <div class="card">
     <h3>용어를 흡수한 건 2022년의 조용한 한 단어</h3>
     <p style="font-size:14px;margin:0 0 8px;">
-      Group 3 명칭이 <b style="color:var(--series-2)">“PH <i>due to</i> lung disease”</b> → <b style="color:var(--series-1)">“PH <i>associated with</i> lung disease”</b>로 바뀌었습니다.
+      Group 3 명칭이 <b style="color:var(--series-2-text)">“PH <i>due to</i> lung disease”</b> → <b style="color:var(--series-1-text)">“PH <i>associated with</i> lung disease”</b>로 바뀌었습니다.
     </p>
     <blockquote class="q">
       “폐혈관질환은 기저 폐질환의 결과이기만 한 것이 아니라 <b style="color:var(--ink)">독립적으로 발생하고 진행할 수 있다.</b>
@@ -736,7 +736,7 @@
     // annotations
     var ax = L + bw * 5 + bw / 2;
     svg.appendChild(el('line', { x1: ax, x2: ax, y1: T - 4, y2: y(16) - 6, stroke: 'var(--status-critical)', 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
-    var at = el('text', { x: ax + 5, y: T + 6, 'class': 'lbp', fill: 'var(--status-critical)' });
+    var at = el('text', { x: ax + bw * 0.34 + 8, y: T + 10, 'class': 'lbp', style: 'fill:var(--red)' });
     at.textContent = '2013 5차 WSPH — 대체 용어 제안'; svg.appendChild(at);
 
     d.forEach(function (row, i) {
@@ -756,7 +756,7 @@
         v.textContent = row[1]; svg.appendChild(v);
       }
     });
-    var yl = el('text', { x: L - 7, y: T - 10, 'class': 'lblm', 'text-anchor': 'end' });
+    var yl = el('text', { x: 2, y: T - 10, 'class': 'lblm' });
     yl.textContent = '논문 수'; svg.appendChild(yl);
   })();
 
@@ -892,7 +892,7 @@
         svg.appendChild(r);
         var t = el('text', { x: c[2] + colW / 2, y: y + 32, 'class': c[1] === 'ok' ? 't1' : 't2', 'text-anchor': 'middle' });
         t.textContent = c[0];
-        if (c[1] === 'ok') t.setAttribute('fill', 'var(--series-1)');
+        if (c[1] === 'ok') t.setAttribute('fill', 'var(--series-1-text)');
         svg.appendChild(t);
       });
       svg.appendChild(el('line', { x1: x0 + bw, x2: colX, y1: y + 27, y2: y + 27, 'class': 'ed' }));

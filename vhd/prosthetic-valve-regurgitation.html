@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#575c67,#a7acb6);--line:light-dark(#e4e1db,#2b2f36);--panel:light-dark(#f5f3ef,#181b20);--red:light-dark(#c8102e,#ff5a6c);--redf:light-dark(#fbe1e5,#3b1820);--blue:light-dark(#1f4fd1,#86a2ff);--bluef:light-dark(#e2e8fb,#19223c);--blue2:light-dark(#7d97e3,#4f68b8)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1114);--ink:light-dark(#16181d,#eceef1);--mute:light-dark(#575c67,#a7acb6);--line:light-dark(#e4e1db,#2b2f36);--panel:light-dark(#f5f3ef,#181b20);--red:light-dark(#c8102e,#ff5a6c);--redf:light-dark(#fbe1e5,#3b1820);--blue:light-dark(#1f4fd1,#86a2ff);--bluef:light-dark(#e2e8fb,#19223c);--blue2:light-dark(#7d97e3,#4f68b8);--onc:light-dark(#ffffff,#0f1114)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
@@ -49,8 +49,8 @@ table.gr td.lab{font-weight:600;width:26%}
 table.gr td.lab input{margin-top:6px}
 .cell{display:block;width:100%;min-height:44px;text-align:left;font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--ink);background:none;border:1px dashed transparent;border-radius:8px;padding:6px 8px;cursor:pointer}
 .cell:hover{border-color:var(--blue2)}
-.cell[aria-pressed=true]{background:var(--blue);color:#fff;border-style:solid;border-color:var(--blue)}
-table.gr td:nth-child(4) .cell[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.cell[aria-pressed=true]{background:var(--blue);color:var(--onc);border-style:solid;border-color:var(--blue)}
+table.gr td:nth-child(4) .cell[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--onc)}
 input[type=number]{font:16px "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%;max-width:11em}
 .unit{font-weight:400;color:var(--mute);font-size:14px}
 .sum h3{margin-bottom:8px}

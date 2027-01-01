@@ -17,18 +17,18 @@
   .alert p { font-size:16px; margin:0 0 8px; }
   .alert p:last-child { margin-bottom:0; }
   .old { color:var(--mute); }
-  .new { color:var(--series-1); font-weight:700; }
+  .new { color:var(--series-1-text); font-weight:700; }
   .chg { color:var(--warn); font-weight:700; }
   .ok  { color:var(--ok); font-weight:700; }
   .no  { color:var(--red); font-weight:700; }
-  svg.flow { width:100%; min-width:700px; height:auto; display:block; }
+  svg.flow { width:100%; min-width:980px; height:auto; display:block; }
   .t1 { fill:var(--ink); font-size:12.5px; font-weight:600; }
-  .t2 { fill:var(--mute); font-size:11px; }
-  .t3 { fill:var(--mute); font-size:10.5px; }
+  .t2 { fill:var(--mute); font-size:12px; }
+  .t3 { fill:var(--mute); font-size:12px; }
   .ed { stroke:var(--field); stroke-width:1.5; fill:none; }
   .stage { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:10px; }
   .stage .s { border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:var(--card); border-top:3px solid var(--series-1); }
-  .stage .s .l { font:800 24px/1.2 var(--font-display); color:var(--series-1); }
+  .stage .s .l { font:800 24px/1.2 var(--font-display); color:var(--series-1-text); }
   .stage .s .t { font-size:16px; font-weight:700; margin:2px 0; }
   .stage .s .d { font-size:14px; color:var(--mute); }
 </style>
@@ -523,16 +523,16 @@
   function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
   var svg = document.getElementById('algoSvg');
   var rows = [
-    { k: '저위험', a: '초기 요법 유지', c: 'var(--status-good)' },
-    { k: '중등도-저위험', a: '액티빈 신호 억제제, 또는 경구·흡입 PPA 추가 · PDE5i→sGC 전환 고려 가능', c: 'var(--series-1)' },
-    { k: '중등도-고위험', a: '정맥/피하 PPA 또는 액티빈 신호 억제제 추가', c: 'var(--series-4)' },
-    { k: '고위험', a: '정맥/피하 PPA(미사용 시 1순위) 또는 액티빈 신호 억제제 추가', c: 'var(--status-serious)' }
+    { k: '저위험', a: '초기 요법 유지', c: 'var(--status-good)', tc: 'var(--ok)' },
+    { k: '중등도-저위험', a: '액티빈 신호 억제제, 또는 경구·흡입 PPA 추가 · PDE5i→sGC 전환 고려 가능', c: 'var(--series-1)', tc: 'var(--series-1-text)' },
+    { k: '중등도-고위험', a: '정맥/피하 PPA 또는 액티빈 신호 억제제 추가', c: 'var(--series-4)', tc: 'var(--warn)' },
+    { k: '고위험', a: '정맥/피하 PPA(미사용 시 1순위) 또는 액티빈 신호 억제제 추가', c: 'var(--status-serious)', tc: 'var(--series-2-text)' }
   ];
   var x0 = 20, bw = 160, colX = 210, colW = 750, y = 16, h = 46, gap = 10;
   rows.forEach(function (r, i) {
     var yy = y + i * (h + gap);
     svg.appendChild(el('rect', { x: x0, y: yy, width: bw, height: h, rx: 8, fill: 'var(--card)', stroke: r.c, 'stroke-width': 1.8 }));
-    var t = el('text', { x: x0 + bw / 2, y: yy + h / 2 + 4.5, 'class': 't1', 'text-anchor': 'middle', fill: r.c });
+    var t = el('text', { x: x0 + bw / 2, y: yy + h / 2 + 4.5, 'class': 't1', 'text-anchor': 'middle', fill: r.tc });
     t.textContent = r.k; svg.appendChild(t);
     svg.appendChild(el('rect', { x: colX, y: yy, width: colW, height: h, rx: 8, fill: 'var(--card)', stroke: 'var(--line)', 'stroke-width': 1 }));
     var a = el('text', { x: colX + 16, y: yy + h / 2 + 4.5, 'class': 't2' });
@@ -542,7 +542,7 @@
   var fy = y + rows.length * (h + gap) + 6;
   svg.appendChild(el('rect', { x: x0, y: fy, width: colX + colW - x0, height: 52, rx: 8,
     fill: 'color-mix(in srgb, var(--status-critical) 7%, var(--card))', stroke: 'var(--status-critical)', 'stroke-width': 1.8 }));
-  var f1 = el('text', { x: x0 + 18, y: fy + 21, 'class': 't1', fill: 'var(--status-critical)' });
+  var f1 = el('text', { x: x0 + 18, y: fy + 21, 'class': 't1', fill: 'var(--red)' });
   f1.textContent = '중등도-고위험 또는 고위험이 지속되면 — 최대 치료: 4제'; svg.appendChild(f1);
   var f2 = el('text', { x: x0 + 18, y: fy + 39, 'class': 't2' });
   f2.textContent = '정맥/피하 PPA + ERA + PDE5i 또는 sGC 자극제 + 액티빈 신호 억제제 · 그리고 폐이식 평가'; svg.appendChild(f2);

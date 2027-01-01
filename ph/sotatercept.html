@@ -113,7 +113,7 @@
   <div class="card">
     <h3>복합 종료점 위험비 (HR, 95% CI · 로그 축)</h3>
     <div class="chart-wrap">
-      <svg class="viz" id="forest" viewBox="0 0 760 260" role="img" aria-label="시험별 사망·임상악화 복합 종료점 위험비"></svg>
+      <div class="scrollx"><svg class="viz" id="forest" viewBox="0 0 760 260" style="min-width:760px" role="img" aria-label="시험별 사망·임상악화 복합 종료점 위험비"></svg></div>
       <div class="tt" id="forestTip"></div>
     </div>
     <div class="note crit"><b>가로로 비교하면 안 되는 이유.</b> 네 시험의 복합 종료점 <b>정의가 서로 다릅니다.</b> ZENITH는 사망·폐이식·입원만 포함한 <b>hard outcome</b>인 반면, STELLAR와 HYPERION은 기능 악화(6MWD 감소 등)를 포함합니다. HR 수치가 비슷하다고 같은 것을 측정한 것이 아닙니다.</div>
@@ -308,21 +308,21 @@
 
     [0.05,0.1,0.2,0.5,1,2].forEach(function(t){
       svg.appendChild(el('line',{x1:fx(t),x2:fx(t),y1:MT,y2:H-MB,stroke:grid,'stroke-width':1}));
-      var lb=el('text',{x:fx(t),y:H-MB+18,'text-anchor':'middle',fill:muted,'font-size':11});
+      var lb=el('text',{x:fx(t),y:H-MB+18,'text-anchor':'middle',fill:muted,'font-size':12});
       lb.textContent=t; svg.appendChild(lb);
     });
     // reference line at HR = 1 (no effect)
     svg.appendChild(el('line',{x1:fx(1),x2:fx(1),y1:MT,y2:H-MB,stroke:base,'stroke-width':1.5,'stroke-dasharray':'4 3'}));
-    var nl=el('text',{x:fx(1),y:MT-6,'text-anchor':'middle',fill:muted,'font-size':10.5});
+    var nl=el('text',{x:fx(1),y:MT-6,'text-anchor':'middle',fill:muted,'font-size':12});
     nl.textContent='효과 없음'; svg.appendChild(nl);
-    var xl=el('text',{x:(ML+W-MR)/2,y:H-8,'text-anchor':'middle',fill:sec,'font-size':11.5});
+    var xl=el('text',{x:(ML+W-MR)/2,y:H-8,'text-anchor':'middle',fill:sec,'font-size':12});
     xl.textContent='위험비 (HR) — 왼쪽일수록 sotatercept 유리'; svg.appendChild(xl);
 
     fd.forEach(function(d,i){
       var y=MT+rowH*i+rowH/2;
       var n1=el('text',{x:ML-12,y:y-2,'text-anchor':'end',fill:pri,'font-size':12.5,'font-weight':600});
       n1.textContent=d.name; svg.appendChild(n1);
-      var n2=el('text',{x:ML-12,y:y+12,'text-anchor':'end',fill:muted,'font-size':11});
+      var n2=el('text',{x:ML-12,y:y+12,'text-anchor':'end',fill:muted,'font-size':12});
       n2.textContent=d.sub; svg.appendChild(n2);
 
       svg.appendChild(el('line',{x1:fx(d.lo),x2:fx(d.hi),y1:y,y2:y,stroke:base,'stroke-width':2,'stroke-linecap':'round'}));
@@ -331,7 +331,7 @@
       });
       svg.appendChild(el('circle',{cx:fx(d.hr),cy:y,r:6,fill:col,stroke:surf,'stroke-width':2}));
 
-      var vl=el('text',{x:W-MR+12,y:y+4,fill:sec,'font-size':11.5});
+      var vl=el('text',{x:W-MR+12,y:y+4,fill:sec,'font-size':12});
       vl.textContent=d.hr.toFixed(2)+'  ('+d.rrr+'↓)'; svg.appendChild(vl);
 
       var hit=el('rect',{x:ML,y:y-rowH/2,width:W-ML-MR,height:rowH,fill:'transparent'});
@@ -361,7 +361,8 @@
     ['두통',                    null, null, null, null, 16.0]
   ];
   var SEQ=['--seq-100','--seq-150','--seq-200','--seq-300','--seq-400','--seq-500','--seq-600'];
-  function seqFor(v){ return 'var('+SEQ[Math.min(SEQ.length-1, Math.floor(v/50*SEQ.length))]+')'; }
+  function seqIdx(v){ return Math.min(SEQ.length-1, Math.floor(v/50*SEQ.length)); }
+  function seqFor(v){ return 'var('+SEQ[seqIdx(v)]+')'; }
   var tb=document.querySelector('#heatTable tbody');
   heat.forEach(function(r){
     var tr=document.createElement('tr');
@@ -372,7 +373,7 @@
       else{
         td.textContent=r[i]+'%';
         td.style.background=seqFor(r[i]);
-        td.style.color = r[i]>=22 ? '#ffffff' : 'var(--ink)';
+        td.style.color = seqIdx(r[i])>=5 ? 'var(--on-dark)' : 'var(--on-light)';
         td.title=studies[i-1]+' — '+r[0]+' '+r[i]+'%';
       }
       tr.appendChild(td);

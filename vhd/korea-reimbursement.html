@@ -34,6 +34,8 @@
   .stslinks a { font-size:14px; text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:4px 9px; background:var(--panel); }
   .stslinks a:hover { border-color:var(--acc); }
   .gap { border:1px dashed var(--cor-2a); border-radius:10px; padding:12px 16px; font-size:15px; background:var(--card); }
+  /* five-column fee table: fits a 390px phone without sideways scroll */
+  @media (max-width:480px){ table.fee th, table.fee td { padding-left:6px; padding-right:6px; } }
 </style>
 </head>
 <body>
@@ -166,8 +168,8 @@
         <tr><td>제44호 「추적·관찰」</td><td>퇴원, 30일 (±10일), 1·2·3년 (±90일)</td><td>NYHA, TTE, 이상사례 — 사망, MV 재시술, 뇌졸중, BARC ≥3 출혈, SLDA, 클립 색전, 심부전 입원</td></tr>
       </tbody>
     </table></div>
-    <div class="table-wrap" style="margin-top:12px"><table>
-      <thead><tr><th>코드</th><th>내용</th><th>상대가치점수</th><th>병원급 이상</th><th>의원</th></tr></thead>
+    <div class="table-wrap" style="margin-top:12px"><table class="fee">
+      <thead><tr><th>코드</th><th>내용</th><th>상대가치<br>점수</th><th>병원급 이상</th><th>의원</th></tr></thead>
       <tbody>
         <tr><td><b>M6536</b></td><td>클립을 사용한 경피적 경도관 승모판 재건술</td><td>23,409.82</td><td><b>1,961,740원</b></td><td>2,237,980원</td></tr>
         <tr><td><b>M6537</b></td><td>— 통합진료 논의를 통해 시술 시 (가산)</td><td>1,400.13</td><td>117,330원</td><td>133,850원</td></tr>
@@ -247,7 +249,7 @@
 
     <h3>수가 (2015 최초 등재 시점)</h3>
     <div class="table-wrap"><table>
-      <thead><tr><th>코드</th><th>접근</th><th>상대가치점수</th><th>병원급</th></tr></thead>
+      <thead><tr><th>코드</th><th>접근</th><th>상대가치<br>점수</th><th>병원급</th></tr></thead>
       <tbody>
         <tr><td>M6580 (자658가)</td><td>심첨하부</td><td>18,269.89</td><td>1,278,890원</td></tr>
         <tr><td>M6581 (자658나)</td><td>상행대동맥</td><td>18,269.89</td><td>1,278,890원</td></tr>
