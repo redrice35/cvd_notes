@@ -1,24 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="vhd">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>판막질환 진료지침 개요 — Valvular Heart Disease</title>
+<meta name="description" content="미국(ACC/AHA)·유럽(ESC/EACTS)·한국(KSE) 세 기준을 읽는 법, 한국 판막질환 레지스트리(2019, 4,089명)로 본 국내 역학, 각 질환 페이지로의 안내.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-/* same order and pairing as the hub: guidelines, then two per row */
-#pages .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
-#pages .tile.wide{grid-column:1/-1}
-@media(max-width:640px){#pages .cards{grid-template-columns:1fr}}
-</style>
 </head>
 <body>
 
-<header class="top">
+<header class="sitebar">
   <a class="home" href="../index.html">← CVD 노트</a>
-  <h1>판막질환</h1>
-  <nav class="tabs">
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
     <a href="index.html" aria-current="page">개요</a>
     <a href="aortic-stenosis.html">AS</a>
     <a href="mitral-regurgitation.html">MR</a>
@@ -32,16 +31,22 @@
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">판막질환 · 진료지침 개요</div>
+  <h1>Valvular Heart Disease</h1>
+  <p class="lead">세 개의 기준 — 미국 2020 ACC/AHA, 유럽 2025 ESC/EACTS, 한국 2023 KSE — 을 나란히 읽기 위한 자료입니다.
+    질환별 페이지에서 환자 정보를 넣으면 세 기준의 권고를 한 화면에서 비교할 수 있습니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#pages">페이지</a><a href="#read">세 기준을 읽기 전에</a><a href="#korea">한국의 판막질환</a></nav>
 
 <main>
-  <h2 class="page">Valvular Heart Disease</h2>
-  <p class="lede">세 개의 기준 — 미국 2020 ACC/AHA, 유럽 2025 ESC/EACTS, 한국 2023 KSE — 을 나란히 읽기 위한 자료입니다.
-    질환별 페이지에서 환자 정보를 넣으면 세 기준의 권고를 한 화면에서 비교할 수 있습니다.</p>
 
   <section id="pages">
     <h2>페이지</h2>
     <p class="subtitle">대동맥판 역류(AR), 삼첨판 역류(TR), 승모판 협착(MS)은 준비 중입니다.</p>
-    <div class="cards">
+    <div class="cards two">
       <a class="tile wide" href="guidelines.html"><div class="k">가이드라인</div><h3>최신 가이드라인 비교</h3>
         <p>세 문서의 구조와 등급 체계, 서로 다른 답을 내는 질문 13가지.</p></a>
       <a class="tile" href="aortic-stenosis.html"><div class="k">질환 · 결정 도구</div><h3>대동맥판 협착증</h3>
@@ -99,7 +104,7 @@
         <tr><td>삼첨판 역류</td><td>1,172</td><td>2차성 90.2%</td><td>23/320 (7.2%) — 모두 수술</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="border-left-color:var(--status-warning)"><b>해석 주의</b> — 2개월간의 단면 자료로 TEER와 TAVR 사용이 늘기 전 시점입니다. 레지스트리는 중재 적응증을 기록하지 않아
+    <p class="note" style="border-left-color:var(--cor-2a)"><b>해석 주의</b> — 2개월간의 단면 자료로 TEER와 TAVR 사용이 늘기 전 시점입니다. 레지스트리는 중재 적응증을 기록하지 않아
       "치료받지 않은 적응증 환자" 비율은 알 수 없습니다(보존적 치료 AS 310명 중 60.6%가 NYHA II 이상). 원 논문 두 편 모두 본문 내 수치 불일치가 있어, 본문과 표가 일치하는 값만 옮겼습니다.</p>
   </section>
 
@@ -113,6 +118,7 @@
   <footer>최종 업데이트 2026-12-29</footer>
 </main>
 
+<script src="../assets/site.js"></script>
 <script src="assets/site.js"></script>
 </body>
 </html>

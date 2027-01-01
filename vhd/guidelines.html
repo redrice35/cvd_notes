@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="vhd">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>최신 판막질환 가이드라인 — 미국·유럽·한국</title>
+<meta name="description" content="현재 쓰이는 세 문서의 구조, 권고 등급 체계, 서로 다른 답을 내는 질문들. KSE가 어느 쪽을 택했는지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="top">
+<header class="sitebar">
   <a class="home" href="../index.html">← CVD 노트</a>
-  <h1>판막질환 · 최신 가이드라인</h1>
-  <nav class="tabs">
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
     <a href="index.html">개요</a>
     <a href="aortic-stenosis.html">AS</a>
     <a href="mitral-regurgitation.html">MR</a>
@@ -26,11 +31,17 @@
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">판막질환 · 최신 가이드라인</div>
+  <h1>현재 쓰이는 세 문서</h1>
+  <p class="lead">미국과 유럽의 차이 대부분은 의견이 아니라 <b>발표 날짜</b>의 차이입니다. 2020 ACC/AHA는 무증상 AS RCT, 2세대 TEER RCT, 삼첨판 시술 문헌이 모두 나오기 전에 쓰였습니다.
+    한국 KSE는 2020/2021 문서를 읽고 사안마다 한쪽을 택한 문서입니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#docs">세 문서</a><a href="#diverge">세 기준이 다른 답을 내는 질문</a><a href="#kse">KSE는 어느 쪽을 택했나</a><a href="#method">숫자는 어디서 오나</a></nav>
 
 <main>
-  <h2 class="page">현재 쓰이는 세 문서</h2>
-  <p class="lede">미국과 유럽의 차이 대부분은 의견이 아니라 <b>발표 날짜</b>의 차이입니다. 2020 ACC/AHA는 무증상 AS RCT, 2세대 TEER RCT, 삼첨판 시술 문헌이 모두 나오기 전에 쓰였습니다.
-    한국 KSE는 2020/2021 문서를 읽고 사안마다 한쪽을 택한 문서입니다.</p>
 
   <section id="docs">
     <h2>세 문서</h2>
@@ -117,6 +128,7 @@
   <footer>최종 업데이트 2026-10-09</footer>
 </main>
 
+<script src="../assets/site.js"></script>
 <script src="assets/site.js"></script>
 <script>
 document.querySelectorAll('#filter button').forEach(function (b) {

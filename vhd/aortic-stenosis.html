@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="vhd">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>대동맥판 협착증 — 미국·유럽·한국 기준 비교</title>
+<meta name="description" content="나이·수술 위험도·증상·심초음파 소견을 넣으면 미국·유럽·한국 기준의 권고를 나란히 보여주는 결정 도구. 중증도 기준, 무증상 AS, SAVR vs TAVI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="top">
+<header class="sitebar">
   <a class="home" href="../index.html">← CVD 노트</a>
-  <h1>판막질환 · 대동맥판 협착</h1>
-  <nav class="tabs">
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
     <a href="index.html">개요</a>
     <a href="aortic-stenosis.html" aria-current="page">AS</a>
     <a href="mitral-regurgitation.html">MR</a>
@@ -26,12 +31,18 @@
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">판막질환 · 대동맥판 협착</div>
+  <h1>Aortic Stenosis</h1>
+  <p class="lead">같은 환자를 세 기준에 넣으면 답이 다릅니다. 가장 크게 갈리는 곳은 <b>무증상 중증 AS</b>(언제 할 것인가)와
+    <b>SAVR vs TAVI의 나이 기준</b>(무엇으로 할 것인가)입니다.</p>
+  <p class="disclaimer">결정 도구는 가이드라인 권고 문장을 단순화한 학습용 도구입니다. 실제 결정은 Heart Team 논의, 해부학적 평가(CT), 환자의 선호를 거쳐야 하며, 여기 표시된 등급은 원문에서 재구성한 값입니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#tool">결정 도구</a><a href="#severity">중증도</a><a href="#indications">중재 적응증 비교</a><a href="#mode">SAVR vs TAVI</a><a href="#evidence">근거</a></nav>
 
 <main>
-  <h2 class="page">Aortic Stenosis</h2>
-  <p class="lede">같은 환자를 세 기준에 넣으면 답이 다릅니다. 가장 크게 갈리는 곳은 <b>무증상 중증 AS</b>(언제 할 것인가)와
-    <b>SAVR vs TAVI의 나이 기준</b>(무엇으로 할 것인가)입니다.</p>
-  <div class="disclaimer">결정 도구는 가이드라인 권고 문장을 단순화한 학습용 도구입니다. 실제 결정은 Heart Team 논의, 해부학적 평가(CT), 환자의 선호를 거쳐야 하며, 여기 표시된 등급은 원문에서 재구성한 값입니다.</div>
 
   <!-- ============================================================ tool -->
   <section id="tool">
@@ -40,7 +51,7 @@
 
     <div class="tool">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
-        <span style="font-size:12px;color:var(--text-secondary);font-weight:600">사례</span>
+        <span class="caselabel">사례</span>
         <div class="seg" id="presets">
           <button type="button" data-p="p1">72세 · 증상 · 저위험</button>
           <button type="button" data-p="p2">66세 · 무증상 · Vmax 4.6</button>
@@ -148,7 +159,7 @@
         <tr><td>중등도 AS + 다른 심장수술</td><td class="cls-IIb">IIb (C-EO)</td><td class="cls-IIa">IIa (C)</td><td class="cls-KR">AVR</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="border-left-color:var(--status-warning)"><b>가장 큰 차이</b> — 표지자 없는 무증상 중증 AS에 ESC 2025만 IIa(A)를 줍니다. 근거인 EARLY TAVR(2024)는 ACC/AHA의 문헌 검색 마감(2020년 3월) 이후에 나왔습니다.
+    <p class="note" style="border-left-color:var(--cor-2a)"><b>가장 큰 차이</b> — 표지자 없는 무증상 중증 AS에 ESC 2025만 IIa(A)를 줍니다. 근거인 EARLY TAVR(2024)는 ACC/AHA의 문헌 검색 마감(2020년 3월) 이후에 나왔습니다.
       의견 차이라기보다 <b>날짜 차이</b>입니다. 한국은 Vmax 기준만 4.5 m/s로 낮췄습니다.</p>
   </section>
 
@@ -186,6 +197,7 @@
   <footer>최종 업데이트 2026-10-09</footer>
 </main>
 
+<script src="../assets/site.js"></script>
 <script src="assets/site.js"></script>
 <script>
 (function () {

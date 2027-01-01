@@ -6,23 +6,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CVD 노트 — Cardiovascular Notes</title>
 <meta name="description" content="폐고혈압, 판막질환, 수술 전 평가 관련 가이드라인·논문 요약 및 인터랙티브 참고자료">
-<link rel="stylesheet" href="vhd/assets/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kit.css">
 </head>
 <body>
 
-<header class="top">
-  <h1>CVD 노트</h1>
+<header class="sitebar">
+  <span class="ttl">CVD 노트</span>
   <span class="spacer"></span>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
 
-<main class="narrow">
-  <h2 class="page">Cardiovascular Notes</h2>
-  <p class="lede">심혈관 분야별 가이드라인과 주요 임상시험을 정리한 인터랙티브 참고자료입니다. 분야마다 하위 폴더 하나 — 폐고혈압 <code>ph/</code>, 판막질환 <code>vhd/</code>, 수술 전 평가 <code>periop/</code>.</p>
+<header class="band hero">
+ <div class="wrap">
+  <h1>Cardiovascular Notes</h1>
+  <p class="lead">심혈관 분야별 가이드라인과 주요 임상시험을 정리한 인터랙티브 참고자료입니다. 분야마다 하위 폴더 하나 — 폐고혈압 <code>ph/</code>, 판막질환 <code>vhd/</code>, 수술 전 평가 <code>periop/</code>.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="분야"><a href="#vhd">판막질환</a><a href="#ph">폐고혈압</a><a href="#periop">수술 전 평가</a><a href="#about">안내</a></nav>
 
-  <div class="category">
-    <div class="category-head"><h3>판막질환 · Valvular Heart Disease</h3><span class="count">10개 페이지 · <a href="vhd/">vhd/</a></span></div>
-    <div class="cards">
+<main>
+
+  <section class="category vhd" id="vhd">
+    <div class="category-head"><h2>판막질환 · Valvular Heart Disease</h2><span class="count">10개 페이지 · <a href="vhd/">vhd/</a></span></div>
+    <div class="cards two">
       <a class="tile" href="vhd/">
         <div class="k">개요</div>
         <h3>판막질환 진료지침 개요</h3>
@@ -89,11 +98,11 @@
         <p>대동맥판 역류, 삼첨판 역류, 승모판 협착은 정리가 끝나는 대로 추가합니다.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="category">
-    <div class="category-head"><h3>폐고혈압 · Pulmonary Hypertension</h3><span class="count">8개 페이지 · <a href="ph/">ph/</a></span></div>
-    <div class="cards">
+  <section class="category ph" id="ph">
+    <div class="category-head"><h2>폐고혈압 · Pulmonary Hypertension</h2><span class="count">8개 페이지 · <a href="ph/">ph/</a></span></div>
+    <div class="cards two">
       <a class="tile" href="ph/pah-policy.html">
       <div class="k">치료 방침</div>
       <h3>PAH 치료 방침</h3>
@@ -143,11 +152,11 @@
       <div class="meta">PATENT · CHEST · REPLACE · EXPERT</div>
     </a>
     </div>
-  </div>
+  </section>
 
-  <div class="category">
-    <div class="category-head"><h3>수술 전 평가 · Preoperative Evaluation</h3><span class="count">7개 페이지 · <a href="periop/">periop/</a></span></div>
-    <div class="cards">
+  <section class="category periop" id="periop">
+    <div class="category-head"><h2>수술 전 평가 · Preoperative Evaluation</h2><span class="count">7개 페이지 · <a href="periop/">periop/</a></span></div>
+    <div class="cards two">
       <a class="tile" href="periop/">
         <div class="k">개요</div>
         <h3>수술 전 평가 진료지침 개요</h3>
@@ -191,9 +200,10 @@
         <div class="meta">MINS · PMI · POAF</div>
       </a>
     </div>
-  </div>
+  </section>
 
-  <div class="note" style="border-left-color:var(--series-1)">
+  <section id="about">
+  <div class="note" style="border-left-color:var(--acc-vhd)">
     <b>판막질환의 핵심 질문</b> — 같은 환자를 수술로 볼 것인가 시술로 볼 것인가. 이 선은 2012년부터 판마다 다시 그어졌고,
     미국·유럽·한국 기준은 지금도 서로 다른 자리에 선을 긋습니다. 각 질환 페이지의 결정 도구는 그 차이를 한 화면에 보여주기 위해 만들었습니다.
   </div>
@@ -203,10 +213,11 @@
     결정 도구는 가이드라인의 문장을 단순화한 것으로, 실제 판단은 Heart Team 논의와 원문 확인이 필요합니다.
     권고 등급은 두 단 PDF에서 재구성했으므로 인용 전 원문을 확인하십시오.
   </div>
+  </section>
 
   <footer>최종 업데이트 2026-12-31 · 폐고혈압 8 · 판막질환 10 · 수술 전 평가 7개 페이지</footer>
 </main>
 
-<script src="vhd/assets/site.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

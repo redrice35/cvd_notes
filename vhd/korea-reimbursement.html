@@ -1,43 +1,47 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="vhd">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TAVI·M-TEER 한국 급여기준 — 판막질환 노트</title>
+<meta name="description" content="2026.7.31. M-TEER 급여 신설 — 원인군별 급여 / 50% / 80%, 심장통합진료 전원 동의, 실시기관 요건. 급여 판정 도구와 실시기관 자가점검. TAVI 선별급여 연대기와 ViV-TAVI 심사사례.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .pay { display:inline-block; font-weight:700; padding:3px 10px; border-radius:6px; font-size:14px; }
-  .pay.full { background:var(--c1); color:#fff; }
-  .pay.p50  { background:var(--c2a); color:#1b2733; }
-  .pay.p80  { background:var(--c2b); color:#1b2733; }
-  .pay.none { background:var(--c3); color:#fff; }
-  .pay.na   { background:var(--cnone); color:var(--cnone-ink); }
+  .pay.full { background:var(--cor-1); color:var(--cor-1-ink); }
+  .pay.p50  { background:var(--cor-2a); color:var(--cor-2a-ink); }
+  .pay.p80  { background:var(--cor-2b); color:var(--cor-2b-ink); }
+  .pay.none { background:var(--cor-3); color:var(--cor-3-ink); }
+  .pay.na   { background:var(--cor-none); color:var(--cor-none-ink); }
   .result { margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
-  .rbox { border:1px solid var(--border); border-radius:10px; background:var(--plane); padding:14px 16px; font-size:13px; }
-  .rbox h4 { margin:0 0 8px; font-size:13px; color:var(--text-secondary); }
+  .rbox { border:1px solid var(--line); border-radius:10px; background:var(--panel); padding:14px 16px; font-size:15px; }
+  .rbox h4 { margin:0 0 8px; font-size:15px; color:var(--mute); }
   .rbox ul { margin:8px 0 0; padding-left:18px; }
   .rbox li { margin-bottom:4px; }
-  .ok { color:var(--c1); font-weight:700; } .no { color:var(--c3); font-weight:700; }
-  :root[data-theme="dark"] .ok { color:#5fd08a; } :root[data-theme="dark"] .no { color:#ff7b6b; }
-  .tl { border-left:3px solid var(--grid); margin:0 0 0 8px; padding:0 0 0 18px; }
-  .tl .ev { position:relative; margin-bottom:16px; font-size:13.5px; }
-  .tl .ev::before { content:""; position:absolute; left:-25px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--series-1); border:2px solid var(--surface-1); }
-  .tl .ev.key::before { background:var(--c2b); }
+  .ok { color:var(--ok); font-weight:700; } .no { color:var(--red); font-weight:700; }
+  .tl { border-left:3px solid var(--line); margin:0 0 0 8px; padding:0 0 0 18px; }
+  .tl .ev { position:relative; margin-bottom:16px; font-size:15px; }
+  .tl .ev::before { content:""; position:absolute; left:-25px; top:6px; width:11px; height:11px; border-radius:50%; background:var(--acc); border:2px solid var(--card); }
+  .tl .ev.key::before { background:var(--cor-2b); }
   .tl .ev .d { font-weight:700; font-variant-numeric:tabular-nums; }
-  .tl .ev .s { font-size:11.5px; color:var(--text-muted); }
+  .tl .ev .s { font-size:13.5px; color:var(--mute); }
   .stslinks { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
-  .stslinks a { font-size:12px; text-decoration:none; border:1px solid var(--border); border-radius:6px; padding:4px 9px; background:var(--plane); }
-  .stslinks a:hover { border-color:var(--series-1); }
-  .gap { border:1px dashed var(--status-warning); border-radius:10px; padding:12px 16px; font-size:13px; background:var(--surface-1); }
+  .stslinks a { font-size:14px; text-decoration:none; border:1px solid var(--line); border-radius:6px; padding:4px 9px; background:var(--panel); }
+  .stslinks a:hover { border-color:var(--acc); }
+  .gap { border:1px dashed var(--cor-2a); border-radius:10px; padding:12px 16px; font-size:15px; background:var(--card); }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="sitebar">
   <a class="home" href="../index.html">← CVD 노트</a>
-  <h1>판막질환 · 한국 급여기준</h1>
-  <nav class="tabs">
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
     <a href="index.html">개요</a>
     <a href="aortic-stenosis.html">AS</a>
     <a href="mitral-regurgitation.html">MR</a>
@@ -51,13 +55,19 @@
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">판막질환 · 한국 급여기준</div>
+  <h1>TAVI · M-TEER 한국 건강보험 급여기준</h1>
+  <p class="lead">가이드라인은 TAVI의 선을 <b>나이</b>로, TEER의 선을 <b>원인과 해부·혈역학</b>으로 긋습니다. 한국 급여는 두 시술 모두 여전히 <b>수술 위험도</b>로 긋습니다.
+    2026년 7월 31일 M-TEER 급여기준이 처음 생겼습니다.</p>
+  <p class="disclaimer">고시·공고 원문을 요약한 학습용 자료입니다. 실제 청구와 심사는 「요양급여의 적용기준 및 방법에 관한 세부사항」 현행본과 심평원 공고를 직접 확인하십시오.
+    TAVI 급여기준 원문(고시 제2022-113호)은 확보하지 못해, 급여 대상군 정의는 고시 제2025-23호로, 중·저위험 본인부담률은 언론 보도로 확인했습니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#mteer">M-TEER</a><a href="#tavi">TAVI</a></nav>
 
 <main>
-  <h2 class="page">TAVI · M-TEER 한국 건강보험 급여기준</h2>
-  <p class="lede">가이드라인은 TAVI의 선을 <b>나이</b>로, TEER의 선을 <b>원인과 해부·혈역학</b>으로 긋습니다. 한국 급여는 두 시술 모두 여전히 <b>수술 위험도</b>로 긋습니다.
-    2026년 7월 31일 M-TEER 급여기준이 처음 생겼습니다.</p>
-  <div class="disclaimer">고시·공고 원문을 요약한 학습용 자료입니다. 실제 청구와 심사는 「요양급여의 적용기준 및 방법에 관한 세부사항」 현행본과 심평원 공고를 직접 확인하십시오.
-    TAVI 급여기준 원문(고시 제2022-113호)은 확보하지 못해, 급여 대상군 정의는 고시 제2025-23호로, 중·저위험 본인부담률은 언론 보도로 확인했습니다.</div>
 
   <!-- ========================================================= M-TEER -->
   <section id="mteer">
@@ -67,13 +77,13 @@
     <div class="table-wrap"><table class="grid classed">
       <thead><tr><th>환자군</th><th>조건</th><th class="c">본인부담</th><th class="c">2025 ESC 등급</th></tr></thead>
       <tbody>
-        <tr><td><b>1차성(퇴행성)</b></td><td>심장통합진료팀 <b>전원이 수술 불가능</b>으로 판단</td><td class="cls-I c"><b>급여</b><br><span style="font-size:11px">산정특례 5%</span></td><td class="c">IIa (B) — 고위험</td></tr>
-        <tr><td><b>2차성 심실성</b></td><td><b>3개월 이상 약물치료</b>에도 증상 지속 + 팀 전원이 <b>수술 불가능 또는 고위험</b></td><td class="cls-I c"><b>급여</b><br><span style="font-size:11px">산정특례 5%</span></td><td class="c">I (A)</td></tr>
+        <tr><td><b>1차성(퇴행성)</b></td><td>심장통합진료팀 <b>전원이 수술 불가능</b>으로 판단</td><td class="cls-I c"><b>급여</b><br><span style="font-size:13px">산정특례 5%</span></td><td class="c">IIa (B) — 고위험</td></tr>
+        <tr><td><b>2차성 심실성</b></td><td><b>3개월 이상 약물치료</b>에도 증상 지속 + 팀 전원이 <b>수술 불가능 또는 고위험</b></td><td class="cls-I c"><b>급여</b><br><span style="font-size:13px">산정특례 5%</span></td><td class="c">I (A)</td></tr>
         <tr><td>1차성(퇴행성)</td><td><b>STS ≥8%</b> 수술 고위험</td><td class="cls-IIa c"><b>50%</b> 선별급여</td><td class="c">IIa (B)</td></tr>
         <tr><td>2차성 심방성</td><td>3개월 이상 약물치료에도 증상 지속 + 팀 전원이 수술 불가능 또는 고위험</td><td class="cls-IIb c"><b>80%</b> 선별급여</td><td class="c">IIb (B)</td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="border-left-color:var(--series-1)"><b>급여 단계가 2025 ESC 등급의 순서와 거의 같습니다</b> — 근거가 가장 강한 심실성 2차성 MR이 전액 급여, 무작위 근거가 없는 심방성 MR이 80%.
+    <p class="note" style="border-left-color:var(--acc)"><b>급여 단계가 2025 ESC 등급의 순서와 거의 같습니다</b> — 근거가 가장 강한 심실성 2차성 MR이 전액 급여, 무작위 근거가 없는 심방성 MR이 80%.
       선별급여 본인부담률은 시술 행위와 치료재료(delivery system, guide catheter)에 같이 적용되고, 통합진료 가산(M6537)에는 적용되지 않습니다.
       "급여" 군의 실제 본인부담은 <b>중증질환 산정특례 5%</b>로, 보도된 환자 부담은 비급여 4,000만~5,000만 원에서 <b>약 140만 원</b>입니다.</p>
 
@@ -174,9 +184,9 @@
     <div class="table-wrap"><table class="grid classed">
       <thead><tr><th>환자군</th><th>정의</th><th class="c">본인부담</th></tr></thead>
       <tbody>
-        <tr><td><b>수술 불가능군</b></td><td>심장통합진료에 참여한 <b>심장혈관흉부외과 전문의 전원</b>이 수술 불가능하다고 판단</td><td class="cls-I c"><b>급여</b><br><span style="font-size:11px">산정특례 5% (약 150만 원)</span></td></tr>
-        <tr><td><b>수술 고위험군</b></td><td><b>STS score &gt; 8%</b></td><td class="cls-I c"><b>급여</b><br><span style="font-size:11px">산정특례 5%</span></td></tr>
-        <tr><td><b>80세 이상</b></td><td>수술 위험도와 무관</td><td class="cls-I c"><b>급여</b><br><span style="font-size:11px">산정특례 5%</span></td></tr>
+        <tr><td><b>수술 불가능군</b></td><td>심장통합진료에 참여한 <b>심장혈관흉부외과 전문의 전원</b>이 수술 불가능하다고 판단</td><td class="cls-I c"><b>급여</b><br><span style="font-size:13px">산정특례 5% (약 150만 원)</span></td></tr>
+        <tr><td><b>수술 고위험군</b></td><td><b>STS score &gt; 8%</b></td><td class="cls-I c"><b>급여</b><br><span style="font-size:13px">산정특례 5%</span></td></tr>
+        <tr><td><b>80세 이상</b></td><td>수술 위험도와 무관</td><td class="cls-I c"><b>급여</b><br><span style="font-size:13px">산정특례 5%</span></td></tr>
         <tr><td>수술 중위험군</td><td>4% ≤ STS ≤ 8%</td><td class="cls-IIa c"><b>50%</b> 선별급여</td></tr>
         <tr><td>수술 저위험군</td><td>STS &lt; 4%</td><td class="cls-IIb c"><b>80%</b> 선별급여</td></tr>
       </tbody>
@@ -261,6 +271,7 @@
   <footer>최종 업데이트 2026-10-09</footer>
 </main>
 
+<script src="../assets/site.js"></script>
 <script src="assets/site.js"></script>
 <script>
 (function () {

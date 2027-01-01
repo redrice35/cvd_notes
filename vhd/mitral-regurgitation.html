@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-field="vhd">
 <head>
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>승모판 역류증 — 미국·유럽·한국 기준 비교</title>
+<meta name="description" content="원인(1차성·심실성·심방성)별로 수술과 TEER 권고를 세 기준에서 비교하는 결정 도구. 2차성 MR 중증도 기준이 기준마다 다른 이유.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Noto+Sans+KR:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/kit.css">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
-<header class="top">
+<header class="sitebar">
   <a class="home" href="../index.html">← CVD 노트</a>
-  <h1>판막질환 · 승모판 역류</h1>
-  <nav class="tabs">
+  <span class="ttl">판막질환</span>
+  <nav class="sitetabs" aria-label="판막질환 페이지">
     <a href="index.html">개요</a>
     <a href="aortic-stenosis.html">AS</a>
     <a href="mitral-regurgitation.html" aria-current="page">MR</a>
@@ -26,19 +31,25 @@
   </nav>
   <button id="themeToggle" type="button">🌙 다크모드</button>
 </header>
+<header class="band hero">
+ <div class="wrap">
+  <div class="kicker">판막질환 · 승모판 역류</div>
+  <h1>Mitral Regurgitation</h1>
+  <p class="lead">MR에서 수술과 시술 사이의 선은 나이가 아니라 <b>원인</b>으로 그어집니다. 1차성 MR은 수술이 표준이고 TEER는 고위험 환자의 대안이며,
+    심실성 2차성 MR에서는 TEER가 약물치료 위에 얹는 치료로 Class I까지 올라왔습니다.</p>
+  <p class="disclaimer">결정 도구는 가이드라인 권고 문장을 단순화한 학습용 도구입니다. 2차성 MR은 반드시 GDMT 최적화 후 euvolaemic 상태에서 재평가해야 하며, TEER 적합성은 TEE로 판단합니다.</p>
+ </div>
+</header>
+<nav class="scroll" aria-label="섹션"><a href="#tool">결정 도구</a><a href="#severity">"중증"의 정의부터 다르다</a><a href="#indications">권고 비교</a><a href="#table7">ESC 2025 Table 7</a><a href="#evidence">근거</a></nav>
 
 <main>
-  <h2 class="page">Mitral Regurgitation</h2>
-  <p class="lede">MR에서 수술과 시술 사이의 선은 나이가 아니라 <b>원인</b>으로 그어집니다. 1차성 MR은 수술이 표준이고 TEER는 고위험 환자의 대안이며,
-    심실성 2차성 MR에서는 TEER가 약물치료 위에 얹는 치료로 Class I까지 올라왔습니다.</p>
-  <div class="disclaimer">결정 도구는 가이드라인 권고 문장을 단순화한 학습용 도구입니다. 2차성 MR은 반드시 GDMT 최적화 후 euvolaemic 상태에서 재평가해야 하며, TEER 적합성은 TEE로 판단합니다.</div>
 
   <section id="tool">
     <h2>결정 도구 — 세 기준의 권고를 나란히</h2>
     <p class="subtitle">원인을 먼저 고르면 그에 맞는 입력 항목이 나타납니다.</p>
     <div class="tool">
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
-        <span style="font-size:12px;color:var(--text-secondary);font-weight:600">사례</span>
+        <span class="caselabel">사례</span>
         <div class="seg" id="presets">
           <button type="button" data-p="m1">1차성 · 무증상 · 표지자 3개</button>
           <button type="button" data-p="m2">심실성 SMR · COAPT형</button>
@@ -195,6 +206,7 @@
   <footer>최종 업데이트 2026-10-09</footer>
 </main>
 
+<script src="../assets/site.js"></script>
 <script src="assets/site.js"></script>
 <script>
 (function () {
